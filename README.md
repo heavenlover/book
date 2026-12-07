@@ -14,6 +14,23 @@
 
 红楼梦、西游记、水浒传、三国演义、聊斋志异、三言二拍等。
 
+## 从 GitHub 同步书籍（Actions）
+
+仓库内置工作流 `.github/workflows/sync-books.yml`，用于把其他 GitHub 仓库里的书籍目录拉到本仓库：
+
+1. 打开 **Actions → sync-books → Run workflow**；
+2. 填写源仓库、目录、目标目录后运行；
+3. 完成后自动提交并推送。
+
+示例参数：
+
+| 用途 | source_repo | source_dirs | target_dir |
+| --- | --- | --- | --- |
+| 马列经典 | `RedRevolution1949/marx-lenin-stalin-mao` | `列宁全集 马克思恩格斯全集 斯大林全集` | `书库/马列经典` |
+| 二十四史 PDF | `LeungGeorge/grimoire-kindle` | `kindle_free_books/二十四史` | `书库/二十四史PDF` |
+
+注意：单文件需小于 100 MB，单次推送小于 2 GB，仓库总量建议控制在 5 GB 以内；超大内容请改用 Releases 附件。
+
 ## 版权声明
 
 内容版权归原作者、译者及出版方所有。本仓库仅供个人学习研究使用，请勿用于商业用途；如涉侵权请联系删除。
