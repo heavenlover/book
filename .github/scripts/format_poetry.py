@@ -234,8 +234,14 @@ def main():
     # 花间集
     recs = load_records(sorted(glob.glob(os.path.join(SRC, '五代诗词', 'huajianji', '*.json')), key=hj_key))
     blocks = []
-    inline_author(recs, blocks)
-    write_book(out, '花间集', '花间集', blocks, '共 %d 首' % len(recs))
+    for i, r in enumerate(recs):
+        if i == 0 and (r.get('rhythmic') or '').strip() == '花间集':
+            r = dict(r)
+            r['title'] = '花间集序'
+        b = record_block(r, with_author=True)
+        if b:
+            blocks.append(b)
+    write_book(out, '花间集', '花间集', blocks, '共 %d 首' % len(blocks))
 
     # 南唐二主词
     recs = load_records([os.path.join(SRC, '五代诗词', 'nantang', 'poetrys.json')])
@@ -315,15 +321,19 @@ def main():
         write_book(out, base, title, blocks, '')
 
     # 蒙学
+    def walk_root(j, fallback):
+        rt = ''
+        if isinstance(j, dict):
+            rt = (j.get('title') or '').strip()
+        blocks = []
+        walk_sections(j, blocks, rt or fallback)
+        return blocks
+
     tangshi = safe_load(os.path.join(SRC, '蒙学', 'tangshisanbaishou.json'))
-    blocks = []
-    walk_sections(tangshi, blocks, '唐詩三百首')
-    write_book(out, '唐诗三百首', '唐诗三百首', blocks, '')
+    write_book(out, '唐诗三百首', '唐诗三百首', walk_root(tangshi, '唐詩三百首'), '')
 
     qianjia = safe_load(os.path.join(SRC, '蒙学', 'qianjiashi.json'))
-    blocks = []
-    walk_sections(qianjia, blocks, '千家詩')
-    write_book(out, '千家诗', '千家诗', blocks, '')
+    write_book(out, '千家诗', '千家诗', walk_root(qianjia, '千家詩'), '')
 
     shuimo = load_records([os.path.join(SRC, '水墨唐诗', 'shuimotangshi.json')])
     blocks = []
@@ -336,10 +346,8 @@ def main():
         ('千字文', 'qianziwen.json', '千字文'),
     ):
         j = safe_load(os.path.join(SRC, '蒙学', fn))
-        blocks = []
-        for line in body_lines(j):
-            blocks.append(IND + line)
-        write_book(out, base, title, blocks, '')
+        lines = [IND + line for line in body_lines(j)]
+        write_book(out, base, title, ['\n'.join(lines)], '')
 
     for base, fn, title in (
         ('弟子规', 'dizigui.json', '弟子规'),
@@ -348,9 +356,7 @@ def main():
         ('幼学琼林', 'youxueqionglin.json', '幼学琼林'),
     ):
         j = safe_load(os.path.join(SRC, '蒙学', fn))
-        blocks = []
-        walk_sections(j, blocks, title)
-        write_book(out, base, title, blocks, '')
+        write_book(out, base, title, walk_root(j, title), '')
 
     # 诗人小传
     def bios(path, base, title):
