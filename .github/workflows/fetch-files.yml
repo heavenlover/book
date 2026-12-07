@@ -1,0 +1,50 @@
+name: fetch-files
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 要下载的 raw 链接，空格分隔
+        required: true
+      target_dir:
+        description: 保存目录
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-books
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载文件
+        env:
+          URLS: ${{ inputs.urls }}
+          TARGET: ${{ inputs.target_dir }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$TARGET"
+          for u in $URLS; do
+            f="$(basename "$u")"
+            f="${f//%20/ }"
+            curl -fsSL --retry 3 "$u" -o "$TARGET/$f"
+            echo "$f $(stat -c%s "$TARGET/$f")"
+          done
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有新文件，跳过"
+            exit 0
+          fi
+          git commit -m "fetch: ${{ inputs.target_dir }}"
+          git push
