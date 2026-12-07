@@ -31,8 +31,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$TARGET"
           for u in $URLS; do
-            f="$(basename "$u")"
-            f="${f//%20/ }"
+            f="$(python3 -c "import sys,urllib.parse;print(urllib.parse.unquote(sys.argv[1]))" "$(basename "$u")")"
             curl -fsSL --retry 3 "$u" -o "$TARGET/$f"
             echo "$f $(stat -c%s "$TARGET/$f")"
           done
