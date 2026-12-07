@@ -1,0 +1,73 @@
+name: sync-books
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_repo:
+        description: 源仓库（owner/repo）
+        required: true
+        default: RedRevolution1949/marx-lenin-stalin-mao
+      source_dirs:
+        description: 要拉取的目录，空格分隔，可写多级路径
+        required: true
+        default: 列宁全集 马克思恩格斯全集 斯大林全集
+      target_dir:
+        description: 存入本仓库的目录
+        required: true
+        default: 书库/马列经典
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-books
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+
+      - name: 稀疏克隆源仓库
+        env:
+          SRC: ${{ inputs.source_repo }}
+          DIRS: ${{ inputs.source_dirs }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/src
+          git clone --depth 1 --filter=blob:none --sparse \
+            "https://github.com/${SRC}.git" /tmp/src
+          cd /tmp/src
+          # shellcheck disable=SC2086
+          git sparse-checkout set --no-cone ${DIRS}
+          du -sh .
+
+      - name: 复制文件到本仓库
+        env:
+          DIRS: ${{ inputs.source_dirs }}
+          TARGET: ${{ inputs.target_dir }}
+        run: |
+          set -euo pipefail
+          for d in ${DIRS}; do
+            name="$(basename "$d")"
+            mkdir -p "${TARGET}/${name}"
+            cp -a "/tmp/src/${d}/." "${TARGET}/${name}/"
+          done
+          echo "文件数: $(find "${TARGET}" -type f | wc -l)"
+          du -sh "${TARGET}"
+
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有新文件，跳过提交"
+            exit 0
+          fi
+          git commit -m "sync: ${{ inputs.source_repo }} -> ${{ inputs.target_dir }}"
+          git push
