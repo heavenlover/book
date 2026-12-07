@@ -14,7 +14,7 @@ on:
       target_dir:
         description: 存入本仓库的目录
         required: true
-        default: 书库/马列经典
+        default: 马列经典
 
 permissions:
   contents: write
