@@ -6,8 +6,8 @@
 
 | 词典 | 文件 | 词条 | 类型 | 许可 |
 | --- | --- | ---: | --- | --- |
-| 韦氏英语词典（1913） | [韦氏1913.txt](<韦氏1913.txt>) | 约 10 万 | 英英 | 公版（Project Gutenberg #29765） |
-| CC-CEDICT | [CC-CEDICT.txt](<CC-CEDICT.txt>) | 约 12 万 | 英汉 | CC BY-SA 4.0 |
+| 韦氏英语词典（1913） | [韦氏1913.txt](<韦氏1913.txt>) | 102,217 | 英英 | 公版（Project Gutenberg #29765） |
+| CC-CEDICT | [CC-CEDICT.txt](<CC-CEDICT.txt>) | 125,565 | 英汉 | CC BY-SA 4.0 |
 
 ## 排版
 
