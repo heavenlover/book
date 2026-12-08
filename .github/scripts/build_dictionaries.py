@@ -46,7 +46,8 @@ def build_webster(path):
     if not isinstance(data, dict):
         raise SystemExit('unexpected webster json: %s' % type(data))
     blocks = []
-    for word, definition in data.items():
+    for word in sorted(data, key=lambda w: (str(w).lower(), str(w))):
+        definition = data[word]
         word = str(word).strip()
         if not word:
             continue
@@ -65,6 +66,7 @@ def build_webster(path):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(header + '\n' + '\n\n'.join(blocks) + '\n')
     print('webster entries', len(blocks), 'size', os.path.getsize(path))
+    return len(blocks)
 
 
 def build_cedict(path):
@@ -108,9 +110,10 @@ def build_cedict(path):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(header + '\n' + '\n\n'.join(blocks) + '\n')
     print('cedict entries', len(blocks), 'skipped lines', skipped, 'size', os.path.getsize(path))
+    return len(blocks)
 
 
-def build_readme():
+def build_readme(webster_n, cedict_n):
     text = '''# 词典
 
 [← 返回总目录](../README.md)
@@ -119,8 +122,8 @@ def build_readme():
 
 | 词典 | 文件 | 词条 | 类型 | 许可 |
 | --- | --- | ---: | --- | --- |
-| 韦氏英语词典（1913） | [韦氏1913.txt](<韦氏1913.txt>) | 约 10 万 | 英英 | 公版（Project Gutenberg #29765） |
-| CC-CEDICT | [CC-CEDICT.txt](<CC-CEDICT.txt>) | 约 12 万 | 英汉 | CC BY-SA 4.0 |
+| 韦氏英语词典（1913） | [韦氏1913.txt](<韦氏1913.txt>) | {w:,} | 英英 | 公版（Project Gutenberg #29765） |
+| CC-CEDICT | [CC-CEDICT.txt](<CC-CEDICT.txt>) | {c:,} | 英汉 | CC BY-SA 4.0 |
 
 ## 排版
 
@@ -135,15 +138,16 @@ def build_readme():
 
 > 两部词典均非商业出版物的替代品；如需权威释义与例句，请查阅原版词典。
 '''
+    text = text.format(w=webster_n, c=cedict_n)
     with open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8') as f:
         f.write(text)
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    build_webster(os.path.join(OUT, '韦氏1913.txt'))
-    build_cedict(os.path.join(OUT, 'CC-CEDICT.txt'))
-    build_readme()
+    w = build_webster(os.path.join(OUT, '韦氏1913.txt'))
+    c = build_cedict(os.path.join(OUT, 'CC-CEDICT.txt'))
+    build_readme(w, c)
     for n in sorted(os.listdir(OUT)):
         print('  %.1f MB  %s' % (os.path.getsize(os.path.join(OUT, n)) / 1048576, n))
 
