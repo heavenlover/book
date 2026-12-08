@@ -46,10 +46,11 @@ def build_webster(path):
     if not isinstance(data, dict):
         raise SystemExit('unexpected webster json: %s' % type(data))
     blocks = []
+    junk = {'-', '--', '------'}
     for word in sorted(data, key=lambda w: (str(w).lower(), str(w))):
         definition = data[word]
         word = str(word).strip()
-        if not word:
+        if not word or word in junk:
             continue
         if isinstance(definition, list):
             definition = '\n'.join(str(x) for x in definition)
