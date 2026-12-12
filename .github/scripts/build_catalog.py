@@ -159,6 +159,17 @@ def count_chapter_headings(path: Path) -> int:
     return count
 
 
+def count_marker(path: Path, marker: str) -> int:
+    if not path.exists():
+        return 0
+    count = 0
+    with path.open("r", encoding="utf-8-sig", errors="ignore") as f:
+        for line in f:
+            if marker in line:
+                count += 1
+    return count
+
+
 def fmt_ranges(numbers, max_ranges: int = 30) -> str:
     values = sorted(set(numbers))
     if not values:
@@ -246,6 +257,22 @@ def collect_files() -> tuple[list[dict], list[str]]:
     return files, sorted(placeholders)
 
 
+def extra_note(record: dict) -> str:
+    parts = []
+    if record.get("fallback_volumes"):
+        parts.append(f"{record['fallback_volumes']} 卷以原文代替白话")
+    if record.get("placeholder_volumes"):
+        parts.append(f"{record['placeholder_volumes']} 卷为“表略”占位")
+    return "，其中 " + "，".join(parts) if parts else ""
+
+
+def finish_note(note: str, record: dict) -> str:
+    extra = extra_note(record)
+    if not extra:
+        return note
+    return note.rstrip("。") + extra + "。"
+
+
 def history_completeness() -> list[dict]:
     directory = ROOT / "二十四史"
     records: list[dict] = []
@@ -307,6 +334,8 @@ def history_completeness() -> list[dict]:
             "translated_ratio": translated_ratio,
             "coverage": coverage,
             "translated_size_ratio": size_ratio,
+            "placeholder_volumes": count_marker(translated, "表略"),
+            "fallback_volumes": count_marker(translated, "上游暂无白话"),
             "missing_volumes": [] if status == "unrecognized-translation" else missing,
             "missing_ranges": "未识别" if status == "unrecognized-translation" else fmt_ranges(missing),
             "estimated_missing_volumes": estimated_missing,
@@ -316,13 +345,14 @@ def history_completeness() -> list[dict]:
         }
         if title == "史记":
             record["original_chapters"] = count_chapter_headings(original)
-            record["note"] = (
+            record["note"] = finish_note(
                 f"原文按篇名分章，共 {record['original_chapters']} 篇。"
                 + (
                     "白话文件未识别到“卷X”标题，可能也按篇名分章。"
                     if not translated_volumes else
                     f"白话文件识别到 {len(translated_volumes)} 个卷标题。"
-                )
+                ),
+                record,
             )
         elif status == "unrecognized":
             record["note"] = "原文未识别到“卷X”标题，可能使用篇名或其他分卷格式；白话完整度无法按卷比对。"
@@ -333,20 +363,23 @@ def history_completeness() -> list[dict]:
                 "可能使用其他分卷格式；未计入缺卷统计。"
             )
         elif status == "low-confidence":
-            record["note"] = (
+            record["note"] = finish_note(
                 f"白话文件体积为原文的 {size_ratio:.1f}%，仅识别到 "
                 f"{len(translated_volumes)} 个卷标题（规范 {expected} {unit}）；"
-                f"估计缺 {len(estimated_missing)} 卷，识别率低，仅供参考。"
+                f"估计缺 {len(estimated_missing)} 卷，识别率低，仅供参考。",
+                record,
             )
         elif status == "gaps":
-            record["note"] = (
+            record["note"] = finish_note(
                 f"规范 {expected} {unit}，白话识别 {len(translated_volumes)} 卷"
                 f"（{translated_ratio:.1f}%），估计缺 {len(estimated_missing)} 卷；"
-                "卷标题格式差异可能导致误判，缺卷范围见 catalog.json。"
+                "卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+                record,
             )
         elif status == "complete":
-            record["note"] = (
-                f"规范 {expected} {unit}，白话识别 {len(translated_volumes)} 卷，达到规范卷数。"
+            record["note"] = finish_note(
+                f"规范 {expected} {unit}，白话识别 {len(translated_volumes)} 卷，达到规范卷数。",
+                record,
             )
         elif status == "missing-file":
             record["note"] = "原文或白话文文件缺失。"
@@ -401,17 +434,27 @@ def supplement_completeness() -> list[dict]:
         else:
             status = "complete"
 
+        placeholder = count_marker(translated, "表略")
+        fallback = count_marker(translated, "上游暂无白话")
+        extras = []
+        if fallback:
+            extras.append(f"{fallback} 卷以原文代替白话")
+        if placeholder:
+            extras.append(f"{placeholder} 卷为“表略”占位")
+        extra_text = "，其中 " + "，".join(extras) if extras else ""
+
         if status == "gaps":
-            note = (
+            base = (
                 f"规范 {expected} 卷，白话识别 {len(translated_volumes)} 卷，"
                 f"缺卷 {fmt_ranges(missing)}。"
             )
         elif status == "complete":
-            note = f"规范 {expected} 卷，白话识别 {len(translated_volumes)} 卷。"
+            base = f"规范 {expected} 卷，白话识别 {len(translated_volumes)} 卷。"
         elif status == "unrecognized-translation":
-            note = "白话文件未识别到“卷X”标题。"
+            base = "白话文件未识别到“卷X”标题。"
         else:
-            note = "原文或白话文文件缺失。"
+            base = "原文或白话文文件缺失。"
+        note = base.rstrip("。") + extra_text + "。" if extra_text else base
 
         records.append({
             "title": title,
@@ -421,6 +464,8 @@ def supplement_completeness() -> list[dict]:
             "original_volumes": len(original_volumes),
             "translated_volumes": len(translated_volumes),
             "coverage": coverage,
+            "placeholder_volumes": placeholder,
+            "fallback_volumes": fallback,
             "missing_volumes": missing,
             "missing_ranges": fmt_ranges(missing),
             "status": status,

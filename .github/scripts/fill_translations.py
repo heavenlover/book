@@ -118,10 +118,9 @@ def collapse(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
 
-def render(title: str, sections: list[tuple[str, str, str]], mode: str) -> str:
+def render(title: str, sections: list[tuple[str, str]]) -> str:
     parts = [title, ""]
-    for heading, translation, original in sections:
-        body = translation if mode == "translation" else original
+    for heading, body in sections:
         parts.extend([heading, "", body, ""])
     return collapse("\n".join(parts))
 
@@ -149,9 +148,11 @@ def main() -> int:
             print(f"{target['out']}: 缺卷 {missing}", file=sys.stderr)
             return 1
 
-        sections: list[tuple[str, str, str]] = []
+        sections: list[tuple[str, str]] = []
         shortest = sys.maxsize
         mode_counts: dict[str, int] = {}
+        fallbacks: list[str] = []
+        placeholders: list[str] = []
         for path in files:
             text = path.read_text(encoding="utf-8-sig", errors="ignore")
             heading = heading_from(path)
@@ -160,26 +161,44 @@ def main() -> int:
             translation = "\n\n".join(translation_paras)
             original = "\n\n".join(original_paras)
             body = translation if target["mode"] == "translation" else original
-            if len(body) < 20:
+
+            if "表略" in text:
+                body = "（表略；上游未提供该卷内容）"
+                placeholders.append(path.name)
+            elif len(body) < 20:
+                if target["mode"] == "translation" and original:
+                    body = "（本卷为表，上游暂无白话，以下保留原文）\n\n" + original
+                    fallbacks.append(path.name)
+                elif target["mode"] == "original" and translation:
+                    body = "（原文缺失，上游仅提供白话）\n\n" + translation
+                    fallbacks.append(path.name)
+                else:
+                    body = "（表略；上游未提供该卷内容）"
+                    placeholders.append(path.name)
+            if len(body.strip()) < 5:
                 print(
                     f"{target['out']}: {path.name} 提取内容过短"
                     f"（mode={parsed_mode}, trans={len(translation)}, orig={len(original)}）",
                     file=sys.stderr,
                 )
                 return 1
-            if target["mode"] == "translation":
+            if target["mode"] == "translation" and translation:
                 shortest = min(shortest, len(translation))
-            sections.append((heading, translation, original))
+            sections.append((heading, body))
 
         output = ROOT / target["out"]
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(render(target["title"], sections, target["mode"]),
+        output.write_text(render(target["title"], sections),
                           encoding="utf-8", newline="\n")
         note = f"；源缺卷 {missing}" if missing else ""
         print(f"{target['out']}: {len(files)} 卷，{output.stat().st_size / 1048576:.1f} MB{note}")
         print("  解析模式：" + "、".join(f"{key}={value}" for key, value in sorted(mode_counts.items())))
+        if fallbacks:
+            print(f"  原文/白话替代 {len(fallbacks)} 卷：" + "、".join(fallbacks[:10]))
+        if placeholders:
+            print(f"  表略占位 {len(placeholders)} 卷：" + "、".join(placeholders[:10]))
         if target["mode"] == "translation":
-            print(f"  最短白话段 {shortest} 字")
+            print(f"  最短卷白话 {shortest} 字")
 
     return 0
 
