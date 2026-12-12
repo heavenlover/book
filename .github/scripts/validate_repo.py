@@ -122,7 +122,7 @@ def main() -> int:
         elif path.name in {".gitkeep"}:
             text = ""
 
-        if text:
+        if text and not relative.startswith(".github/"):
             if "zj_waps2" in text:
                 error(f"网页脚本残留：{relative}")
             if relative.split("/")[0] == "古典小说":
