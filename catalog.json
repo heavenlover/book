@@ -6,9 +6,9 @@
       "files": 125
     },
     {
-      "bytes": 561597965,
+      "bytes": 563300715,
       "ext": "md",
-      "files": 544
+      "files": 563
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 671,
+  "content_files": 690,
   "files": [
     {
       "bytes": 3933974,
@@ -1830,6 +1830,196 @@
       "series": "二十四史",
       "sha256": "d50b26bed10870457c630b49a71c77a6a3f5db46dc9499c93904cc7af63fdbe7",
       "title": "魏书"
+    },
+    {
+      "bytes": 12230,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "南柯太守传.md",
+      "path": "传奇小说/南柯太守传.md",
+      "series": "传奇小说",
+      "sha256": "c4b026f810ea847ad52faca5429f130bcd48e0a994d799e823ed864d397728cd",
+      "title": "南柯太守传"
+    },
+    {
+      "bytes": 8435,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "无双传.md",
+      "path": "传奇小说/无双传.md",
+      "series": "传奇小说",
+      "sha256": "20c315d5eff40ed79a3aa48726d8c16c69af47b75d73c3c22f671f8b74608fa6",
+      "title": "无双传"
+    },
+    {
+      "bytes": 4297,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "昆仑奴传.md",
+      "path": "传奇小说/昆仑奴传.md",
+      "series": "传奇小说",
+      "sha256": "1b1f1ecefeba2a233d759b52758ffa576e80f9d12ef05b004cfff335fcaabef5",
+      "title": "昆仑奴传"
+    },
+    {
+      "bytes": 13494,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "李娃传.md",
+      "path": "传奇小说/李娃传.md",
+      "series": "传奇小说",
+      "sha256": "9f08c4c457ff11505fc6bc02f0c21459cf05ba4780a420b12c033da23a30bb35",
+      "title": "李娃传"
+    },
+    {
+      "bytes": 14764,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "柳毅传.md",
+      "path": "传奇小说/柳毅传.md",
+      "series": "传奇小说",
+      "sha256": "4abb761e9ce567d66d4f05f4ef448d06041752848d885ca41a0b74a4ee7cd4b5",
+      "title": "柳毅传"
+    },
+    {
+      "bytes": 7385,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "河东记.md",
+      "path": "传奇小说/河东记.md",
+      "series": "传奇小说",
+      "sha256": "35fe3ff1ca49b3839874d87bc3d7ec676ae955eb9c29b87fe6a3ae0b1b18fd78",
+      "title": "河东记"
+    },
+    {
+      "bytes": 15269,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "灵应传.md",
+      "path": "传奇小说/灵应传.md",
+      "series": "传奇小说",
+      "sha256": "35940a34dfd39df76784cff4bd86c3848254af7f126ae71ff317663b56207769",
+      "title": "灵应传"
+    },
+    {
+      "bytes": 1907,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "离魂记.md",
+      "path": "传奇小说/离魂记.md",
+      "series": "传奇小说",
+      "sha256": "f06c4c5796c05baae3d86559e4f31e1908efc1c72f1ce0840edc760ab024ad1a",
+      "title": "离魂记"
+    },
+    {
+      "bytes": 5099,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "红线传.md",
+      "path": "传奇小说/红线传.md",
+      "series": "传奇小说",
+      "sha256": "9e268444c5df9efa7cb1975d4151199050615acd4ddf304830af2047a85b51a2",
+      "title": "红线传"
+    },
+    {
+      "bytes": 5273,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "聂隐娘.md",
+      "path": "传奇小说/聂隐娘.md",
+      "series": "传奇小说",
+      "sha256": "e16ad7a7fa50c7381234394a0846fad10e62cc4e9d5109f73419312cc3921cb2",
+      "title": "聂隐娘"
+    },
+    {
+      "bytes": 1074370,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "艳异编.md",
+      "path": "传奇小说/艳异编.md",
+      "series": "传奇小说",
+      "sha256": "eea43e5e833a554d536584bf3ef1aeed4635dbb7f0a9d2cea0d58577390a1493",
+      "title": "艳异编"
+    },
+    {
+      "bytes": 382770,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "艳异编续集.md",
+      "path": "传奇小说/艳异编续集.md",
+      "series": "传奇小说",
+      "sha256": "d89e3c949d74170ba434fc020d3ad0e54dabaac7b089409415f81ed9b3f8070d",
+      "title": "艳异编续集"
+    },
+    {
+      "bytes": 85669,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "莺莺传.md",
+      "path": "传奇小说/莺莺传.md",
+      "series": "传奇小说",
+      "sha256": "ad49ff7632ac6cd0c5460d17866f8fc6fe3b381defdaa775908ce0acaa69d263",
+      "title": "莺莺传"
+    },
+    {
+      "bytes": 7549,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "虬髯客传.md",
+      "path": "传奇小说/虬髯客传.md",
+      "series": "传奇小说",
+      "sha256": "87d438492597905833a3c94094926bef51a69a39dd4da6f4d2c0022c1dd91bcd",
+      "title": "虬髯客传"
+    },
+    {
+      "bytes": 4787,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "谢小娥传.md",
+      "path": "传奇小说/谢小娥传.md",
+      "series": "传奇小说",
+      "sha256": "d68a56636a6b268162403728e0b41a4858474edc04b3b00a63a6bfa8d48ae6f9",
+      "title": "谢小娥传"
+    },
+    {
+      "bytes": 7652,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "长恨传.md",
+      "path": "传奇小说/长恨传.md",
+      "series": "传奇小说",
+      "sha256": "f66654eda84a232f9db5fc5aee6821f2c05a07f905ea29d1ce4b103d47744690",
+      "title": "长恨传"
+    },
+    {
+      "bytes": 28651,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "霍小玉传.md",
+      "path": "传奇小说/霍小玉传.md",
+      "series": "传奇小说",
+      "sha256": "275814f82606c4ae2763dcd35c6500b2d77fa5c7502c59622920006f82174b2d",
+      "title": "霍小玉传"
+    },
+    {
+      "bytes": 6035,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "非烟传.md",
+      "path": "传奇小说/非烟传.md",
+      "series": "传奇小说",
+      "sha256": "47c4fbe9408ba208baa98592e8f0b5cb468dd888d8fb5ec9f0207730720367cb",
+      "title": "非烟传"
+    },
+    {
+      "bytes": 17114,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "龙城录.md",
+      "path": "传奇小说/龙城录.md",
+      "series": "传奇小说",
+      "sha256": "fb070b09492440d4137b2463a10b6241e17fb49a4a2e6a96c54ed50501685d06",
+      "title": "龙城录"
     },
     {
       "bytes": 591704,
@@ -8071,6 +8261,14 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
+      "bytes": 1702750,
+      "description": "唐传奇与传奇小说选本 19 部",
+      "files": 19,
+      "license": "原文公版；整理数据请遵循上游说明",
+      "name": "传奇小说",
+      "source": "luoxuhai/chinese-novel HTML 章节"
+    },
+    {
       "bytes": 24566961,
       "description": "294 卷文白对照 Markdown",
       "files": 294,
@@ -8151,5 +8349,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1404568427
+  "total_bytes": 1406271177
 }
