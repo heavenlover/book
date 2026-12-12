@@ -17,6 +17,7 @@ MB = 1024 * 1024
 SERIES_ORDER = [
     "二十四史",
     "四大名著与古典小说",
+    "古典小说",
     "资治通鉴",
     "马列经典",
     "经典古籍",
@@ -39,6 +40,11 @@ SERIES_META = {
         "description": "四大名著、聊斋志异、三言二拍",
         "source": "hunterhug 整理本",
         "license": "原文公版；点校/整理本可能有权利",
+    },
+    "古典小说": {
+        "description": "世说新语、聊斋志异、儒林外史等 14 部",
+        "source": "luoxuhai/chinese-novel HTML 章节",
+        "license": "原文公版；整理数据请遵循上游说明",
     },
     "资治通鉴": {
         "description": "294 卷文白对照 Markdown",

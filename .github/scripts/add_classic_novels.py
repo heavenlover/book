@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""从 luoxuhai/chinese-novel 生成古典小说 Markdown 系列。"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "古典小说"
+MB = 1048576
+
+BOOKS = [
+    ("世说新语", "resources/其他/世说新语", "笔记"),
+    ("聊斋志异", "resources/鬼怪神魔/聊斋志异", "志怪"),
+    ("儒林外史", "resources/谴责公案/儒林外史", "讽刺"),
+    ("镜花缘", "resources/鬼怪神魔/镜花缘", "神魔"),
+    ("封神演义", "resources/鬼怪神魔/封神演义", "神魔"),
+    ("东周列国志", "resources/历史演义/东周列国志", "历史"),
+    ("隋唐演义", "resources/历史演义/隋唐演义", "历史"),
+    ("说岳全传", "resources/英雄传奇/说岳全传", "英雄"),
+    ("官场现形记", "resources/谴责公案/官场现形记", "谴责"),
+    ("孽海花", "resources/谴责公案/孽海花", "谴责"),
+    ("二十年目睹之怪现状", "resources/谴责公案/二十年目睹之怪现状", "谴责"),
+    ("阅微草堂笔记", "resources/鬼怪神魔/阅微草堂笔记", "笔记"),
+    ("子不语", "resources/鬼怪神魔/子不语", "志怪"),
+    ("搜神记", "resources/鬼怪神魔/搜神记", "志怪"),
+]
+
+
+def clean_html(text: str) -> list[str]:
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = re.sub(r"(?i)<br\s*/?>", "\n", text)
+    text = re.sub(r"(?i)</(?:p|div|h[1-6]|li|tr)>", "\n\n", text)
+    text = re.sub(r"(?i)<(?:p|div|h[1-6]|li|tr)[^>]*>", "\n\n", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text).replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"\\([，。；：、！？])", r"\1", text)
+    paragraphs: list[str] = []
+    for block in re.split(r"\n\s*\n+", text):
+        lines = []
+        for raw in block.splitlines():
+            line = re.sub(r"[ \t\u3000]+", " ", raw).strip()
+            if line:
+                lines.append(line)
+        if lines:
+            paragraphs.append("  \n".join(lines))
+    return paragraphs
+
+
+def same_title(first: str, title: str) -> bool:
+    left = re.sub(r"\s+", "", first)
+    right = re.sub(r"\s+", "", title)
+    return bool(left and right and (left == right or left in right or right in left))
+
+
+def build_book(title: str, directory: Path, category: str) -> dict:
+    info = json.loads((directory / "info.json").read_text(encoding="utf-8"))
+    catalogues = info.get("catalogues", [])
+    html_files = sorted(
+        [path for path in directory.glob("*.html") if path.stem.isdigit()],
+        key=lambda path: int(path.stem),
+    )
+    if len(html_files) == len(catalogues):
+        pairs = list(zip(html_files, catalogues))
+    elif len(html_files) == len(catalogues) + 1:
+        pairs = [(html_files[0], "前言")] + list(zip(html_files[1:], catalogues))
+    else:
+        pairs = [
+            (path, catalogues[index] if index < len(catalogues) else f"第 {index + 1} 章")
+            for index, path in enumerate(html_files)
+        ]
+
+    parts = [f"# {title}", ""]
+    author = info.get("author")
+    if author:
+        if isinstance(author, (list, tuple)):
+            author = "、".join(str(item) for item in author)
+        parts.extend([f"> 作者：{author}", ""])
+
+    missing = 0
+    for path, chapter_title in pairs:
+        paragraphs = clean_html(path.read_text(encoding="utf-8-sig", errors="ignore"))
+        if paragraphs and same_title(paragraphs[0], chapter_title):
+            paragraphs = paragraphs[1:]
+        if not paragraphs:
+            paragraphs = ["（原文缺）"]
+            missing += 1
+        parts.extend([f"## {chapter_title}", "", "\n\n".join(paragraphs), ""])
+
+    output = OUT / f"{title}.md"
+    output.write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(parts)).strip() + "\n",
+                      encoding="utf-8", newline="\n")
+    size = output.stat().st_size
+    print(f"{title}: {len(pairs)} 节，{size / MB:.2f} MB，缺文 {missing}")
+    return {
+        "title": title,
+        "author": str(author or ""),
+        "category": category,
+        "sections": len(pairs),
+        "missing": missing,
+        "size": size,
+    }
+
+
+def build_readme(records: list[dict]) -> None:
+    rows = []
+    for item in records:
+        note = []
+        if item["title"] in {"世说新语", "聊斋志异"}:
+            note.append("另有其他版本，可互校")
+        if item["missing"]:
+            note.append(f"{item['missing']} 节原文缺")
+        rows.append(
+            f"| {item['title']} | {item['author'] or '—'} | {item['category']} | "
+            f"{item['sections']} | [{item['size'] / 1024:.0f} KB](<{item['title']}.md>) | "
+            f"{'；'.join(note) or ''} |"
+        )
+    text = (
+        "# 古典小说\n\n"
+        "[← 返回总目录](../README.md)\n\n"
+        "明清及以前古典小说、笔记与志怪选本。世说新语、聊斋志异在「经典古籍」「四大名著与古典小说」中另有版本，可互校。\n\n"
+        "| 书名 | 作者 | 类别 | 节数 | 文件 | 说明 |\n"
+        "| --- | --- | --- | ---: | --- | --- |\n"
+        + "\n".join(rows)
+        + "\n\n## 来源与许可\n\n"
+        "- 来源：[luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) 的 HTML 章节与 `info.json` 目录。\n"
+        "- 原文均为公版；整理数据请遵循上游仓库说明。\n"
+        "- 章节按原书目录合并为单文件；个别缺文以“（原文缺）”标注。\n"
+    )
+    (OUT / "README.md").write_text(text, encoding="utf-8", newline="\n")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", default="/tmp/cn")
+    args = parser.parse_args()
+    source = Path(args.source)
+    OUT.mkdir(parents=True, exist_ok=True)
+    records = []
+    for title, relative, category in BOOKS:
+        directory = source / relative
+        if not directory.is_dir():
+            print(f"missing source dir: {directory}", file=sys.stderr)
+            return 1
+        records.append(build_book(title, directory, category))
+    build_readme(records)
+    print(f"total: {len(records)} books, {sum(item['size'] for item in records) / MB:.1f} MB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

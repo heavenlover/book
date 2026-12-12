@@ -1,0 +1,65 @@
+name: add-classic-novels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-classic-novels
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+
+      - name: 稀疏克隆古典小说库
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/cn
+          git clone --depth 1 --filter=blob:none --sparse \
+            https://github.com/luoxuhai/chinese-novel.git /tmp/cn
+          cd /tmp/cn
+          git sparse-checkout set --no-cone \
+            "resources/其他/世说新语" \
+            "resources/鬼怪神魔/聊斋志异" \
+            "resources/鬼怪神魔/镜花缘" \
+            "resources/鬼怪神魔/封神演义" \
+            "resources/鬼怪神魔/阅微草堂笔记" \
+            "resources/鬼怪神魔/子不语" \
+            "resources/鬼怪神魔/搜神记" \
+            "resources/谴责公案/儒林外史" \
+            "resources/谴责公案/官场现形记" \
+            "resources/谴责公案/孽海花" \
+            "resources/谴责公案/二十年目睹之怪现状" \
+            "resources/历史演义/东周列国志" \
+            "resources/历史演义/隋唐演义" \
+            "resources/英雄传奇/说岳全传"
+          du -sh .
+
+      - name: 生成古典小说
+        run: python3 .github/scripts/add_classic_novels.py --source /tmp/cn
+
+      - name: 重建目录
+        run: python3 .github/scripts/build_catalog.py
+
+      - name: 校验
+        run: python3 .github/scripts/validate_repo.py
+
+      - name: 提交
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "古典小说" catalog.json CATALOG.md
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "data: 新增古典小说系列"
+          git push
