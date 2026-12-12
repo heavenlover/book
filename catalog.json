@@ -6,9 +6,9 @@
       "files": 125
     },
     {
-      "bytes": 474985309,
+      "bytes": 481150028,
       "ext": "txt",
-      "files": 158
+      "files": 169
     },
     {
       "bytes": 24566961,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 577,
+  "content_files": 588,
   "files": [
     {
       "bytes": 3914315,
@@ -1830,6 +1830,116 @@
       "series": "二十四史",
       "sha256": "f5f5ae813f34dc8cd50c20ef9bac9cfccd9e42fa6d473bfbc1d783be8b2f8e5c",
       "title": "魏书"
+    },
+    {
+      "bytes": 573458,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "从地球到月球·环绕月球（英文公版）.txt",
+      "path": "凡尔纳/从地球到月球·环绕月球（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "02b4d49d2eef00cc86bddf9510be04a75392f2b6e4bcebf997272175207bd383",
+      "title": "从地球到月球·环绕月球（英文公版）"
+    },
+    {
+      "bytes": 395400,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "八十天环游地球（英文公版）.txt",
+      "path": "凡尔纳/八十天环游地球（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "cc2b53b662001ff3aacc83cb31a05185f2af8d78cd54b069ea1f49655d41a9f0",
+      "title": "八十天环游地球（英文公版）"
+    },
+    {
+      "bytes": 75429,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "地底旅行（鲁迅译）.txt",
+      "path": "凡尔纳/地底旅行（鲁迅译）.txt",
+      "series": "凡尔纳",
+      "sha256": "f0f912833c18e8e3cbc7f962f4e98c7c2adb261e58d4320ce4e0c3673cb854a9",
+      "title": "地底旅行（鲁迅译）"
+    },
+    {
+      "bytes": 506503,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "地心游记（英文公版）.txt",
+      "path": "凡尔纳/地心游记（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "32b994c167a6757165a08a0c73ccb1bea0ee08073cc5520f5381011bf07c6b79",
+      "title": "地心游记（英文公版）"
+    },
+    {
+      "bytes": 620182,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "太阳系历险记（英文公版）.txt",
+      "path": "凡尔纳/太阳系历险记（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "14e45c301d8d899d70c323181f7b5c9030fb27197cb8f3d9285a263b9d234452",
+      "title": "太阳系历险记（英文公版）"
+    },
+    {
+      "bytes": 143143,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "月界旅行（鲁迅译）.txt",
+      "path": "凡尔纳/月界旅行（鲁迅译）.txt",
+      "series": "凡尔纳",
+      "sha256": "634b15b253387ad694b2340d1c8ee9cf0454743c1656c99523eab98f12c561cb",
+      "title": "月界旅行（鲁迅译）"
+    },
+    {
+      "bytes": 940770,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "格兰特船长的儿女（英文公版）.txt",
+      "path": "凡尔纳/格兰特船长的儿女（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "9c0a1c2e21653b29c79b192ae56957427f082ca1ef25df4af55abae7bdc2a066",
+      "title": "格兰特船长的儿女（英文公版）"
+    },
+    {
+      "bytes": 567719,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "气球上的五星期（英文公版）.txt",
+      "path": "凡尔纳/气球上的五星期（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "cadc812b4495d55d98fbccbdf755f4720acd12c776ae991c63b94594dc365147",
+      "title": "气球上的五星期（英文公版）"
+    },
+    {
+      "bytes": 625703,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "海底两万里（英文公版）.txt",
+      "path": "凡尔纳/海底两万里（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "0d9aad415b2c6904c3b06f944505309cf90790223829f99a2172cefaaec95c98",
+      "title": "海底两万里（英文公版）"
+    },
+    {
+      "bytes": 1148018,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "神秘岛（英文公版）.txt",
+      "path": "凡尔纳/神秘岛（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "a26ff0e417bd9091fbe06603542bdb5153c5474dfdf9ba407f1cc9e2681fe4d3",
+      "title": "神秘岛（英文公版）"
+    },
+    {
+      "bytes": 568394,
+      "ext": "txt",
+      "kind": "文本",
+      "name": "米歇尔·斯特罗戈夫（英文公版）.txt",
+      "path": "凡尔纳/米歇尔·斯特罗戈夫（英文公版）.txt",
+      "series": "凡尔纳",
+      "sha256": "1d3728e9bcbfa39ca13d934d3b6a1dd95cde6fa7787f34ce9b31d4c48b57c94d",
+      "title": "米歇尔·斯特罗戈夫（英文公版）"
     },
     {
       "bytes": 16426523,
@@ -7187,6 +7297,14 @@
       "source": "公开整理的古籍文本"
     },
     {
+      "bytes": 6164719,
+      "description": "儒勒·凡尔纳科幻小说：鲁迅早期译本 + Project Gutenberg 英文公版",
+      "files": 11,
+      "license": "原文与鲁迅译本公版；英文版按 Project Gutenberg 许可",
+      "name": "凡尔纳",
+      "source": "react-laravel/dogeow（鲁迅译文）；Project Gutenberg"
+    },
+    {
       "bytes": 20609122,
       "description": "不属于固定系列的单册",
       "files": 1,
@@ -7195,5 +7313,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1308622670
+  "total_bytes": 1314787389
 }
