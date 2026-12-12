@@ -58,6 +58,10 @@ TARGETS = [
 
 VOLUME_FILE_RE = re.compile(r"^(\d{3})_.*\.md$")
 
+MODERN_CHARS = set("的了是这那们很都也没被让给对从向已经但就才还再又并且")
+CLASSICAL_CHARS = set("之乎者也矣焉哉曰其乃遂皆弗未莫诸")
+PUNCTUATION = "，。；：、！？：“”‘’（）《》"
+
 
 def heading_from(path: Path) -> str:
     stem = re.sub(r"^\d{3}_", "", path.stem)
@@ -65,29 +69,49 @@ def heading_from(path: Path) -> str:
     return stem.replace("_", "·").strip()
 
 
-def extract_translation(text: str) -> tuple[str, int]:
-    paragraphs: list[str] = []
-    for raw in text.splitlines():
-        line = raw.strip()
-        if not line.startswith(">"):
-            continue
-        body = line[1:].strip()
-        if not body or body in {"（本卷完）", "*（本卷完）*", "---"}:
-            continue
-        paragraphs.append(body)
-    return "\n\n".join(paragraphs), len(paragraphs)
+def is_heading(line: str) -> bool:
+    if line.startswith(("#", "*", "---", "<!--", "△")):
+        return True
+    return len(line) <= 12 and not any(ch in line for ch in PUNCTUATION)
 
 
-def extract_original(text: str) -> str:
-    paragraphs: list[str] = []
-    for raw in text.splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        if line.startswith(("#", ">", "---", "<!--", "*（本卷完）")):
-            continue
-        paragraphs.append(line)
-    return "\n\n".join(paragraphs)
+def modern_score(text: str) -> float:
+    size = max(len(text), 1)
+    modern = sum(text.count(ch) for ch in MODERN_CHARS) / size
+    classical = sum(text.count(ch) for ch in CLASSICAL_CHARS) / size
+    return modern - classical
+
+
+def analyze(text: str) -> tuple[list[str], list[str], str]:
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    marked = [line[1:].strip() for line in lines if line.startswith(">")]
+    marked = [line for line in marked if line and line not in {"（本卷完）", "*（本卷完）*", "---"}]
+    if marked:
+        original = [
+            line for line in lines
+            if not line.startswith((">", "#", "*", "---", "<!--")) and not is_heading(line)
+        ]
+        return marked, original, "marked"
+
+    paragraphs = [line for line in lines if not is_heading(line)]
+    if not paragraphs:
+        return [], [], "empty"
+    scores = [modern_score(paragraph) for paragraph in paragraphs]
+    modern_ratio = sum(score > 0 for score in scores) / len(paragraphs)
+
+    if modern_ratio >= 0.8:
+        return paragraphs, [], "translation-only"
+    if modern_ratio >= 0.25:
+        even = scores[0::2]
+        odd = scores[1::2]
+        average = lambda values: sum(values) / max(len(values), 1)
+        if average(odd) >= average(even):
+            return paragraphs[1::2], paragraphs[0::2], "alternating"
+        return paragraphs[0::2], paragraphs[1::2], "alternating-odd"
+
+    translation = [p for p, score in zip(paragraphs, scores) if score > 0]
+    original = [p for p, score in zip(paragraphs, scores) if score <= 0]
+    return translation, original, "score-fallback"
 
 
 def collapse(text: str) -> str:
@@ -127,14 +151,21 @@ def main() -> int:
 
         sections: list[tuple[str, str, str]] = []
         shortest = sys.maxsize
+        mode_counts: dict[str, int] = {}
         for path in files:
             text = path.read_text(encoding="utf-8-sig", errors="ignore")
             heading = heading_from(path)
-            translation, count = extract_translation(text)
-            original = extract_original(text)
+            translation_paras, original_paras, parsed_mode = analyze(text)
+            mode_counts[parsed_mode] = mode_counts.get(parsed_mode, 0) + 1
+            translation = "\n\n".join(translation_paras)
+            original = "\n\n".join(original_paras)
             body = translation if target["mode"] == "translation" else original
             if len(body) < 20:
-                print(f"{target['out']}: {path.name} 提取内容过短", file=sys.stderr)
+                print(
+                    f"{target['out']}: {path.name} 提取内容过短"
+                    f"（mode={parsed_mode}, trans={len(translation)}, orig={len(original)}）",
+                    file=sys.stderr,
+                )
                 return 1
             if target["mode"] == "translation":
                 shortest = min(shortest, len(translation))
@@ -146,6 +177,7 @@ def main() -> int:
                           encoding="utf-8", newline="\n")
         note = f"；源缺卷 {missing}" if missing else ""
         print(f"{target['out']}: {len(files)} 卷，{output.stat().st_size / 1048576:.1f} MB{note}")
+        print("  解析模式：" + "、".join(f"{key}={value}" for key, value in sorted(mode_counts.items())))
         if target["mode"] == "translation":
             print(f"  最短白话段 {shortest} 字")
 
