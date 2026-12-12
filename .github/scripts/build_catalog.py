@@ -19,6 +19,7 @@ SERIES_ORDER = [
     "四大名著与古典小说",
     "古典小说",
     "传奇小说",
+    "笔记小说",
     "资治通鉴",
     "马列经典",
     "经典古籍",
@@ -49,6 +50,11 @@ SERIES_META = {
     },
     "传奇小说": {
         "description": "唐传奇与传奇小说选本 19 部",
+        "source": "luoxuhai/chinese-novel HTML 章节",
+        "license": "原文公版；整理数据请遵循上游说明",
+    },
+    "笔记小说": {
+        "description": "唐宋笔记、志怪、史料与诗话 20 部",
         "source": "luoxuhai/chinese-novel HTML 章节",
         "license": "原文公版；整理数据请遵循上游说明",
     },
