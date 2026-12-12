@@ -11,6 +11,7 @@
 | 扫描/影印 PDF | 马列经典 124 个 PDF | 版权归原出版方 | 仅个人学习，不建议公开再分发 |
 | 开放许可词典 | 韦氏 1913、CC-CEDICT | 公版；CC BY-SA 4.0 | 韦氏可自由使用；CC-CEDICT 需署名并以相同许可共享 |
 | 整理文本 | chinese-poetry、chtxt、殆知阁等 | 诗文公版；整理/校点可能有权利 | 注明来源，商业使用需另行确认 |
+| 凡尔纳 | 鲁迅译本；Project Gutenberg 英文版 | 原文与鲁迅译本公版；英文版按 Gutenberg 许可 | 可再分发，保留署名与许可说明 |
 
 ## 分系列说明
 
@@ -26,6 +27,7 @@
 | 清史稿 | 原文据殆知阁古典文献语料；白话据 whewgg 文白对照本 | 原文公版；白话译文版权归原译者与整理者 |
 | 二十五史补编 | [whewgg/skill-The-Twenty-Four-Histories-history](https://github.com/whewgg/skill-The-Twenty-Four-Histories-history) 文白对照本 | 原文公版；白话译文版权归原译者与整理者；上游仓库 AGPL-3.0 |
 | 古文骈文 | 公开整理的古籍文本 | 公版 |
+| 凡尔纳 | 鲁迅译本据 [react-laravel/dogeow](https://github.com/react-laravel/dogeow)；英文版据 Project Gutenberg | 原文与鲁迅译本公版；英文版按 Project Gutenberg 许可 |
 | 其他单册 | 见文件说明 | 见文件说明 |
 
 ## 词典特别说明
@@ -40,6 +42,12 @@
 - 该上游仓库以 AGPL-3.0 发布；白话译文为后人所译，权利状态以其说明与原出版方为准。
 - 本仓库只提取 `>` 标记的白话段落，原文仍以各系列既有底本为准。
 
+## 凡尔纳
+
+- 《月界旅行》《地底旅行》为鲁迅 1903/1906 年据日译本转译的早期节译本，取自 [react-laravel/dogeow](https://github.com/react-laravel/dogeow) 收录的《鲁迅译文全集》电子文本。鲁迅 1936 年逝世，译本已进入公有领域。
+- 其余英文版取自 Project Gutenberg，保留原书版权页与许可说明；请遵循 Project Gutenberg 的使用条款。
+- 鲁迅译本为节译/改作，不是全译本；需要完整情节可读英文公版全本。
+
 ## 代码与元数据
 
 - `.github/scripts/`、`.github/workflows/`、`catalog.json`、`CATALOG.md` 等维护脚本与目录元数据可按 MIT 许可使用。
@@ -47,7 +55,7 @@
 
 ## 公开传播前的建议
 
-1. 保留公版原文、诗词、古文、清史稿、新元史原文与开放许可词典。
+1. 保留公版原文、诗词、古文、清史稿、新元史原文、凡尔纳与开放许可词典。
 2. 移除或私有化现代白话译本。
 3. 移除或私有化扫描/影印 PDF，或改为只保留外部链接。
 4. 在各系列 README 中保留来源与许可说明。

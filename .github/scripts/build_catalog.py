@@ -25,6 +25,7 @@ SERIES_ORDER = [
     "清史稿",
     "二十五史补编",
     "古文骈文",
+    "凡尔纳",
     "其他单册",
 ]
 
@@ -78,6 +79,11 @@ SERIES_META = {
         "description": "古文观止、文选、全唐文等总集",
         "source": "公开整理的古籍文本",
         "license": "公版",
+    },
+    "凡尔纳": {
+        "description": "儒勒·凡尔纳科幻小说：鲁迅早期译本 + Project Gutenberg 英文公版",
+        "source": "react-laravel/dogeow（鲁迅译文）；Project Gutenberg",
+        "license": "原文与鲁迅译本公版；英文版按 Project Gutenberg 许可",
     },
     "其他单册": {
         "description": "不属于固定系列的单册",
