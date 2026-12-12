@@ -6,7 +6,7 @@
       "files": 125
     },
     {
-      "bytes": 483902344,
+      "bytes": 483898234,
       "ext": "md",
       "files": 475
     },
@@ -1942,143 +1942,143 @@
       "title": "米歇尔·斯特罗戈夫（英文公版）"
     },
     {
-      "bytes": 239455,
+      "bytes": 239068,
       "ext": "md",
       "kind": "Markdown",
       "name": "世说新语.md",
       "path": "古典小说/世说新语.md",
       "series": "古典小说",
-      "sha256": "0b18c9abd59632f4166112cd7f5f4b3c5510d43af4affe145b4536d2262ce575",
+      "sha256": "4776ba93a68c812bd297e144826a6982a6d3f4253cf3f8e824e91c60867eb4d3",
       "title": "世说新语"
     },
     {
-      "bytes": 1995653,
+      "bytes": 1995595,
       "ext": "md",
       "kind": "Markdown",
       "name": "东周列国志.md",
       "path": "古典小说/东周列国志.md",
       "series": "古典小说",
-      "sha256": "80cb70eab6d98e5071c1f3b902efa5746d9616855eb44400bcdef89699ba6fd0",
+      "sha256": "3ce972585cf886b28bfd5d81b9340e1846c81f1026a523e3547e9c2b390cbd49",
       "title": "东周列国志"
     },
     {
-      "bytes": 1578953,
+      "bytes": 1578484,
       "ext": "md",
       "kind": "Markdown",
       "name": "二十年目睹之怪现状.md",
       "path": "古典小说/二十年目睹之怪现状.md",
       "series": "古典小说",
-      "sha256": "1a82c71cb236a333a88d212ecdd118375804cdcb78306a6376d4a2d8bb2bf790",
+      "sha256": "806ce3bd19a21dae27b043f8faccf16333de86ff04b25b9ea1d740120042ccbd",
       "title": "二十年目睹之怪现状"
     },
     {
-      "bytes": 985855,
+      "bytes": 985489,
       "ext": "md",
       "kind": "Markdown",
       "name": "儒林外史.md",
       "path": "古典小说/儒林外史.md",
       "series": "古典小说",
-      "sha256": "a354aa07c188112619e1eeb741be2b3f367f75c531c5697fd4d2367d359b9c8d",
+      "sha256": "0d3b9e9ebedb86dcf83179f6f2203c86c7b10eb0bd1dfab384cb4c3a93166de6",
       "title": "儒林外史"
     },
     {
-      "bytes": 766670,
+      "bytes": 766221,
       "ext": "md",
       "kind": "Markdown",
       "name": "子不语.md",
       "path": "古典小说/子不语.md",
       "series": "古典小说",
-      "sha256": "4fb95f2344c87324442dee2ea578310f4b76fcae57b684cfee650cd374530e90",
+      "sha256": "a06ca7779cc998b4ddc41b8434f5f2592122dd11857236849d8cec7d14d8621d",
       "title": "子不语"
     },
     {
-      "bytes": 739715,
+      "bytes": 739518,
       "ext": "md",
       "kind": "Markdown",
       "name": "孽海花.md",
       "path": "古典小说/孽海花.md",
       "series": "古典小说",
-      "sha256": "84372cf14fac7ff77294b945e10230dab67adaccefd297d61ef89f40c500e95a",
+      "sha256": "d3d330d550f96ecfac017c8b951edf9a04f3eb5bec93d1574b2336fe76a77e45",
       "title": "孽海花"
     },
     {
-      "bytes": 1987135,
+      "bytes": 1987004,
       "ext": "md",
       "kind": "Markdown",
       "name": "官场现形记.md",
       "path": "古典小说/官场现形记.md",
       "series": "古典小说",
-      "sha256": "3a870384c173a32f33ca3bfc20d7ccb003e1b2731339c0fd26887f295108b5d4",
+      "sha256": "574d37dedcbb8f4ae1cd53d08fdeed4ba1a620d1acba61aed15ff63627c6fd30",
       "title": "官场现形记"
     },
     {
-      "bytes": 1759119,
+      "bytes": 1758915,
       "ext": "md",
       "kind": "Markdown",
       "name": "封神演义.md",
       "path": "古典小说/封神演义.md",
       "series": "古典小说",
-      "sha256": "7880ae502b9cb1468f470e7e8ba8b45ab8bc6e177985ba8fca9c09a570e9e901",
+      "sha256": "4daa8b0983a31ed603cb16a9ac8936ad434d1eb42a3b71ec1d1703545266cf27",
       "title": "封神演义"
     },
     {
-      "bytes": 217426,
+      "bytes": 217228,
       "ext": "md",
       "kind": "Markdown",
       "name": "搜神记.md",
       "path": "古典小说/搜神记.md",
       "series": "古典小说",
-      "sha256": "ca9eda6668e1999a2b72a7a35ca59bdcc7e8345d879d4f2df93ee03fdeecddbd",
+      "sha256": "456d0bec1db944828ccf3f375d500c719384ba86ffcf18a42566d148e1870fe5",
       "title": "搜神记"
     },
     {
-      "bytes": 1454850,
+      "bytes": 1454162,
       "ext": "md",
       "kind": "Markdown",
       "name": "聊斋志异.md",
       "path": "古典小说/聊斋志异.md",
       "series": "古典小说",
-      "sha256": "1d3bba7a6aac5c788ff1e9cd1916d6d05d38f815db3dc50e70e855ddd79b0614",
+      "sha256": "e6d5b222cd68399c038074f4fbfcd7ae672b000c07c59aec6d5e70fd7913f914",
       "title": "聊斋志异"
     },
     {
-      "bytes": 1281698,
+      "bytes": 1281640,
       "ext": "md",
       "kind": "Markdown",
       "name": "说岳全传.md",
       "path": "古典小说/说岳全传.md",
       "series": "古典小说",
-      "sha256": "f1d2671c720a44e98f13ffa2d4047732cbd1f0e6690e653140720cc7f03c00b5",
+      "sha256": "2134bf3c4274b30b0558a4877c1805cb2299f63a427259428f36c35480855648",
       "title": "说岳全传"
     },
     {
-      "bytes": 1230535,
+      "bytes": 1230335,
       "ext": "md",
       "kind": "Markdown",
       "name": "镜花缘.md",
       "path": "古典小说/镜花缘.md",
       "series": "古典小说",
-      "sha256": "30572b091d9d5e0f055a1e508b7cbb8c6af50bf93266c8923322029115b672c4",
+      "sha256": "96f511bfc6ee0ffbc87a4da1d63611e6dd20752c4f7ede66be76b22edbc772fe",
       "title": "镜花缘"
     },
     {
-      "bytes": 1100317,
+      "bytes": 1099796,
       "ext": "md",
       "kind": "Markdown",
       "name": "阅微草堂笔记.md",
       "path": "古典小说/阅微草堂笔记.md",
       "series": "古典小说",
-      "sha256": "d20d9c2a74809758872b7a3c4662e5d0e11015e39710d21fccab8cba646f58d1",
+      "sha256": "654033d1944af4427689fe0bb7943f4b97354bd4ef3a1821d042437775c9cc1a",
       "title": "阅微草堂笔记"
     },
     {
-      "bytes": 1904669,
+      "bytes": 1904485,
       "ext": "md",
       "kind": "Markdown",
       "name": "隋唐演义.md",
       "path": "古典小说/隋唐演义.md",
       "series": "古典小说",
-      "sha256": "8dab2b9ee31c10d99b59ba5056a605543f6ee6095b426801d5190a28c986cb50",
+      "sha256": "7996877267da87e9e2a815243f83e904086593d671cc7ec620375c17154b3752",
       "title": "隋唐演义"
     },
     {
@@ -7373,7 +7373,7 @@
       "source": "hunterhug 整理本"
     },
     {
-      "bytes": 17242050,
+      "bytes": 17237940,
       "description": "世说新语、聊斋志异、儒林外史等 14 部",
       "files": 14,
       "license": "原文公版；整理数据请遵循上游说明",
@@ -7461,5 +7461,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1326872806
+  "total_bytes": 1326868696
 }
