@@ -8,7 +8,7 @@
     {
       "bytes": 447054287,
       "ext": "txt",
-      "files": 163
+      "files": 155
     },
     {
       "bytes": 24566961,
@@ -1507,7 +1507,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 582,
+  "content_files": 574,
   "files": [
     {
       "bytes": 1296883,
@@ -2180,16 +2180,6 @@
       "title": "清史稿"
     },
     {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "a.先秦兩漢篇.txt",
-      "path": "经典古籍/0.詩詞/a.先秦兩漢篇/a.先秦兩漢篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "a.先秦兩漢篇"
-    },
-    {
       "bytes": 134937,
       "ext": "txt",
       "kind": "文本",
@@ -2198,76 +2188,6 @@
       "series": "经典古籍",
       "sha256": "6667340966afb814cac7680b9119a1e96966c59fbfcb7913e42e13b241271b2e",
       "title": "詩經"
-    },
-    {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "b.魏晉篇.txt",
-      "path": "经典古籍/0.詩詞/b.魏晉篇/b.魏晉篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "b.魏晉篇"
-    },
-    {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "c.南北朝篇.txt",
-      "path": "经典古籍/0.詩詞/c.南北朝篇/c.南北朝篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "c.南北朝篇"
-    },
-    {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "d.隋唐篇.txt",
-      "path": "经典古籍/0.詩詞/d.隋唐篇/d.隋唐篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "d.隋唐篇"
-    },
-    {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "e.宋代篇.txt",
-      "path": "经典古籍/0.詩詞/e.宋代篇/e.宋代篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "e.宋代篇"
-    },
-    {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "f.金元篇.txt",
-      "path": "经典古籍/0.詩詞/f.金元篇/f.金元篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "f.金元篇"
-    },
-    {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "g.明代篇.txt",
-      "path": "经典古籍/0.詩詞/g.明代篇/g.明代篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "g.明代篇"
-    },
-    {
-      "bytes": 0,
-      "ext": "txt",
-      "kind": "文本",
-      "name": "h.清代篇.txt",
-      "path": "经典古籍/0.詩詞/h.清代篇/h.清代篇.txt",
-      "series": "经典古籍",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "title": "h.清代篇"
     },
     {
       "bytes": 13715,
@@ -7331,6 +7251,16 @@
     }
   ],
   "generated_by": ".github/scripts/build_catalog.py",
+  "placeholder_files": [
+    "经典古籍/0.詩詞/a.先秦兩漢篇/a.先秦兩漢篇.txt",
+    "经典古籍/0.詩詞/b.魏晉篇/b.魏晉篇.txt",
+    "经典古籍/0.詩詞/c.南北朝篇/c.南北朝篇.txt",
+    "经典古籍/0.詩詞/d.隋唐篇/d.隋唐篇.txt",
+    "经典古籍/0.詩詞/e.宋代篇/e.宋代篇.txt",
+    "经典古籍/0.詩詞/f.金元篇/f.金元篇.txt",
+    "经典古籍/0.詩詞/g.明代篇/g.明代篇.txt",
+    "经典古籍/0.詩詞/h.清代篇/h.清代篇.txt"
+  ],
   "repository": "heavenlover/book",
   "schema": 1,
   "series": [
@@ -7369,7 +7299,7 @@
     {
       "bytes": 81941386,
       "description": "chtxt 精校繁体公版古籍，按经史子集分类",
-      "files": 65,
+      "files": 57,
       "license": "公版古籍；精校整理本请遵循上游说明",
       "name": "经典古籍",
       "source": "bgc2017/chtxt"
