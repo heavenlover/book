@@ -10,6 +10,12 @@ import sys
 import urllib.request
 from pathlib import Path
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from markdown_utils import to_markdown  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "凡尔纳"
 MB = 1024 * 1024
@@ -84,20 +90,20 @@ def build_chinese(source: Path) -> tuple[str, list[tuple[str, int]]]:
         raise SystemExit(f"missing source dir: {directory}")
     written: list[tuple[str, int]] = []
     for book in CHINESE_BOOKS:
-        parts = [book["title"], ""]
+        parts = [f"# {book['title']}", ""]
         if book["preface"]:
             preface = find_chapter(directory, book["preface"])
             lines = clean_lines(preface)
             if len(lines) < 2:
                 raise SystemExit(f"empty preface: {preface.name}")
-            parts.extend([lines[0], "", "\n\n".join(lines[1:]), ""])
+            parts.extend([f"## {lines[0]}", "", "\n\n".join(lines[1:]), ""])
         for keyword in book["keywords"]:
             path = find_chapter(directory, keyword)
             lines = clean_lines(path)
             if len(lines) < 2:
                 raise SystemExit(f"empty chapter: {path.name}")
-            parts.extend([lines[0], "", "\n\n".join(lines[1:]), ""])
-        output = OUT / f"{book['title']}.txt"
+            parts.extend([f"## {lines[0]}", "", "\n\n".join(lines[1:]), ""])
+        output = OUT / f"{book['title']}.md"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(collapse("\n".join(parts)), encoding="utf-8", newline="\n")
         written.append((output.name, output.stat().st_size))
@@ -128,8 +134,9 @@ def build_english() -> list[tuple[str, int]]:
     written: list[tuple[str, int]] = []
     for ebook_id, chinese_title, _english_title in GUTENBERG_BOOKS:
         text = fetch_gutenberg(ebook_id).replace("\r\n", "\n").replace("\r", "\n")
-        output = OUT / f"{chinese_title}（英文公版）.txt"
-        output.write_text(text, encoding="utf-8", newline="\n")
+        output = OUT / f"{chinese_title}（英文公版）.md"
+        output.write_text(to_markdown(f"{chinese_title}（英文公版）", text),
+                          encoding="utf-8", newline="\n")
         written.append((output.name, output.stat().st_size))
         print(f"{output.name}: Gutenberg #{ebook_id}，{output.stat().st_size / MB:.1f} MB")
     return written
@@ -139,13 +146,13 @@ def build_readme(chinese: list[tuple[str, int]], english: list[tuple[str, int]])
     sizes = dict(chinese + english)
     rows = []
     for book in CHINESE_BOOKS:
-        name = f"{book['title']}.txt"
+        name = f"{book['title']}.md"
         rows.append(
             f"| {book['title'].replace('（鲁迅译）', '')} | {book['source_title']} | "
             f"鲁迅译 | [{sizes[name] / 1024:.0f} KB](<{name}>) | {book['note']} |"
         )
     for ebook_id, chinese_title, english_title in GUTENBERG_BOOKS:
-        name = f"{chinese_title}（英文公版）.txt"
+        name = f"{chinese_title}（英文公版）.md"
         rows.append(
             f"| {chinese_title} | {english_title} | 英文公版 | "
             f"[{sizes[name] / MB:.1f} MB](<{name}>) | Gutenberg #{ebook_id} |"

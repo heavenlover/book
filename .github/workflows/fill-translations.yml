@@ -47,9 +47,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "二十四史/元史（白话文）.txt" "二十四史/明史（白话文）.txt" \
-            "二十四史/旧唐书（白话文）.txt" "二十五史补编" \
-            "清史稿/清史稿（白话文）.txt" catalog.json CATALOG.md
+          git add "二十四史/元史（白话文）.md" "二十四史/明史（白话文）.md" \
+            "二十四史/旧唐书（白话文）.md" "二十五史补编" \
+            "清史稿/清史稿（白话文）.md" catalog.json CATALOG.md
           if git diff --cached --quiet; then
             echo "没有变化，跳过提交"
             exit 0

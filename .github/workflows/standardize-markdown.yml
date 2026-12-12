@@ -1,0 +1,46 @@
+name: standardize-markdown
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standardize-markdown
+  cancel-in-progress: false
+
+jobs:
+  standardize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 转换书籍为 Markdown
+        run: python3 .github/scripts/to_markdown.py
+
+      - name: 重建目录
+        run: python3 .github/scripts/build_catalog.py
+
+      - name: 更新 README 统计
+        run: python3 .github/scripts/update_readme_counts.py
+
+      - name: 校验
+        run: python3 .github/scripts/validate_repo.py
+
+      - name: 提交
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "二十四史" "四大名著与古典小说" "经典古籍" "诗词" \
+            "古文骈文" "清史稿" "二十五史补编" "凡尔纳" \
+            README.md catalog.json CATALOG.md
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "refactor: 书籍统一为 Markdown"
+          git push

@@ -13,42 +13,42 @@ ROOT = Path(__file__).resolve().parents[2]
 TARGETS = [
     {
         "dir": "data/23元史/现代文",
-        "out": "二十四史/元史（白话文）.txt",
+        "out": "二十四史/元史（白话文）.md",
         "title": "元史（白话文）",
         "expected": 210,
         "mode": "translation",
     },
     {
         "dir": "data/24明史文白/现代文",
-        "out": "二十四史/明史（白话文）.txt",
+        "out": "二十四史/明史（白话文）.md",
         "title": "明史（白话文）",
         "expected": 332,
         "mode": "translation",
     },
     {
         "dir": "data/16旧唐书文白/现代文",
-        "out": "二十四史/旧唐书（白话文）.txt",
+        "out": "二十四史/旧唐书（白话文）.md",
         "title": "旧唐书（白话文）",
         "expected": 200,
         "mode": "translation",
     },
     {
         "dir": "data/25新元史文白/现代文",
-        "out": "二十五史补编/新元史（原文）.txt",
+        "out": "二十五史补编/新元史（原文）.md",
         "title": "新元史（原文）",
         "expected": 257,
         "mode": "original",
     },
     {
         "dir": "data/25新元史文白/现代文",
-        "out": "二十五史补编/新元史（白话文）.txt",
+        "out": "二十五史补编/新元史（白话文）.md",
         "title": "新元史（白话文）",
         "expected": 257,
         "mode": "translation",
     },
     {
         "dir": "data/26清史稿文白/现代文",
-        "out": "清史稿/清史稿（白话文）.txt",
+        "out": "清史稿/清史稿（白话文）.md",
         "title": "清史稿（白话文）",
         "expected": 529,
         "mode": "translation",
@@ -119,9 +119,9 @@ def collapse(text: str) -> str:
 
 
 def render(title: str, sections: list[tuple[str, str]]) -> str:
-    parts = [title, ""]
+    parts = [f"# {title}", ""]
     for heading, body in sections:
-        parts.extend([heading, "", body, ""])
+        parts.extend([f"## {heading}", "", body, ""])
     return collapse("\n".join(parts))
 
 

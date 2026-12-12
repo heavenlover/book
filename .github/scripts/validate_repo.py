@@ -126,7 +126,7 @@ def main() -> int:
             digest = sha256_file(path)
             hashes.setdefault(digest, []).append(relative)
 
-        if text is not None and path.suffix.lower() == ".md":
+        if text is not None and path.name in {"README.md", "CATALOG.md", "SOURCES.md"}:
             check_links(path, text)
 
     for digest, members in sorted(hashes.items()):

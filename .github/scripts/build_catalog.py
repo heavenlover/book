@@ -114,7 +114,7 @@ CN_DIGITS = {
     "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
 }
 CN_UNITS = {"十": 10, "百": 100, "千": 1000}
-VOLUME_RE = re.compile(r"^卷\s*(?:第|之)?\s*([0-9]+|[〇零一二三四五六七八九十百两]+)")
+VOLUME_RE = re.compile(r"^(?:#{1,6}\s*)?卷\s*(?:第|之)?\s*([0-9]+|[〇零一二三四五六七八九十百两]+)")
 
 
 def cn_to_int(text: str) -> int:
@@ -160,7 +160,7 @@ def count_chapter_headings(path: Path) -> int:
     count = 0
     with path.open("r", encoding="utf-8-sig", errors="ignore") as f:
         for line in f:
-            if "原文 段译" in line:
+            if "原文 段译" in line or re.match(r"^##\s+", line):
                 count += 1
     return count
 
@@ -222,7 +222,7 @@ def classify(series: str, name: str, suffix: str) -> str:
 
 def title_of(series: str, name: str) -> str:
     if series == "二十四史":
-        return re.sub(r"（(?:原文|白话文|裴松之注)）\.txt$", "", name)
+        return re.sub(r"（(?:原文|白话文|裴松之注)）\.(?:txt|md)$", "", name)
     if series == "资治通鉴":
         return re.sub(r"^\d{3}_", "", Path(name).stem)
     return Path(name).stem
@@ -279,19 +279,27 @@ def finish_note(note: str, record: dict) -> str:
     return note.rstrip("。") + extra + "。"
 
 
+def find_book(directory: Path, stem: str) -> Path:
+    for extension in (".md", ".txt"):
+        path = directory / f"{stem}{extension}"
+        if path.exists():
+            return path
+    return directory / f"{stem}.md"
+
+
 def history_completeness() -> list[dict]:
     directory = ROOT / "二十四史"
     records: list[dict] = []
     titles = list(HISTORY_ORDER)
     if directory.exists():
-        for path in sorted(directory.glob("*.txt")):
-            match = re.match(r"^(.+?)（(?:原文|白话文|裴松之注)）\.txt$", path.name)
+        for path in sorted(list(directory.glob("*.md")) + list(directory.glob("*.txt"))):
+            match = re.match(r"^(.+?)（(?:原文|白话文|裴松之注)）\.(?:txt|md)$", path.name)
             if match and match.group(1) not in titles:
                 titles.append(match.group(1))
 
     for title in titles:
-        original = directory / f"{title}（原文）.txt"
-        translated = directory / f"{title}（白话文）.txt"
+        original = find_book(directory, f"{title}（原文）")
+        translated = find_book(directory, f"{title}（白话文）")
         if not original.exists() and not translated.exists():
             continue
         original_volumes = volume_numbers(original)
@@ -424,15 +432,26 @@ def zizhitongjian_completeness() -> dict:
     }
 
 
+def resolve_book(relative: str) -> Path:
+    path = ROOT / relative
+    if path.exists():
+        return path
+    for extension in (".md", ".txt"):
+        candidate = path.with_suffix(extension)
+        if candidate.exists():
+            return candidate
+    return path
+
+
 def supplement_completeness() -> list[dict]:
     specs = [
-        ("新元史", "二十五史补编/新元史（原文）.txt", "二十五史补编/新元史（白话文）.txt", 257),
-        ("清史稿", "清史稿/清史稿.txt", "清史稿/清史稿（白话文）.txt", 529),
+        ("新元史", "二十五史补编/新元史（原文）.md", "二十五史补编/新元史（白话文）.md", 257),
+        ("清史稿", "清史稿/清史稿.md", "清史稿/清史稿（白话文）.md", 529),
     ]
     records: list[dict] = []
     for title, original_rel, translated_rel, expected in specs:
-        original = ROOT / original_rel
-        translated = ROOT / translated_rel
+        original = resolve_book(original_rel)
+        translated = resolve_book(translated_rel)
         original_volumes = volume_numbers(original)
         translated_volumes = volume_numbers(translated)
         expected_volumes = set(range(1, expected + 1))
