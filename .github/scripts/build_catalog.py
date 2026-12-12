@@ -299,6 +299,10 @@ def history_completeness() -> list[dict]:
         size_ratio = round(translated_size / original_size * 100, 1) if original_size else None
         original_ratio = round(len(original_volumes) / expected * 100, 1) if expected else None
         translated_ratio = round(len(translated_volumes) / expected * 100, 1) if expected else None
+        placeholder = count_marker(translated, "表略")
+        fallback = count_marker(translated, "上游暂无白话")
+        effective = max(0, len(translated_volumes) - placeholder - fallback)
+        effective_ratio = round(effective / expected * 100, 1) if expected else None
         if not original.exists() or not translated.exists():
             status = "missing-file"
         elif not original_volumes:
@@ -318,7 +322,7 @@ def history_completeness() -> list[dict]:
             sorted(set(range(1, expected + 1)) - translated_volumes)
             if expected and status in {"gaps", "low-confidence"} else []
         )
-        coverage = None if status in {"unrecognized", "unrecognized-translation", "missing-file"} else translated_ratio
+        coverage = None if status in {"unrecognized", "unrecognized-translation", "missing-file"} else effective_ratio
         if coverage is not None:
             coverage = min(coverage, 100.0)
 
@@ -332,10 +336,12 @@ def history_completeness() -> list[dict]:
             "translated_volumes": len(translated_volumes),
             "original_ratio": original_ratio,
             "translated_ratio": translated_ratio,
+            "effective_translated_volumes": effective,
+            "effective_ratio": effective_ratio,
             "coverage": coverage,
             "translated_size_ratio": size_ratio,
-            "placeholder_volumes": count_marker(translated, "表略"),
-            "fallback_volumes": count_marker(translated, "上游暂无白话"),
+            "placeholder_volumes": placeholder,
+            "fallback_volumes": fallback,
             "missing_volumes": [] if status == "unrecognized-translation" else missing,
             "missing_ranges": "未识别" if status == "unrecognized-translation" else fmt_ranges(missing),
             "estimated_missing_volumes": estimated_missing,
@@ -365,20 +371,22 @@ def history_completeness() -> list[dict]:
         elif status == "low-confidence":
             record["note"] = finish_note(
                 f"白话文件体积为原文的 {size_ratio:.1f}%，仅识别到 "
-                f"{len(translated_volumes)} 个卷标题（规范 {expected} {unit}）；"
-                f"估计缺 {len(estimated_missing)} 卷，识别率低，仅供参考。",
+                f"{len(translated_volumes)} 个卷标题，实际译出 {effective} 卷"
+                f"（规范 {expected} {unit}）；估计缺 {len(estimated_missing)} 卷，"
+                "识别率低，仅供参考。",
                 record,
             )
         elif status == "gaps":
             record["note"] = finish_note(
-                f"规范 {expected} {unit}，白话识别 {len(translated_volumes)} 卷"
-                f"（{translated_ratio:.1f}%），估计缺 {len(estimated_missing)} 卷；"
+                f"规范 {expected} {unit}，已生成 {len(translated_volumes)} 卷，"
+                f"实际译出 {effective} 卷，估计缺 {len(estimated_missing)} 卷；"
                 "卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
                 record,
             )
         elif status == "complete":
             record["note"] = finish_note(
-                f"规范 {expected} {unit}，白话识别 {len(translated_volumes)} 卷，达到规范卷数。",
+                f"规范 {expected} {unit}，已生成 {len(translated_volumes)} 卷，"
+                f"实际译出 {effective} 卷。",
                 record,
             )
         elif status == "missing-file":
@@ -423,9 +431,14 @@ def supplement_completeness() -> list[dict]:
         translated_volumes = volume_numbers(translated)
         expected_volumes = set(range(1, expected + 1))
         missing = sorted(expected_volumes - translated_volumes)
-        coverage = round(len(translated_volumes & expected_volumes) / expected * 100, 1)
+        placeholder = count_marker(translated, "表略")
+        fallback = count_marker(translated, "上游暂无白话")
+        effective = max(0, len(translated_volumes) - placeholder - fallback)
+        effective_ratio = round(effective / expected * 100, 1)
+        coverage = effective_ratio
         if not original.exists() or not translated.exists():
             status = "missing-file"
+            coverage = None
         elif not translated_volumes:
             status = "unrecognized-translation"
             coverage = None
@@ -434,8 +447,6 @@ def supplement_completeness() -> list[dict]:
         else:
             status = "complete"
 
-        placeholder = count_marker(translated, "表略")
-        fallback = count_marker(translated, "上游暂无白话")
         extras = []
         if fallback:
             extras.append(f"{fallback} 卷以原文代替白话")
@@ -445,11 +456,14 @@ def supplement_completeness() -> list[dict]:
 
         if status == "gaps":
             base = (
-                f"规范 {expected} 卷，白话识别 {len(translated_volumes)} 卷，"
-                f"缺卷 {fmt_ranges(missing)}。"
+                f"规范 {expected} 卷，已生成 {len(translated_volumes)} 卷，"
+                f"实际译出 {effective} 卷，缺卷 {fmt_ranges(missing)}。"
             )
         elif status == "complete":
-            base = f"规范 {expected} 卷，白话识别 {len(translated_volumes)} 卷。"
+            base = (
+                f"规范 {expected} 卷，已生成 {len(translated_volumes)} 卷，"
+                f"实际译出 {effective} 卷。"
+            )
         elif status == "unrecognized-translation":
             base = "白话文件未识别到“卷X”标题。"
         else:
@@ -463,6 +477,8 @@ def supplement_completeness() -> list[dict]:
             "expected_volumes": expected,
             "original_volumes": len(original_volumes),
             "translated_volumes": len(translated_volumes),
+            "effective_translated_volumes": effective,
+            "effective_ratio": effective_ratio,
             "coverage": coverage,
             "placeholder_volumes": placeholder,
             "fallback_volumes": fallback,
@@ -529,10 +545,11 @@ def render_catalog(data: dict) -> str:
         "",
         "## 二十四史白话本完整度",
         "",
-        "规范卷数按通行卷次；白话覆盖率 = 白话识别卷数 / 规范卷数。",
+        "规范卷数按通行卷次；实际译出率 = 实际译出卷数 / 规范卷数。",
+        "实际译出不含“表略”占位与以原文代替白话的卷。",
         "卷标题格式差异可能导致识别偏差，逐卷估算见 `catalog.json`。",
         "",
-        "| 书名 | 规范卷数 | 原文识别 | 白话识别 | 白话覆盖率 | 说明 |",
+        "| 书名 | 规范卷数 | 原文识别 | 白话识别 | 实际译出率 | 说明 |",
         "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
     for record in data["completeness"]["二十四史"]:
@@ -562,7 +579,7 @@ def render_catalog(data: dict) -> str:
         "",
         "## 补编与清史稿白话",
         "",
-        "| 书名 | 规范卷数 | 原文识别 | 白话识别 | 白话覆盖率 | 说明 |",
+        "| 书名 | 规范卷数 | 原文识别 | 白话识别 | 实际译出率 | 说明 |",
         "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
     for record in data["completeness"]["补编"]:
