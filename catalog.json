@@ -6,7 +6,7 @@
       "files": 125
     },
     {
-      "bytes": 543179084,
+      "bytes": 543174443,
       "ext": "md",
       "files": 520
     },
@@ -2402,13 +2402,13 @@
       "title": "英烈传"
     },
     {
-      "bytes": 2004690,
+      "bytes": 2000865,
       "ext": "md",
       "kind": "Markdown",
       "name": "荡寇志.md",
       "path": "古典小说/荡寇志.md",
       "series": "古典小说",
-      "sha256": "b4b36435dfc6d99ca98569a55646ebed0334dd38f5dac9eeb490abe7dc896063",
+      "sha256": "979a3e1addf44a3e967eda6700640f815104f44c34f9d99a53789f36b1493453",
       "title": "荡寇志"
     },
     {
@@ -2442,13 +2442,13 @@
       "title": "西汉演义"
     },
     {
-      "bytes": 130632,
+      "bytes": 129816,
       "ext": "md",
       "kind": "Markdown",
       "name": "西游补.md",
       "path": "古典小说/西游补.md",
       "series": "古典小说",
-      "sha256": "c95ba73ba8970f24a965571dcd15b846bafe6b13f615ca1e1fb93f0841ef0246",
+      "sha256": "350a3dbb0fa484baa9ef1650c02048d23954f678f0933db7038f2192826df826",
       "title": "西游补"
     },
     {
@@ -7823,7 +7823,7 @@
       "source": "hunterhug 整理本"
     },
     {
-      "bytes": 76518790,
+      "bytes": 76514149,
       "description": "世说新语、聊斋志异、儒林外史等 14 部",
       "files": 59,
       "license": "原文公版；整理数据请遵循上游说明",
@@ -7911,5 +7911,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1386149546
+  "total_bytes": 1386144905
 }
