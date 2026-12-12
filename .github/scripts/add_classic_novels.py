@@ -77,7 +77,35 @@ BOOKS = [
 ]
 
 
+NAV_LABELS = {
+    "上一章", "下一章", "上一页", "下一页", "返回目录", "返回书页",
+    "章节目录", "加入书签", "推荐本书", "手机阅读", "电脑阅读",
+    "章节错误", "点此举报",
+}
+NAV_MARKERS = tuple(NAV_LABELS)
+BAD_MARKERS = ("zj_waps2", "mingqingxiaoshuo", "www.", "http://", "https://")
+
+
+def is_nav_line(line: str) -> bool:
+    compact = re.sub(r"\s+", "", line)
+    if not compact:
+        return True
+    if any(marker in compact for marker in BAD_MARKERS):
+        return True
+    if compact in NAV_LABELS:
+        return True
+    if len(compact) <= 30 and any(
+        marker in compact for marker in ("章节错误", "点此举报", "加入书签", "推荐本书", "手机阅读", "电脑阅读")
+    ):
+        return True
+    hits = sum(1 for marker in NAV_MARKERS if marker in compact)
+    return hits >= 2 and len(compact) <= 40
+
+
 def clean_html(text: str) -> list[str]:
+    text = re.sub(r"(?is)<script\b[^>]*>.*?</script>", "", text)
+    text = re.sub(r"(?is)<script\b[^>]*>.*", "", text)
+    text = re.sub(r"(?is)<style\b[^>]*>.*?</style>", "", text)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     text = re.sub(r"(?i)<br\s*/?>", "\n", text)
     text = re.sub(r"(?i)</(?:p|div|h[1-6]|li|tr)>", "\n\n", text)
@@ -90,7 +118,7 @@ def clean_html(text: str) -> list[str]:
         lines = []
         for raw in block.splitlines():
             line = re.sub(r"[ \t\u3000]+", " ", raw).strip()
-            if line:
+            if line and not is_nav_line(line):
                 lines.append(line)
         if lines:
             paragraphs.append("  \n".join(lines))
@@ -146,9 +174,14 @@ def build_book(title: str, directory: Path, category: str) -> dict:
             missing += 1
         parts.extend([f"## {chapter_title}", "", "\n\n".join(paragraphs), ""])
 
+    content = re.sub(r"\n{3,}", "\n\n", "\n".join(parts)).strip() + "\n"
+    if "zj_waps2" in content:
+        raise SystemExit(f"{title}: 仍含 zj_waps2 脚本残留")
+    for marker in ("上一章", "下一章", "返回目录"):
+        if re.search(rf"(?m)^{marker}\s*$", content):
+            raise SystemExit(f"{title}: 仍含导航行 {marker}")
     output = OUT / f"{title}.md"
-    output.write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(parts)).strip() + "\n",
-                      encoding="utf-8", newline="\n")
+    output.write_text(content, encoding="utf-8", newline="\n")
     size = output.stat().st_size
     print(f"{title}: {len(pairs)} 节，{size / MB:.2f} MB，缺文 {missing}")
     return {
