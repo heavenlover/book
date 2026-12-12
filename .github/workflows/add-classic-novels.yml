@@ -108,7 +108,28 @@ jobs:
             "resources/世态人情/林兰香" \
             "resources/世态人情/型世言" \
             "resources/世态人情/十二楼" \
-            "resources/世态人情/西湖二集"
+            "resources/世态人情/西湖二集" \
+            "resources/世态人情/好逑传" \
+            "resources/世态人情/玉娇梨" \
+            "resources/世态人情/平山冷燕" \
+            "resources/世态人情/金云翘传" \
+            "resources/世态人情/连城璧" \
+            "resources/世态人情/连城璧外编" \
+            "resources/世态人情/情史" \
+            "resources/世态人情/铁花仙史" \
+            "resources/历史演义/上古秘史" \
+            "resources/历史演义/续三国演义" \
+            "resources/历史演义/皇清秘史" \
+            "resources/历史演义/五虎征西" \
+            "resources/历史演义/五虎平南" \
+            "resources/历史演义/开辟演义" \
+            "resources/历史演义/周朝秘史" \
+            "resources/历史演义/东汉秘史" \
+            "resources/鬼怪神魔/绣云阁" \
+            "resources/鬼怪神魔/女聊斋志异" \
+            "resources/鬼怪神魔/唐三藏西游释厄传" \
+            "resources/鬼怪神魔/达摩出身传灯传" \
+            "resources/鬼怪神魔/升仙传"
           du -sh .
 
       - name: 生成古典小说
