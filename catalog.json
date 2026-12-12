@@ -1282,12 +1282,12 @@
         "missing_ranges": "无",
         "missing_volumes": [],
         "note": "规范 257 卷，已生成 257 卷，实际译出 249 卷，其中 4 卷以原文代替白话，4 卷为“表略”占位。",
-        "original_path": "二十五史补编/新元史（原文）.txt",
+        "original_path": "二十五史补编/新元史（原文）.md",
         "original_volumes": 257,
         "placeholder_volumes": 4,
         "status": "complete",
         "title": "新元史",
-        "translated_path": "二十五史补编/新元史（白话文）.txt",
+        "translated_path": "二十五史补编/新元史（白话文）.md",
         "translated_volumes": 257
       },
       {
@@ -1301,12 +1301,12 @@
           527
         ],
         "note": "规范 529 卷，已生成 528 卷，实际译出 449 卷，缺卷 527，其中 25 卷以原文代替白话，54 卷为“表略”占位。",
-        "original_path": "清史稿/清史稿.txt",
+        "original_path": "清史稿/清史稿.md",
         "original_volumes": 0,
         "placeholder_volumes": 54,
         "status": "gaps",
         "title": "清史稿",
-        "translated_path": "清史稿/清史稿（白话文）.txt",
+        "translated_path": "清史稿/清史稿（白话文）.md",
         "translated_volumes": 528
       }
     ],
