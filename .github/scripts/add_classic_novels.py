@@ -58,6 +58,16 @@ def same_title(first: str, title: str) -> bool:
     return bool(left and right and (left == right or left in right or right in left))
 
 
+def author_text(author) -> tuple[str, str]:
+    if isinstance(author, dict):
+        name = str(author.get("name") or "").strip()
+        dynasty = str(author.get("dynasty") or "").strip()
+        return name, "" if dynasty in {"", "未知"} else dynasty
+    if isinstance(author, (list, tuple)):
+        return "、".join(str(item) for item in author), ""
+    return str(author or "").strip(), ""
+
+
 def build_book(title: str, directory: Path, category: str) -> dict:
     info = json.loads((directory / "info.json").read_text(encoding="utf-8"))
     catalogues = info.get("catalogues", [])
@@ -76,11 +86,10 @@ def build_book(title: str, directory: Path, category: str) -> dict:
         ]
 
     parts = [f"# {title}", ""]
-    author = info.get("author")
-    if author:
-        if isinstance(author, (list, tuple)):
-            author = "、".join(str(item) for item in author)
-        parts.extend([f"> 作者：{author}", ""])
+    name, dynasty = author_text(info.get("author"))
+    if name:
+        prefix = f"（{dynasty}）" if dynasty else ""
+        parts.extend([f"> 作者：{prefix}{name}", ""])
 
     missing = 0
     for path, chapter_title in pairs:
@@ -99,7 +108,8 @@ def build_book(title: str, directory: Path, category: str) -> dict:
     print(f"{title}: {len(pairs)} 节，{size / MB:.2f} MB，缺文 {missing}")
     return {
         "title": title,
-        "author": str(author or ""),
+        "author": name,
+        "dynasty": dynasty,
         "category": category,
         "sections": len(pairs),
         "missing": missing,
