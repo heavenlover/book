@@ -6,9 +6,9 @@
       "files": 125
     },
     {
-      "bytes": 566277866,
+      "bytes": 583115122,
       "ext": "md",
-      "files": 583
+      "files": 604
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 710,
+  "content_files": 731,
   "files": [
     {
       "bytes": 3933974,
@@ -2162,6 +2162,16 @@
       "title": "三遂平妖传"
     },
     {
+      "bytes": 3054820,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "上古秘史.md",
+      "path": "古典小说/上古秘史.md",
+      "series": "古典小说",
+      "sha256": "0ec738f3f47f4467b0c6a8b576111d9bb18652d3d2418c658d0505d95ad4270e",
+      "title": "上古秘史"
+    },
+    {
       "bytes": 239068,
       "ext": "md",
       "kind": "Markdown",
@@ -2200,6 +2210,16 @@
       "series": "古典小说",
       "sha256": "a9fda375936f1a6ea11d5139719aea132576461a562ed9d7353a4f3d8dfc38db",
       "title": "东汉演义"
+    },
+    {
+      "bytes": 464912,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "东汉秘史.md",
+      "path": "古典小说/东汉秘史.md",
+      "series": "古典小说",
+      "sha256": "6dfcf80755a090453f9e3a84ff33b530f84105227c46fc00e469f7473b7e5b0e",
+      "title": "东汉秘史"
     },
     {
       "bytes": 131591,
@@ -2270,6 +2290,26 @@
       "series": "古典小说",
       "sha256": "b56f27094996b8d3f873e9782fa480e19b7e9065c5f36a4b6640920e12910068",
       "title": "五代残唐"
+    },
+    {
+      "bytes": 382081,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "五虎平南.md",
+      "path": "古典小说/五虎平南.md",
+      "series": "古典小说",
+      "sha256": "6b15d433362fd043cd4f0f5c933a1d2a02626d58a548302d3ecff933e60d8e7a",
+      "title": "五虎平南"
+    },
+    {
+      "bytes": 953639,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "五虎征西.md",
+      "path": "古典小说/五虎征西.md",
+      "series": "古典小说",
+      "sha256": "33f1aba6ff2ac32524a9bef45f44cb99276a594842e9692cfec388c52edc67b6",
+      "title": "五虎征西"
     },
     {
       "bytes": 1384544,
@@ -2362,6 +2402,16 @@
       "title": "十二楼"
     },
     {
+      "bytes": 547878,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "升仙传.md",
+      "path": "古典小说/升仙传.md",
+      "series": "古典小说",
+      "sha256": "731905a706063efb71c8e2cd6bf2cabd3414ea398b750a1fb4faf382f4090d98",
+      "title": "升仙传"
+    },
+    {
       "bytes": 1838486,
       "ext": "md",
       "kind": "Markdown",
@@ -2402,6 +2452,16 @@
       "title": "后西游记"
     },
     {
+      "bytes": 617465,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "周朝秘史.md",
+      "path": "古典小说/周朝秘史.md",
+      "series": "古典小说",
+      "sha256": "43dcf6d2764e84d5b2aad9f03650c19e48ee8e9de4813ce8872c479a98b82d48",
+      "title": "周朝秘史"
+    },
+    {
       "bytes": 1550403,
       "ext": "md",
       "kind": "Markdown",
@@ -2410,6 +2470,16 @@
       "series": "古典小说",
       "sha256": "1877642fe452130f9e5c525a6858b4b178c99ef0b8f966d9895e623f99c32aab",
       "title": "品花宝鉴"
+    },
+    {
+      "bytes": 344903,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "唐三藏西游释厄传.md",
+      "path": "古典小说/唐三藏西游释厄传.md",
+      "series": "古典小说",
+      "sha256": "016f55546168f2c63b5cc6188f56e3fc37cb4e42da706c5114e636da772ba3b0",
+      "title": "唐三藏西游释厄传"
     },
     {
       "bytes": 473791,
@@ -2492,6 +2562,26 @@
       "title": "女仙外史"
     },
     {
+      "bytes": 387655,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "女聊斋志异.md",
+      "path": "古典小说/女聊斋志异.md",
+      "series": "古典小说",
+      "sha256": "06feb091659baa079497663814a1e29f7c41b83f2a8dc92c8ab52ceb47e6a90b",
+      "title": "女聊斋志异"
+    },
+    {
+      "bytes": 368879,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "好逑传.md",
+      "path": "古典小说/好逑传.md",
+      "series": "古典小说",
+      "sha256": "b0154ad69367e3dce893f871cda9b9c4b63449769e45e1f4ed02da835a782afa",
+      "title": "好逑传"
+    },
+    {
       "bytes": 766221,
       "ext": "md",
       "kind": "Markdown",
@@ -2562,6 +2652,26 @@
       "title": "山海经"
     },
     {
+      "bytes": 402444,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "平山冷燕.md",
+      "path": "古典小说/平山冷燕.md",
+      "series": "古典小说",
+      "sha256": "27bbc71f1ec40f2d1ddc9503e268471945b8e2581a3b9a0b73ece6fff738764b",
+      "title": "平山冷燕"
+    },
+    {
+      "bytes": 313765,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "开辟演义.md",
+      "path": "古典小说/开辟演义.md",
+      "series": "古典小说",
+      "sha256": "843375e6adfbe1e44a250add8651eec39221888f8def839114b42a409c24fe0c",
+      "title": "开辟演义"
+    },
+    {
       "bytes": 2604958,
       "ext": "md",
       "kind": "Markdown",
@@ -2570,6 +2680,16 @@
       "series": "古典小说",
       "sha256": "84c4981888ee217ea47148af208cb9920a353d9943e8c77027cdfcdc808709cf",
       "title": "彭公案"
+    },
+    {
+      "bytes": 1460448,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "情史.md",
+      "path": "古典小说/情史.md",
+      "series": "古典小说",
+      "sha256": "ec4d25d65d965354ae172086593b20ce9c5baaa82fc63b49ef17399ce3950178",
+      "title": "情史"
     },
     {
       "bytes": 217228,
@@ -2702,6 +2822,26 @@
       "title": "狄青演义"
     },
     {
+      "bytes": 391530,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "玉娇梨.md",
+      "path": "古典小说/玉娇梨.md",
+      "series": "古典小说",
+      "sha256": "f6a29078fffa1f8feb1ddcbf746f2b0234c0f0c5c7f92d789855e059c10b28db",
+      "title": "玉娇梨"
+    },
+    {
+      "bytes": 1492551,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "皇清秘史.md",
+      "path": "古典小说/皇清秘史.md",
+      "series": "古典小说",
+      "sha256": "e910f4dffd45474d32602462864986b87c66c8ae0468d28978bddc3f6ed04d9e",
+      "title": "皇清秘史"
+    },
+    {
       "bytes": 627422,
       "ext": "md",
       "kind": "Markdown",
@@ -2710,6 +2850,26 @@
       "series": "古典小说",
       "sha256": "bb0a633f5c22c2dcd3770138f8e9de0bb5e4dd11be4074d9ad5f2400952f3672",
       "title": "粉妆楼"
+    },
+    {
+      "bytes": 1742250,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "绣云阁.md",
+      "path": "古典小说/绣云阁.md",
+      "series": "古典小说",
+      "sha256": "349fb27173d96054a83e6a6f9326e2e2dc1845b0c16b749e9f6c2eb180dda732",
+      "title": "绣云阁"
+    },
+    {
+      "bytes": 2387896,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "续三国演义.md",
+      "path": "古典小说/续三国演义.md",
+      "series": "古典小说",
+      "sha256": "c5a479c16907c0b08776ea55eac5ddc615d50fb7bc3b1e5e1bdd43f57d046a76",
+      "title": "续三国演义"
     },
     {
       "bytes": 1228247,
@@ -2862,6 +3022,36 @@
       "title": "说岳全传"
     },
     {
+      "bytes": 69980,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "达摩出身传灯传.md",
+      "path": "古典小说/达摩出身传灯传.md",
+      "series": "古典小说",
+      "sha256": "27bcd9af71056c49f229f845111cf5a1efc8d4b6b938d28fd95e984a6c1dbde4",
+      "title": "达摩出身传灯传"
+    },
+    {
+      "bytes": 543874,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "连城璧.md",
+      "path": "古典小说/连城璧.md",
+      "series": "古典小说",
+      "sha256": "a6d97439ac30b9cd03fba2e0b24ad613a89bf62dcf1e319ac794009cecfc24f5",
+      "title": "连城璧"
+    },
+    {
+      "bytes": 176571,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "连城璧外编.md",
+      "path": "古典小说/连城璧外编.md",
+      "series": "古典小说",
+      "sha256": "d815597408cea5b895f95fba0a45add34f08e4287552923bd426a558cdd2568a",
+      "title": "连城璧外编"
+    },
+    {
       "bytes": 369339,
       "ext": "md",
       "kind": "Markdown",
@@ -2880,6 +3070,26 @@
       "series": "古典小说",
       "sha256": "3afbd486113ea2c54556401cb80a6b11bef7602eba9390998c3d78c1bd9ffe77",
       "title": "醒世姻缘传"
+    },
+    {
+      "bytes": 318739,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "金云翘传.md",
+      "path": "古典小说/金云翘传.md",
+      "series": "古典小说",
+      "sha256": "a7c79e2eac4cc11caef11ddbaf942c04dc3d5db1b4d082fe7e4ec21120ae7290",
+      "title": "金云翘传"
+    },
+    {
+      "bytes": 414976,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "铁花仙史.md",
+      "path": "古典小说/铁花仙史.md",
+      "series": "古典小说",
+      "sha256": "2db1025da300ebd0a17df8ad2f31bee27d9c01413c6d8181c49257787e946a29",
+      "title": "铁花仙史"
     },
     {
       "bytes": 1051232,
@@ -8453,9 +8663,9 @@
       "source": "hunterhug 整理本"
     },
     {
-      "bytes": 94937671,
+      "bytes": 111774927,
       "description": "世说新语、聊斋志异、三侠五义等 83 部",
-      "files": 83,
+      "files": 104,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "古典小说",
       "source": "luoxuhai/chinese-novel HTML 章节"
@@ -8557,5 +8767,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1409248328
+  "total_bytes": 1426085584
 }
