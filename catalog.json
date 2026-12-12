@@ -6,9 +6,9 @@
       "files": 125
     },
     {
-      "bytes": 483898234,
+      "bytes": 515937355,
       "ext": "md",
-      "files": 475
+      "files": 496
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 602,
+  "content_files": 623,
   "files": [
     {
       "bytes": 3933974,
@@ -1942,6 +1942,26 @@
       "title": "米歇尔·斯特罗戈夫（英文公版）"
     },
     {
+      "bytes": 1529382,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "三侠五义.md",
+      "path": "古典小说/三侠五义.md",
+      "series": "古典小说",
+      "sha256": "e209d7b5eeff0f001536ad879d0890460801e30ef82234f4b9eb9f5f1cdbba6f",
+      "title": "三侠五义"
+    },
+    {
+      "bytes": 232020,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "三遂平妖传.md",
+      "path": "古典小说/三遂平妖传.md",
+      "series": "古典小说",
+      "sha256": "ad8143f66509924f49c24365c3e596eac3ffea8534e60bf0c8546c41eb845cef",
+      "title": "三遂平妖传"
+    },
+    {
       "bytes": 239068,
       "ext": "md",
       "kind": "Markdown",
@@ -1962,6 +1982,16 @@
       "title": "东周列国志"
     },
     {
+      "bytes": 131591,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "东游记.md",
+      "path": "古典小说/东游记.md",
+      "series": "古典小说",
+      "sha256": "69c9263581135709ce448984840998ba226b4be92ed411607321f24065966c4b",
+      "title": "东游记"
+    },
+    {
       "bytes": 1578484,
       "ext": "md",
       "kind": "Markdown",
@@ -1980,6 +2010,66 @@
       "series": "古典小说",
       "sha256": "0d3b9e9ebedb86dcf83179f6f2203c86c7b10eb0bd1dfab384cb4c3a93166de6",
       "title": "儒林外史"
+    },
+    {
+      "bytes": 1639820,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "儿女英雄传.md",
+      "path": "古典小说/儿女英雄传.md",
+      "series": "古典小说",
+      "sha256": "e6ff19404c988381031d16ebf3aa081656b563d60431c4693403f360e3666ce1",
+      "title": "儿女英雄传"
+    },
+    {
+      "bytes": 848349,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "后西游记.md",
+      "path": "古典小说/后西游记.md",
+      "series": "古典小说",
+      "sha256": "c06d2dd248e156883b85a8ffc8a23e105af06589d7d86357c3b150f888777acd",
+      "title": "后西游记"
+    },
+    {
+      "bytes": 1550403,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "品花宝鉴.md",
+      "path": "古典小说/品花宝鉴.md",
+      "series": "古典小说",
+      "sha256": "1877642fe452130f9e5c525a6858b4b178c99ef0b8f966d9895e623f99c32aab",
+      "title": "品花宝鉴"
+    },
+    {
+      "bytes": 556133,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "夜谭随录.md",
+      "path": "古典小说/夜谭随录.md",
+      "series": "古典小说",
+      "sha256": "ac29d5f90f912717c38d16e855efbe6baa479e246a2ef1881ec805475021d625",
+      "title": "夜谭随录"
+    },
+    {
+      "bytes": 13517528,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "太平广记.md",
+      "path": "古典小说/太平广记.md",
+      "series": "古典小说",
+      "sha256": "2d1dde84c6e7c8e5ff3ac3fc1184a8bc89551a7420485788d1e803ceeaa87039",
+      "title": "太平广记"
+    },
+    {
+      "bytes": 1038424,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "夷坚志.md",
+      "path": "古典小说/夷坚志.md",
+      "series": "古典小说",
+      "sha256": "1367979c40dd0100dd2c3a0a692a029a3684ea9d04bbe3a64e49b416320e1e97",
+      "title": "夷坚志"
     },
     {
       "bytes": 766221,
@@ -2012,6 +2102,16 @@
       "title": "官场现形记"
     },
     {
+      "bytes": 120644,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "宣室志.md",
+      "path": "古典小说/宣室志.md",
+      "series": "古典小说",
+      "sha256": "e0f096e4c8931377f61835a5d64409804e7e3760492b755d4bd03e2d2690eeb7",
+      "title": "宣室志"
+    },
+    {
       "bytes": 1758915,
       "ext": "md",
       "kind": "Markdown",
@@ -2020,6 +2120,16 @@
       "series": "古典小说",
       "sha256": "4daa8b0983a31ed603cb16a9ac8936ad434d1eb42a3b71ec1d1703545266cf27",
       "title": "封神演义"
+    },
+    {
+      "bytes": 1230214,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "小五义.md",
+      "path": "古典小说/小五义.md",
+      "series": "古典小说",
+      "sha256": "6877b5451906997e6f622b1bcf4d4e8a8da601ed5fed7ff9661e7b2be7277d9a",
+      "title": "小五义"
     },
     {
       "bytes": 217228,
@@ -2032,6 +2142,56 @@
       "title": "搜神记"
     },
     {
+      "bytes": 453778,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "杨家将传.md",
+      "path": "古典小说/杨家将传.md",
+      "series": "古典小说",
+      "sha256": "e2b45813387ffc5b8db76eb9f5d137cbc808e87728fbfd12887a9cdec4325120",
+      "title": "杨家将传"
+    },
+    {
+      "bytes": 747287,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "水浒后传.md",
+      "path": "古典小说/水浒后传.md",
+      "series": "古典小说",
+      "sha256": "4d26bcc7138c1fee9ababf0d2a74904795bf0319634fce27a13d16d54cedd700",
+      "title": "水浒后传"
+    },
+    {
+      "bytes": 2117322,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "济公全传.md",
+      "path": "古典小说/济公全传.md",
+      "series": "古典小说",
+      "sha256": "313ce52e232364a2e68ef8717e234fac885d8c20f25cee546fa4dae97e6d566f",
+      "title": "济公全传"
+    },
+    {
+      "bytes": 958779,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "海上花列传.md",
+      "path": "古典小说/海上花列传.md",
+      "series": "古典小说",
+      "sha256": "4a3c43b8980adfb67dc48e245cfd183be026f976535fa8ee46854bc277107dce",
+      "title": "海上花列传"
+    },
+    {
+      "bytes": 1228247,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "续小五义.md",
+      "path": "古典小说/续小五义.md",
+      "series": "古典小说",
+      "sha256": "5619278a7ddf77759dde895c3c207fc63b50bbc2166e6543486576c30c019322",
+      "title": "续小五义"
+    },
+    {
       "bytes": 1454162,
       "ext": "md",
       "kind": "Markdown",
@@ -2042,6 +2202,36 @@
       "title": "聊斋志异"
     },
     {
+      "bytes": 716248,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "花月痕.md",
+      "path": "古典小说/花月痕.md",
+      "series": "古典小说",
+      "sha256": "417d103ec1fcb2c5261907a81bc9a34636b1d5e55547a47e1f4d417ccee484b2",
+      "title": "花月痕"
+    },
+    {
+      "bytes": 130632,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "西游补.md",
+      "path": "古典小说/西游补.md",
+      "series": "古典小说",
+      "sha256": "c95ba73ba8970f24a965571dcd15b846bafe6b13f615ca1e1fb93f0841ef0246",
+      "title": "西游补"
+    },
+    {
+      "bytes": 607725,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "说唐.md",
+      "path": "古典小说/说唐.md",
+      "series": "古典小说",
+      "sha256": "31e542f325c089c0a6e571111eb5db67984d4a26cee2655908af2f1c0b616a8d",
+      "title": "说唐"
+    },
+    {
       "bytes": 1281640,
       "ext": "md",
       "kind": "Markdown",
@@ -2050,6 +2240,26 @@
       "series": "古典小说",
       "sha256": "2134bf3c4274b30b0558a4877c1805cb2299f63a427259428f36c35480855648",
       "title": "说岳全传"
+    },
+    {
+      "bytes": 369339,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "酉阳杂俎.md",
+      "path": "古典小说/酉阳杂俎.md",
+      "series": "古典小说",
+      "sha256": "f409ac0b9d930b2369ad7f02a12f635a8d8348845dc7524d957272c9c7a31475",
+      "title": "酉阳杂俎"
+    },
+    {
+      "bytes": 2315256,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "醒世姻缘传.md",
+      "path": "古典小说/醒世姻缘传.md",
+      "series": "古典小说",
+      "sha256": "3afbd486113ea2c54556401cb80a6b11bef7602eba9390998c3d78c1bd9ffe77",
+      "title": "醒世姻缘传"
     },
     {
       "bytes": 1230335,
@@ -7373,9 +7583,9 @@
       "source": "hunterhug 整理本"
     },
     {
-      "bytes": 17237940,
+      "bytes": 49277061,
       "description": "世说新语、聊斋志异、儒林外史等 14 部",
-      "files": 14,
+      "files": 35,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "古典小说",
       "source": "luoxuhai/chinese-novel HTML 章节"
@@ -7461,5 +7671,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1326868696
+  "total_bytes": 1358907817
 }
