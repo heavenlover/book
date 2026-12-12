@@ -6,9 +6,9 @@
       "files": 125
     },
     {
-      "bytes": 543174443,
+      "bytes": 561597965,
       "ext": "md",
-      "files": 520
+      "files": 544
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 647,
+  "content_files": 671,
   "files": [
     {
       "bytes": 3933974,
@@ -1992,6 +1992,26 @@
       "title": "东周列国志"
     },
     {
+      "bytes": 1363368,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "东度记.md",
+      "path": "古典小说/东度记.md",
+      "series": "古典小说",
+      "sha256": "fc030852b8d1efee4ee984f2719c10b6150e211da0e6f29ed71159abab979f51",
+      "title": "东度记"
+    },
+    {
+      "bytes": 453816,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "东汉演义.md",
+      "path": "古典小说/东汉演义.md",
+      "series": "古典小说",
+      "sha256": "a9fda375936f1a6ea11d5139719aea132576461a562ed9d7353a4f3d8dfc38db",
+      "title": "东汉演义"
+    },
+    {
       "bytes": 131591,
       "ext": "md",
       "kind": "Markdown",
@@ -2012,6 +2032,26 @@
       "title": "东西晋演义"
     },
     {
+      "bytes": 191466,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "九命奇冤.md",
+      "path": "古典小说/九命奇冤.md",
+      "series": "古典小说",
+      "sha256": "2ae09337015f6a8b964074a66a271af7e1225be7399c2145bb0b6c4b0779da2f",
+      "title": "九命奇冤"
+    },
+    {
+      "bytes": 1612818,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "二十四史通俗演义.md",
+      "path": "古典小说/二十四史通俗演义.md",
+      "series": "古典小说",
+      "sha256": "2888a1bac513cbca33f7e7f57b5902a763fcf2ef4d7d79eab9b4b7dce5a46f1e",
+      "title": "二十四史通俗演义"
+    },
+    {
       "bytes": 1578484,
       "ext": "md",
       "kind": "Markdown",
@@ -2020,6 +2060,16 @@
       "series": "古典小说",
       "sha256": "806ce3bd19a21dae27b043f8faccf16333de86ff04b25b9ea1d740120042ccbd",
       "title": "二十年目睹之怪现状"
+    },
+    {
+      "bytes": 401687,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "于公案.md",
+      "path": "古典小说/于公案.md",
+      "series": "古典小说",
+      "sha256": "2eddcc1902b29b9043e02a59e2c8b31568f1d9fa628003775149882c87e443bc",
+      "title": "于公案"
     },
     {
       "bytes": 341510,
@@ -2062,6 +2112,26 @@
       "title": "儿女英雄传"
     },
     {
+      "bytes": 1514838,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "八仙得道.md",
+      "path": "古典小说/八仙得道.md",
+      "series": "古典小说",
+      "sha256": "b5acac887465e4bd39cd8bc654d7827b2a965945285013f576fdc74a4bb4f772",
+      "title": "八仙得道"
+    },
+    {
+      "bytes": 1314380,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "刘公案.md",
+      "path": "古典小说/刘公案.md",
+      "series": "古典小说",
+      "sha256": "719749138790303b84351d1b503200cb7cd4015624d4a94edf434357a87e794c",
+      "title": "刘公案"
+    },
+    {
       "bytes": 137845,
       "ext": "md",
       "kind": "Markdown",
@@ -2082,6 +2152,26 @@
       "title": "包公传"
     },
     {
+      "bytes": 770810,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "北史演义.md",
+      "path": "古典小说/北史演义.md",
+      "series": "古典小说",
+      "sha256": "338f6403bacdf1156ca76183979176852fa68ba434e9e74a0b9412f900a085f7",
+      "title": "北史演义"
+    },
+    {
+      "bytes": 429798,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "十二楼.md",
+      "path": "古典小说/十二楼.md",
+      "series": "古典小说",
+      "sha256": "27bebfcf736815af80b09e50f730046fa135421d620f999aa12a746f29b1ecc1",
+      "title": "十二楼"
+    },
+    {
       "bytes": 1838486,
       "ext": "md",
       "kind": "Markdown",
@@ -2090,6 +2180,26 @@
       "series": "古典小说",
       "sha256": "29c5d01cb7746038f414b08763a460b327dec0db568d1342e697a3ca45ebf6ea",
       "title": "南北史演义"
+    },
+    {
+      "bytes": 620222,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "南史演义.md",
+      "path": "古典小说/南史演义.md",
+      "series": "古典小说",
+      "sha256": "0c581634d217a62c6f542f0370cc98260bf58e86faf53ac144a96f97e9ca51cf",
+      "title": "南史演义"
+    },
+    {
+      "bytes": 135419,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "南游记.md",
+      "path": "古典小说/南游记.md",
+      "series": "古典小说",
+      "sha256": "f7f0a7193f7d1000ee3318836cef6d51bdfc34d147316632d9c48aa2e016eb90",
+      "title": "南游记"
     },
     {
       "bytes": 848349,
@@ -2122,6 +2232,16 @@
       "title": "唐语林"
     },
     {
+      "bytes": 1008173,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "型世言.md",
+      "path": "古典小说/型世言.md",
+      "series": "古典小说",
+      "sha256": "d5dcc32f9d6f50bce976f3fec9a071ddaca3e1bdf825aacdec9bd5b72aee62e8",
+      "title": "型世言"
+    },
+    {
       "bytes": 556133,
       "ext": "md",
       "kind": "Markdown",
@@ -2140,6 +2260,16 @@
       "series": "古典小说",
       "sha256": "bf21c2865a0ba08d8faf61dce71b076e12b92e18b035b558a50de5c3815e4cd1",
       "title": "夜雨秋灯录"
+    },
+    {
+      "bytes": 641491,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "大宋中兴通俗演义.md",
+      "path": "古典小说/大宋中兴通俗演义.md",
+      "series": "古典小说",
+      "sha256": "d513d446d8e5a84d4ee9fbf601ca9e5a04fd6f7e6d5056e1494f6f130a61dfcc",
+      "title": "大宋中兴通俗演义"
     },
     {
       "bytes": 13517528,
@@ -2232,6 +2362,16 @@
       "title": "小五义"
     },
     {
+      "bytes": 118505,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "山海经.md",
+      "path": "古典小说/山海经.md",
+      "series": "古典小说",
+      "sha256": "85f3140a53e7f55f40011a8c0ed13afdaa84b39c369c0997cdb64459ee80f006",
+      "title": "山海经"
+    },
+    {
       "bytes": 2604958,
       "ext": "md",
       "kind": "Markdown",
@@ -2282,6 +2422,26 @@
       "title": "杨家将传"
     },
     {
+      "bytes": 628758,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "林公案.md",
+      "path": "古典小说/林公案.md",
+      "series": "古典小说",
+      "sha256": "901fdef307e32bf6221d427b97ab248f95701e1488470b52e0b70123c756d0f0",
+      "title": "林公案"
+    },
+    {
+      "bytes": 559269,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "林兰香.md",
+      "path": "古典小说/林兰香.md",
+      "series": "古典小说",
+      "sha256": "08307d40d83dbd1c2154d55130d7323a618b8c0de31ac8942e1234b9c6c5e819",
+      "title": "林兰香"
+    },
+    {
       "bytes": 747287,
       "ext": "md",
       "kind": "Markdown",
@@ -2312,6 +2472,16 @@
       "title": "海上花列传"
     },
     {
+      "bytes": 593694,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "海公大红袍全传.md",
+      "path": "古典小说/海公大红袍全传.md",
+      "series": "古典小说",
+      "sha256": "de79605e613af48f3d38d22522dc7329927671355614219af0e16de4df6d1dc6",
+      "title": "海公大红袍全传"
+    },
+    {
       "bytes": 968669,
       "ext": "md",
       "kind": "Markdown",
@@ -2330,6 +2500,16 @@
       "series": "古典小说",
       "sha256": "cd54bd070c1c9d4d0526ebe65c92e50578c14c450caf763dc92ce3122e62929d",
       "title": "狄公案"
+    },
+    {
+      "bytes": 690360,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "狄青演义.md",
+      "path": "古典小说/狄青演义.md",
+      "series": "古典小说",
+      "sha256": "fb4e7b020f53f450ea6b137b07e88c7e79716a24ed76a1b204a1e9aadb9df85f",
+      "title": "狄青演义"
     },
     {
       "bytes": 627422,
@@ -2360,6 +2540,16 @@
       "series": "古典小说",
       "sha256": "249d1210c417ae58310f3973d980f2868a0018322021000e08bbe390db5a9f93",
       "title": "续济公传"
+    },
+    {
+      "bytes": 1359937,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "续西游记.md",
+      "path": "古典小说/续西游记.md",
+      "series": "古典小说",
+      "sha256": "0ecd1f0158b2fb4c00550f4cfe48ea4f0e4be0e1217b3b87adbb5e9309263394",
+      "title": "续西游记"
     },
     {
       "bytes": 645248,
@@ -2452,6 +2642,16 @@
       "title": "西游补"
     },
     {
+      "bytes": 966523,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "西湖二集.md",
+      "path": "古典小说/西湖二集.md",
+      "series": "古典小说",
+      "sha256": "653b68d93ba26f2e7904f1f10bf24805f4eed0e28cc7acb968263097cd7a1ad4",
+      "title": "西湖二集"
+    },
+    {
       "bytes": 607725,
       "ext": "md",
       "kind": "Markdown",
@@ -2492,6 +2692,16 @@
       "title": "醒世姻缘传"
     },
     {
+      "bytes": 1051232,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "锋剑春秋.md",
+      "path": "古典小说/锋剑春秋.md",
+      "series": "古典小说",
+      "sha256": "2458a3881f449aff080e6deeec41ac4607dd6a65c9cbe6c2420e50a1b755b586",
+      "title": "锋剑春秋"
+    },
+    {
       "bytes": 1230335,
       "ext": "md",
       "kind": "Markdown",
@@ -2512,6 +2722,16 @@
       "title": "阅微草堂笔记"
     },
     {
+      "bytes": 862476,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "隋唐两朝志传.md",
+      "path": "古典小说/隋唐两朝志传.md",
+      "series": "古典小说",
+      "sha256": "606a776e1f7e843e78cc9e05726bfe67f6a8aed578162d9677389739653943b4",
+      "title": "隋唐两朝志传"
+    },
+    {
       "bytes": 1904485,
       "ext": "md",
       "kind": "Markdown",
@@ -2520,6 +2740,26 @@
       "series": "古典小说",
       "sha256": "7996877267da87e9e2a815243f83e904086593d671cc7ec620375c17154b3752",
       "title": "隋唐演义"
+    },
+    {
+      "bytes": 134057,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "雷峰塔奇传.md",
+      "path": "古典小说/雷峰塔奇传.md",
+      "series": "古典小说",
+      "sha256": "ab97ceb4320d61248046c82ec627f6ae4becb58c066b7805e151ebca1426d06d",
+      "title": "雷峰塔奇传"
+    },
+    {
+      "bytes": 1000425,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "飞龙全传.md",
+      "path": "古典小说/飞龙全传.md",
+      "series": "古典小说",
+      "sha256": "11a75ae2a73ca7df4e7a61aefd6318af3c13ce61dc2563397bf5d614763c9a9b",
+      "title": "飞龙全传"
     },
     {
       "bytes": 520711,
@@ -7823,9 +8063,9 @@
       "source": "hunterhug 整理本"
     },
     {
-      "bytes": 76514149,
+      "bytes": 94937671,
       "description": "世说新语、聊斋志异、儒林外史等 14 部",
-      "files": 59,
+      "files": 83,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "古典小说",
       "source": "luoxuhai/chinese-novel HTML 章节"
@@ -7911,5 +8151,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1386144905
+  "total_bytes": 1404568427
 }
