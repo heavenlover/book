@@ -18,6 +18,7 @@ SERIES_ORDER = [
     "二十四史",
     "四大名著与古典小说",
     "古典小说",
+    "传奇小说",
     "资治通鉴",
     "马列经典",
     "经典古籍",
@@ -42,7 +43,12 @@ SERIES_META = {
         "license": "原文公版；点校/整理本可能有权利",
     },
     "古典小说": {
-        "description": "世说新语、聊斋志异、儒林外史等 14 部",
+        "description": "世说新语、聊斋志异、三侠五义等 83 部",
+        "source": "luoxuhai/chinese-novel HTML 章节",
+        "license": "原文公版；整理数据请遵循上游说明",
+    },
+    "传奇小说": {
+        "description": "唐传奇与传奇小说选本 19 部",
         "source": "luoxuhai/chinese-novel HTML 章节",
         "license": "原文公版；整理数据请遵循上游说明",
     },

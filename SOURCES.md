@@ -12,6 +12,7 @@
 | 开放许可词典 | 韦氏 1913、CC-CEDICT | 公版；CC BY-SA 4.0 | 韦氏可自由使用；CC-CEDICT 需署名并以相同许可共享 |
 | 整理文本 | chinese-poetry、chtxt、殆知阁等 | 诗文公版；整理/校点可能有权利 | 注明来源，商业使用需另行确认 |
 | 古典小说 | luoxuhai/chinese-novel 整理本 | 原文公版；整理数据请遵循上游说明 | 可再分发，保留署名 |
+| 传奇小说 | luoxuhai/chinese-novel 整理本 | 原文公版；整理数据请遵循上游说明 | 可再分发，保留署名 |
 | 凡尔纳 | 鲁迅译本；Project Gutenberg 英文版 | 原文与鲁迅译本公版；英文版按 Gutenberg 许可 | 可再分发，保留署名与许可说明 |
 
 ## 分系列说明
@@ -21,6 +22,7 @@
 | 二十四史 | hunterhug 整理本、chtxt 精校古籍、殆知阁语料、《二十四史全译》文本；元史/明史/旧唐书白话据 whewgg 文白对照本补全 | 原文公版；白话译文版权归原译者与出版方 |
 | 四大名著与古典小说 | hunterhug 整理的古籍站点 | 原文公版；点校、注释与排版可能有权利 |
 | 古典小说 | [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) HTML 章节 | 原文公版；整理数据请遵循上游说明 |
+| 传奇小说 | [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) HTML 章节 | 原文公版；整理数据请遵循上游说明 |
 | 资治通鉴 | 公开整理的原文与白话译本 | 原文公版；白话译文版权归原译者与出版方 |
 | 马列经典 | 上游马列著作仓库 | 扫描/影印本版权归原出版方，仅个人学习 |
 | 经典古籍 | [bgc2017/chtxt](https://github.com/bgc2017/chtxt) | 公版古籍；精校整理本请遵循上游说明 |
@@ -52,9 +54,14 @@
 
 ## 古典小说
 
-- 世说新语、聊斋志异、儒林外史等 14 部取自 [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) 的 HTML 章节与 `info.json` 目录。
+- 世说新语、聊斋志异、儒林外史等 83 部取自 [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) 的 HTML 章节与 `info.json` 目录。
 - 原文均为公版；整理数据请遵循上游仓库说明。
 - 世说新语、聊斋志异在「经典古籍」「四大名著与古典小说」中另有版本，可互校。
+
+## 传奇小说
+
+- 莺莺传、霍小玉传、柳毅传、聂隐娘、虬髯客传等 19 部取自 [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) 的 HTML 章节与 `info.json` 目录。
+- 原文均为公版；整理数据请遵循上游仓库说明。
 
 ## 代码与元数据
 

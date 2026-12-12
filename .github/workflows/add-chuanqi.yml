@@ -1,0 +1,51 @@
+name: add-chuanqi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-chuanqi
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+
+      - name: 稀疏克隆传奇小说目录
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/cn
+          git clone --depth 1 --filter=blob:none --sparse \
+            https://github.com/luoxuhai/chinese-novel.git /tmp/cn
+          cd /tmp/cn
+          git sparse-checkout set --no-cone "resources/传奇小说"
+          du -sh .
+
+      - name: 生成传奇小说
+        run: python3 .github/scripts/add_chuanqi.py --source /tmp/cn
+
+      - name: 重建目录
+        run: python3 .github/scripts/build_catalog.py
+
+      - name: 校验
+        run: python3 .github/scripts/validate_repo.py
+
+      - name: 提交
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "传奇小说" catalog.json CATALOG.md
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "data: 新增传奇小说系列"
+          git push
