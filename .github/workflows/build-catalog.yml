@@ -35,6 +35,9 @@ jobs:
       - name: 生成目录与缺卷统计
         run: python3 .github/scripts/build_catalog.py
 
+      - name: 校验生成结果
+        run: python3 .github/scripts/validate_repo.py
+
       - name: 提交 catalog
         run: |
           set -euo pipefail

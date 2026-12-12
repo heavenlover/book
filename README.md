@@ -21,7 +21,7 @@
 
 合计 9 个系列、574 个内容文件（另有 8 个 0 字节占位文件），约 1221 MB。
 
-完整目录与白话缺卷统计见 [CATALOG.md](CATALOG.md)，逐文件清单见 [catalog.json](catalog.json)；统计不含各系列 README、`.gitkeep` 与 0 字节占位文件。
+完整目录与白话本完整度见 [CATALOG.md](CATALOG.md)，逐文件清单见 [catalog.json](catalog.json)；统计不含各系列 README、`.gitkeep` 与 0 字节占位文件。
 
 ## 阅读指引
 
@@ -52,7 +52,7 @@
 - `sync-books`：按目录同步其他仓库的书目；
 - `fetch-files`：按 raw 链接抓取指定文件到目录。
 - `build-dictionaries`：从上游重新抓取并生成韦氏 1913 与 CC-CEDICT；
-- `build-catalog`：重建 `catalog.json` 与 `CATALOG.md`，统计白话本缺卷；
+- `build-catalog`：重建 `catalog.json` 与 `CATALOG.md`，统计白话本完整度；
 - `validate`：检查编码、空文件、坏链接、重复文件与体积上限。
 
 在 **Actions** 页面手动触发，完成后自动提交。限制：单文件 < 100 MB、单次推送 < 2 GB，仓库建议控制在 5 GB 以内（当前约 1.2 GB）。

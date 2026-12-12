@@ -86,6 +86,16 @@ HISTORY_ORDER = [
     "新唐书", "旧五代史", "新五代史", "宋史", "辽史", "金史", "元史", "明史",
 ]
 
+EXPECTED_VOLUMES = {
+    "史记": 130, "汉书": 100, "后汉书": 120, "三国志": 65,
+    "晋书": 130, "宋书": 100, "南齐书": 59, "梁书": 56,
+    "陈书": 36, "魏书": 114, "北齐书": 50, "周书": 50,
+    "隋书": 85, "南史": 80, "北史": 100, "旧唐书": 200,
+    "新唐书": 225, "旧五代史": 150, "新五代史": 74, "宋史": 496,
+    "辽史": 116, "金史": 135, "元史": 210, "明史": 332,
+}
+EXPECTED_UNITS = {"史记": "篇"}
+
 CN_DIGITS = {
     "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
     "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
@@ -246,53 +256,90 @@ def history_completeness() -> list[dict]:
             continue
         original_volumes = volume_numbers(original)
         translated_volumes = volume_numbers(translated)
-        common = original_volumes & translated_volumes
         missing = sorted(original_volumes - translated_volumes)
         extra = sorted(translated_volumes - original_volumes)
-        coverage = round(len(common) / len(original_volumes) * 100, 1) if original_volumes else None
+        expected = EXPECTED_VOLUMES.get(title)
+        unit = EXPECTED_UNITS.get(title, "卷")
         original_size = original.stat().st_size if original.exists() else 0
         translated_size = translated.stat().st_size if translated.exists() else 0
         size_ratio = round(translated_size / original_size * 100, 1) if original_size else None
+        original_ratio = round(len(original_volumes) / expected * 100, 1) if expected else None
+        translated_ratio = round(len(translated_volumes) / expected * 100, 1) if expected else None
         if not original.exists() or not translated.exists():
             status = "missing-file"
         elif not original_volumes:
             status = "unrecognized"
         elif not translated_volumes:
             status = "unrecognized-translation"
-        elif coverage is not None and coverage < 25:
-            status = "low-confidence"
+        elif expected and len(translated_volumes) < expected:
+            status = "low-confidence" if (translated_ratio or 0) < 25 else "gaps"
+        elif expected and len(translated_volumes) >= expected:
+            status = "complete"
         elif missing:
             status = "gaps"
         else:
             status = "complete"
 
+        estimated_missing = (
+            sorted(set(range(1, expected + 1)) - translated_volumes)
+            if expected and status in {"gaps", "low-confidence"} else []
+        )
+        coverage = None if status in {"unrecognized", "unrecognized-translation", "missing-file"} else translated_ratio
+        if coverage is not None:
+            coverage = min(coverage, 100.0)
+
         record = {
             "title": title,
             "original_path": f"二十四史/{original.name}" if original.exists() else None,
             "translated_path": f"二十四史/{translated.name}" if translated.exists() else None,
+            "expected_volumes": expected,
+            "expected_unit": unit,
             "original_volumes": len(original_volumes),
             "translated_volumes": len(translated_volumes),
-            "coverage": None if status in {"unrecognized", "unrecognized-translation", "missing-file"} else coverage,
+            "original_ratio": original_ratio,
+            "translated_ratio": translated_ratio,
+            "coverage": coverage,
             "translated_size_ratio": size_ratio,
             "missing_volumes": [] if status == "unrecognized-translation" else missing,
             "missing_ranges": "未识别" if status == "unrecognized-translation" else fmt_ranges(missing),
+            "estimated_missing_volumes": estimated_missing,
+            "estimated_missing_ranges": fmt_ranges(estimated_missing),
             "extra_volumes": extra,
             "status": status,
         }
         if title == "史记":
             record["original_chapters"] = count_chapter_headings(original)
             record["note"] = (
-                "原文按篇名分章，无法按卷比对；"
-                f"原文篇目标题 {record['original_chapters']} 个。"
+                f"原文按篇名分章，共 {record['original_chapters']} 篇。"
+                + (
+                    "白话文件未识别到“卷X”标题，可能也按篇名分章。"
+                    if not translated_volumes else
+                    f"白话文件识别到 {len(translated_volumes)} 个卷标题。"
+                )
             )
         elif status == "unrecognized":
-            record["note"] = "未能从文件内识别“卷X”标题，可能使用篇名或其他分卷格式。"
+            record["note"] = "原文未识别到“卷X”标题，可能使用篇名或其他分卷格式；白话完整度无法按卷比对。"
         elif status == "unrecognized-translation":
-            record["note"] = "白话文件未识别到“卷X”标题，可能使用其他分卷格式；未计入缺卷统计。"
+            ratio = f"{size_ratio:.1f}%" if size_ratio is not None else "未知"
+            record["note"] = (
+                f"白话文件未识别到“卷X”标题（体积为原文的 {ratio}），"
+                "可能使用其他分卷格式；未计入缺卷统计。"
+            )
         elif status == "low-confidence":
             record["note"] = (
-                f"白话文件体积为原文的 {size_ratio:.1f}%，但仅识别到 "
-                f"{len(translated_volumes)} 个卷标题；缺卷清单可能不完整，仅供参考。"
+                f"白话文件体积为原文的 {size_ratio:.1f}%，仅识别到 "
+                f"{len(translated_volumes)} 个卷标题（规范 {expected} {unit}）；"
+                f"估计缺 {len(estimated_missing)} 卷，识别率低，仅供参考。"
+            )
+        elif status == "gaps":
+            record["note"] = (
+                f"规范 {expected} {unit}，白话识别 {len(translated_volumes)} 卷"
+                f"（{translated_ratio:.1f}%），估计缺 {len(estimated_missing)} 卷；"
+                "卷标题格式差异可能导致误判，缺卷范围见 catalog.json。"
+            )
+        elif status == "complete":
+            record["note"] = (
+                f"规范 {expected} {unit}，白话识别 {len(translated_volumes)} 卷，达到规范卷数。"
             )
         elif status == "missing-file":
             record["note"] = "原文或白话文文件缺失。"
@@ -376,26 +423,28 @@ def render_catalog(data: dict) -> str:
 
     lines += [
         "",
-        "## 二十四史白话本缺卷",
+        "## 二十四史白话本完整度",
         "",
-        "卷号从文件内 `卷X` 标题提取，仅作辅助统计。",
+        "规范卷数按通行卷次；白话覆盖率 = 白话识别卷数 / 规范卷数。",
+        "卷标题格式差异可能导致识别偏差，逐卷估算见 `catalog.json`。",
         "",
-        "| 书名 | 原文卷数 | 白话卷数 | 覆盖率 | 缺失卷 |",
-        "| --- | ---: | ---: | ---: | --- |",
+        "| 书名 | 规范卷数 | 原文识别 | 白话识别 | 白话覆盖率 | 说明 |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
     for record in data["completeness"]["二十四史"]:
         coverage = "—" if record["coverage"] is None else f"{record['coverage']:.1f}%"
-        if record["status"] == "complete":
-            missing = "无"
-        elif record["status"] in {"unrecognized", "unrecognized-translation", "missing-file"}:
-            missing = record["note"]
-        elif record["status"] == "low-confidence":
-            missing = f"仅供参考：{record['missing_ranges']}"
+        expected = record.get("expected_volumes")
+        unit = record.get("expected_unit", "卷")
+        expected_display = f"{expected} {unit}" if expected else "—"
+        if record["title"] == "史记" and record.get("original_chapters"):
+            original_display = f"{record['original_chapters']} 篇"
         else:
-            missing = record["missing_ranges"]
+            original_display = f"{record['original_volumes']} 卷"
+        translated_display = f"{record['translated_volumes']} 卷"
+        note = record.get("note") or "—"
         lines.append(
-            f"| {record['title']} | {record['original_volumes']} | "
-            f"{record['translated_volumes']} | {coverage} | {missing} |"
+            f"| {record['title']} | {expected_display} | {original_display} | "
+            f"{translated_display} | {coverage} | {note} |"
         )
 
     zztj = data["completeness"]["资治通鉴"]
@@ -457,7 +506,7 @@ def main() -> None:
     print(f"catalog: {len(files)} files, {data['total_bytes'] / MB:,.1f} MB")
     print(f"series: {len(series)}; 白话缺卷: {len(gaps)} 部; 识别存疑: {len(doubtful)} 部")
     for item in gaps:
-        print(f"  {item['title']}: {item['translated_volumes']}/{item['original_volumes']} "
+        print(f"  {item['title']}: {item['translated_volumes']}/{item['expected_volumes']} "
               f"({item['coverage']:.1f}%)")
 
 
