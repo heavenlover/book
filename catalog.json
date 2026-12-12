@@ -20,6 +20,8 @@
     "二十四史": [
       {
         "coverage": null,
+        "effective_ratio": 0.0,
+        "effective_translated_volumes": 0,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "篇",
@@ -43,6 +45,8 @@
       },
       {
         "coverage": null,
+        "effective_ratio": 0.0,
+        "effective_translated_volumes": 0,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -65,6 +69,8 @@
       },
       {
         "coverage": 63.3,
+        "effective_ratio": 63.3,
+        "effective_translated_volumes": 76,
         "estimated_missing_ranges": "35、37-40、52、55-58、60、65-66、90-120",
         "estimated_missing_volumes": [
           35,
@@ -135,7 +141,7 @@
           66,
           90
         ],
-        "note": "规范 120 卷，白话识别 76 卷（63.3%），估计缺 44 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 120 卷，已生成 76 卷，实际译出 76 卷，估计缺 44 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/后汉书（原文）.txt",
         "original_ratio": 74.2,
         "original_volumes": 89,
@@ -149,6 +155,8 @@
       },
       {
         "coverage": null,
+        "effective_ratio": 0.0,
+        "effective_translated_volumes": 0,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -171,6 +179,8 @@
       },
       {
         "coverage": null,
+        "effective_ratio": 0.0,
+        "effective_translated_volumes": 0,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -193,6 +203,8 @@
       },
       {
         "coverage": 74.0,
+        "effective_ratio": 74.0,
+        "effective_translated_volumes": 74,
         "estimated_missing_ranges": "14-20、31、61、81-85、89-100",
         "estimated_missing_volumes": [
           14,
@@ -255,7 +267,7 @@
           99,
           100
         ],
-        "note": "规范 100 卷，白话识别 74 卷（74.0%），估计缺 26 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 100 卷，已生成 74 卷，实际译出 74 卷，估计缺 26 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/宋书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 100,
@@ -269,6 +281,8 @@
       },
       {
         "coverage": 94.9,
+        "effective_ratio": 94.9,
+        "effective_translated_volumes": 56,
         "estimated_missing_ranges": "9、34、59",
         "estimated_missing_volumes": [
           9,
@@ -285,7 +299,7 @@
           34,
           59
         ],
-        "note": "规范 59 卷，白话识别 56 卷（94.9%），估计缺 3 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 59 卷，已生成 56 卷，实际译出 56 卷，估计缺 3 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/南齐书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 59,
@@ -299,6 +313,8 @@
       },
       {
         "coverage": 96.4,
+        "effective_ratio": 96.4,
+        "effective_translated_volumes": 54,
         "estimated_missing_ranges": "1、56",
         "estimated_missing_volumes": [
           1,
@@ -313,7 +329,7 @@
           1,
           56
         ],
-        "note": "规范 56 卷，白话识别 54 卷（96.4%），估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 56 卷，已生成 54 卷，实际译出 54 卷，估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/梁书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 56,
@@ -327,6 +343,8 @@
       },
       {
         "coverage": 94.4,
+        "effective_ratio": 94.4,
+        "effective_translated_volumes": 34,
         "estimated_missing_ranges": "1-2",
         "estimated_missing_volumes": [
           1,
@@ -341,7 +359,7 @@
           1,
           2
         ],
-        "note": "规范 36 卷，白话识别 34 卷（94.4%），估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 36 卷，已生成 34 卷，实际译出 34 卷，估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/陈书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 36,
@@ -355,6 +373,8 @@
       },
       {
         "coverage": 72.8,
+        "effective_ratio": 72.8,
+        "effective_translated_volumes": 83,
         "estimated_missing_ranges": "27、37、49、54、60、66、80、89-90、93-114",
         "estimated_missing_volumes": [
           27,
@@ -427,7 +447,7 @@
           113,
           114
         ],
-        "note": "规范 114 卷，白话识别 83 卷（72.8%），估计缺 31 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 114 卷，已生成 83 卷，实际译出 83 卷，估计缺 31 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/魏书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 114,
@@ -441,6 +461,8 @@
       },
       {
         "coverage": 86.0,
+        "effective_ratio": 86.0,
+        "effective_translated_volumes": 43,
         "estimated_missing_ranges": "7、21-25、40",
         "estimated_missing_volumes": [
           7,
@@ -465,7 +487,7 @@
           25,
           40
         ],
-        "note": "规范 50 卷，白话识别 43 卷（86.0%），估计缺 7 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 50 卷，已生成 43 卷，实际译出 43 卷，估计缺 7 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/北齐书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 50,
@@ -479,6 +501,8 @@
       },
       {
         "coverage": 88.0,
+        "effective_ratio": 88.0,
+        "effective_translated_volumes": 44,
         "estimated_missing_ranges": "5、19、26、28-29、49",
         "estimated_missing_volumes": [
           5,
@@ -501,7 +525,7 @@
           29,
           49
         ],
-        "note": "规范 50 卷，白话识别 44 卷（88.0%），估计缺 6 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 50 卷，已生成 44 卷，实际译出 44 卷，估计缺 6 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/周书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 50,
@@ -515,6 +539,8 @@
       },
       {
         "coverage": 77.6,
+        "effective_ratio": 77.6,
+        "effective_translated_volumes": 66,
         "estimated_missing_ranges": "2、4-6、10、12-15、25-26、29-35、57",
         "estimated_missing_volumes": [
           2,
@@ -563,7 +589,7 @@
           35,
           57
         ],
-        "note": "规范 85 卷，白话识别 66 卷（77.6%），估计缺 19 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 85 卷，已生成 66 卷，实际译出 66 卷，估计缺 19 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/隋书（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 85,
@@ -577,6 +603,8 @@
       },
       {
         "coverage": 97.5,
+        "effective_ratio": 97.5,
+        "effective_translated_volumes": 78,
         "estimated_missing_ranges": "3、7",
         "estimated_missing_volumes": [
           3,
@@ -591,7 +619,7 @@
           3,
           7
         ],
-        "note": "规范 80 卷，白话识别 78 卷（97.5%），估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 80 卷，已生成 78 卷，实际译出 78 卷，估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/南史（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 80,
@@ -605,6 +633,8 @@
       },
       {
         "coverage": 100.0,
+        "effective_ratio": 100.0,
+        "effective_translated_volumes": 100,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -613,7 +643,7 @@
         "fallback_volumes": 0,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 100 卷，白话识别 100 卷，达到规范卷数。",
+        "note": "规范 100 卷，已生成 100 卷，实际译出 100 卷。",
         "original_path": "二十四史/北史（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 100,
@@ -626,7 +656,9 @@
         "translated_volumes": 100
       },
       {
-        "coverage": 100.0,
+        "coverage": 99.5,
+        "effective_ratio": 99.5,
+        "effective_translated_volumes": 199,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -637,7 +669,7 @@
         "fallback_volumes": 0,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 200 卷，白话识别 200 卷，达到规范卷数，其中 1 卷为“表略”占位。",
+        "note": "规范 200 卷，已生成 200 卷，实际译出 199 卷，其中 1 卷为“表略”占位。",
         "original_path": "二十四史/旧唐书（原文）.txt",
         "original_ratio": 99.5,
         "original_volumes": 199,
@@ -651,6 +683,8 @@
       },
       {
         "coverage": 78.7,
+        "effective_ratio": 78.7,
+        "effective_translated_volumes": 177,
         "estimated_missing_ranges": "3-5、9-10、16、25-26、29-30、33、36-43、55、57-74、106-108、119、149、157、168、205-206、214",
         "estimated_missing_volumes": [
           3,
@@ -763,7 +797,7 @@
           168,
           214
         ],
-        "note": "规范 225 卷，白话识别 177 卷（78.7%），估计缺 48 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 225 卷，已生成 177 卷，实际译出 177 卷，估计缺 48 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/新唐书（原文）.txt",
         "original_ratio": 96.0,
         "original_volumes": 216,
@@ -777,6 +811,8 @@
       },
       {
         "coverage": null,
+        "effective_ratio": 0.0,
+        "effective_translated_volumes": 0,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -799,6 +835,8 @@
       },
       {
         "coverage": 93.2,
+        "effective_ratio": 93.2,
+        "effective_translated_volumes": 69,
         "estimated_missing_ranges": "12、58-59、70-71",
         "estimated_missing_volumes": [
           12,
@@ -819,7 +857,7 @@
           70,
           71
         ],
-        "note": "规范 74 卷，白话识别 69 卷（93.2%），估计缺 5 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 74 卷，已生成 69 卷，实际译出 69 卷，估计缺 5 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/新五代史（原文）.txt",
         "original_ratio": 100.0,
         "original_volumes": 74,
@@ -833,6 +871,8 @@
       },
       {
         "coverage": null,
+        "effective_ratio": 0.0,
+        "effective_translated_volumes": 0,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -854,7 +894,9 @@
         "translated_volumes": 0
       },
       {
-        "coverage": 98.3,
+        "coverage": 96.6,
+        "effective_ratio": 96.6,
+        "effective_translated_volumes": 112,
         "estimated_missing_ranges": "1、116",
         "estimated_missing_volumes": [
           1,
@@ -938,7 +980,7 @@
         "missing_volumes": [
           1
         ],
-        "note": "规范 116 卷，白话识别 114 卷（98.3%），估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json，其中 2 卷为“表略”占位。",
+        "note": "规范 116 卷，已生成 114 卷，实际译出 112 卷，估计缺 2 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json，其中 2 卷为“表略”占位。",
         "original_path": "二十四史/辽史（原文）.txt",
         "original_ratio": 39.7,
         "original_volumes": 46,
@@ -952,6 +994,8 @@
       },
       {
         "coverage": 92.6,
+        "effective_ratio": 92.6,
+        "effective_translated_volumes": 125,
         "estimated_missing_ranges": "20、51、61-62、65、93、116-118、134",
         "estimated_missing_volumes": [
           20,
@@ -1035,7 +1079,7 @@
           62,
           65
         ],
-        "note": "规范 135 卷，白话识别 125 卷（92.6%），估计缺 10 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
+        "note": "规范 135 卷，已生成 125 卷，实际译出 125 卷，估计缺 10 卷；卷标题格式差异可能导致误判，缺卷范围见 catalog.json。",
         "original_path": "二十四史/金史（原文）.txt",
         "original_ratio": 54.1,
         "original_volumes": 73,
@@ -1048,7 +1092,9 @@
         "translated_volumes": 125
       },
       {
-        "coverage": 100.0,
+        "coverage": 93.3,
+        "effective_ratio": 93.3,
+        "effective_translated_volumes": 196,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -1076,7 +1122,7 @@
         "fallback_volumes": 0,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 210 卷，白话识别 210 卷，达到规范卷数，其中 14 卷为“表略”占位。",
+        "note": "规范 210 卷，已生成 210 卷，实际译出 196 卷，其中 14 卷为“表略”占位。",
         "original_path": "二十四史/元史（原文）.txt",
         "original_ratio": 91.4,
         "original_volumes": 192,
@@ -1089,7 +1135,9 @@
         "translated_volumes": 210
       },
       {
-        "coverage": 100.0,
+        "coverage": 96.1,
+        "effective_ratio": 96.1,
+        "effective_translated_volumes": 319,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -1211,7 +1259,7 @@
         "fallback_volumes": 13,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 332 卷，白话识别 332 卷，达到规范卷数，其中 13 卷以原文代替白话。",
+        "note": "规范 332 卷，已生成 332 卷，实际译出 319 卷，其中 13 卷以原文代替白话。",
         "original_path": "二十四史/明史（原文）.txt",
         "original_ratio": 66.3,
         "original_volumes": 220,
@@ -1226,12 +1274,14 @@
     ],
     "补编": [
       {
-        "coverage": 100.0,
+        "coverage": 96.9,
+        "effective_ratio": 96.9,
+        "effective_translated_volumes": 249,
         "expected_volumes": 257,
         "fallback_volumes": 4,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 257 卷，白话识别 257 卷，其中 4 卷以原文代替白话，4 卷为“表略”占位。",
+        "note": "规范 257 卷，已生成 257 卷，实际译出 249 卷，其中 4 卷以原文代替白话，4 卷为“表略”占位。",
         "original_path": "二十五史补编/新元史（原文）.txt",
         "original_volumes": 257,
         "placeholder_volumes": 4,
@@ -1241,14 +1291,16 @@
         "translated_volumes": 257
       },
       {
-        "coverage": 99.8,
+        "coverage": 84.9,
+        "effective_ratio": 84.9,
+        "effective_translated_volumes": 449,
         "expected_volumes": 529,
         "fallback_volumes": 25,
         "missing_ranges": "527",
         "missing_volumes": [
           527
         ],
-        "note": "规范 529 卷，白话识别 528 卷，缺卷 527，其中 25 卷以原文代替白话，54 卷为“表略”占位。",
+        "note": "规范 529 卷，已生成 528 卷，实际译出 449 卷，缺卷 527，其中 25 卷以原文代替白话，54 卷为“表略”占位。",
         "original_path": "清史稿/清史稿.txt",
         "original_volumes": 0,
         "placeholder_volumes": 54,
