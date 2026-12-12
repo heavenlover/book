@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""生成 catalog.json 与 CATALOG.md：逐文件统计、格式分布、白话本缺卷。"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SKIP_DIRS = {".git", ".github"}
+SKIP_NAMES = {"catalog.json", "CATALOG.md", "SOURCES.md", ".gitattributes", ".gitignore", ".gitkeep"}
+MB = 1024 * 1024
+
+SERIES_ORDER = [
+    "二十四史",
+    "四大名著与古典小说",
+    "资治通鉴",
+    "马列经典",
+    "经典古籍",
+    "诗词",
+    "词典",
+    "清史稿",
+    "古文骈文",
+    "其他单册",
+]
+
+SERIES_META = {
+    "二十四史": {
+        "description": "二十四部纪传体正史，原文与白话文",
+        "source": "hunterhug、chtxt、殆知阁及公开《二十四史全译》文本",
+        "license": "原文公版；白话译文版权归原译者与出版方",
+    },
+    "四大名著与古典小说": {
+        "description": "四大名著、聊斋志异、三言二拍",
+        "source": "hunterhug 整理本",
+        "license": "原文公版；点校/整理本可能有权利",
+    },
+    "资治通鉴": {
+        "description": "294 卷文白对照 Markdown",
+        "source": "公开整理的《资治通鉴》原文与白话译本",
+        "license": "原文公版；白话译文版权归原译者与出版方",
+    },
+    "马列经典": {
+        "description": "列宁、马恩、斯大林全集扫描 PDF",
+        "source": "上游马列著作仓库",
+        "license": "版权归原出版方；仅个人学习",
+    },
+    "经典古籍": {
+        "description": "chtxt 精校繁体公版古籍，按经史子集分类",
+        "source": "bgc2017/chtxt",
+        "license": "公版古籍；精校整理本请遵循上游说明",
+    },
+    "诗词": {
+        "description": "全唐诗、全宋诗、宋词、元曲、蒙学",
+        "source": "chinese-poetry 开源语料，经本仓库整理",
+        "license": "诗文公版；整理数据 MIT",
+    },
+    "词典": {
+        "description": "韦氏 1913 与 CC-CEDICT 纯文本",
+        "source": "Project Gutenberg #29765；CC-CEDICT",
+        "license": "韦氏公版；CC-CEDICT CC BY-SA 4.0",
+    },
+    "清史稿": {
+        "description": "清史稿全文",
+        "source": "殆知阁古典文献语料",
+        "license": "公版",
+    },
+    "古文骈文": {
+        "description": "古文观止、文选、全唐文等总集",
+        "source": "公开整理的古籍文本",
+        "license": "公版",
+    },
+    "其他单册": {
+        "description": "不属于固定系列的单册",
+        "source": "见文件说明",
+        "license": "见文件说明",
+    },
+}
+
+HISTORY_ORDER = [
+    "史记", "汉书", "后汉书", "三国志", "晋书", "宋书", "南齐书", "梁书",
+    "陈书", "魏书", "北齐书", "周书", "隋书", "南史", "北史", "旧唐书",
+    "新唐书", "旧五代史", "新五代史", "宋史", "辽史", "金史", "元史", "明史",
+]
+
+CN_DIGITS = {
+    "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
+    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
+}
+CN_UNITS = {"十": 10, "百": 100, "千": 1000}
+VOLUME_RE = re.compile(r"^卷\s*(?:第|之)?\s*([0-9]+|[〇零一二三四五六七八九十百两]+)")
+
+
+def cn_to_int(text: str) -> int:
+    text = text.strip()
+    if text.isdigit():
+        return int(text)
+    section = 0
+    number = 0
+    for ch in text:
+        if ch in CN_DIGITS:
+            number = CN_DIGITS[ch]
+        elif ch in CN_UNITS:
+            section += (number if number else 1) * CN_UNITS[ch]
+            number = 0
+        else:
+            return 0
+    return section + number
+
+
+def read_text(path: Path) -> str:
+    with path.open("r", encoding="utf-8-sig", errors="ignore") as f:
+        return f.read()
+
+
+def volume_numbers(path: Path) -> set[int]:
+    numbers: set[int] = set()
+    if not path.exists():
+        return numbers
+    with path.open("r", encoding="utf-8-sig", errors="ignore") as f:
+        for line in f:
+            match = VOLUME_RE.match(line.strip())
+            if not match:
+                continue
+            value = cn_to_int(match.group(1))
+            if 0 < value < 10000:
+                numbers.add(value)
+    return numbers
+
+
+def count_chapter_headings(path: Path) -> int:
+    if not path.exists():
+        return 0
+    count = 0
+    with path.open("r", encoding="utf-8-sig", errors="ignore") as f:
+        for line in f:
+            if "原文 段译" in line:
+                count += 1
+    return count
+
+
+def fmt_ranges(numbers, max_ranges: int = 30) -> str:
+    values = sorted(set(numbers))
+    if not values:
+        return "无"
+    ranges: list[tuple[int, int]] = []
+    start = prev = values[0]
+    for value in values[1:]:
+        if value == prev + 1:
+            prev = value
+            continue
+        ranges.append((start, prev))
+        start = prev = value
+    ranges.append((start, prev))
+    shown = ranges[:max_ranges]
+    text = "、".join(str(a) if a == b else f"{a}-{b}" for a, b in shown)
+    if len(ranges) > max_ranges:
+        text += f" …（共 {len(values)} 卷）"
+    return text
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(MB), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def classify(series: str, name: str, suffix: str) -> str:
+    if "（原文）" in name:
+        return "原文"
+    if "（白话文）" in name:
+        return "白话文"
+    if "裴松之注" in name:
+        return "注本"
+    if suffix == ".pdf":
+        return "PDF"
+    if suffix == ".md":
+        return "Markdown"
+    if series == "词典":
+        return "词典"
+    return "文本"
+
+
+def title_of(series: str, name: str) -> str:
+    if series == "二十四史":
+        return re.sub(r"（(?:原文|白话文|裴松之注)）\.txt$", "", name)
+    if series == "资治通鉴":
+        return re.sub(r"^\d{3}_", "", Path(name).stem)
+    return Path(name).stem
+
+
+def series_of(relative: Path) -> str:
+    if len(relative.parts) > 1:
+        return relative.parts[0]
+    return "其他单册"
+
+
+def collect_files() -> list[dict]:
+    files: list[dict] = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        for filename in sorted(filenames):
+            if filename in SKIP_NAMES or filename.lower() == "readme.md":
+                continue
+            path = Path(dirpath) / filename
+            relative = path.relative_to(ROOT)
+            series = series_of(relative)
+            suffix = path.suffix.lower()
+            files.append({
+                "path": relative.as_posix(),
+                "series": series,
+                "name": filename,
+                "title": title_of(series, filename),
+                "kind": classify(series, filename, suffix),
+                "ext": suffix.lstrip(".") or "none",
+                "bytes": path.stat().st_size,
+                "sha256": sha256_file(path),
+            })
+    files.sort(key=lambda item: item["path"])
+    return files
+
+
+def history_completeness() -> list[dict]:
+    directory = ROOT / "二十四史"
+    records: list[dict] = []
+    titles = list(HISTORY_ORDER)
+    if directory.exists():
+        for path in sorted(directory.glob("*.txt")):
+            match = re.match(r"^(.+?)（(?:原文|白话文|裴松之注)）\.txt$", path.name)
+            if match and match.group(1) not in titles:
+                titles.append(match.group(1))
+
+    for title in titles:
+        original = directory / f"{title}（原文）.txt"
+        translated = directory / f"{title}（白话文）.txt"
+        if not original.exists() and not translated.exists():
+            continue
+        original_volumes = volume_numbers(original)
+        translated_volumes = volume_numbers(translated)
+        common = original_volumes & translated_volumes
+        missing = sorted(original_volumes - translated_volumes)
+        extra = sorted(translated_volumes - original_volumes)
+        coverage = round(len(common) / len(original_volumes) * 100, 1) if original_volumes else None
+        if not original.exists() or not translated.exists():
+            status = "missing-file"
+        elif not original_volumes:
+            status = "unrecognized"
+        elif missing:
+            status = "gaps"
+        else:
+            status = "complete"
+
+        record = {
+            "title": title,
+            "original_path": f"二十四史/{original.name}" if original.exists() else None,
+            "translated_path": f"二十四史/{translated.name}" if translated.exists() else None,
+            "original_volumes": len(original_volumes),
+            "translated_volumes": len(translated_volumes),
+            "coverage": coverage,
+            "missing_volumes": missing,
+            "missing_ranges": fmt_ranges(missing),
+            "extra_volumes": extra,
+            "status": status,
+        }
+        if title == "史记":
+            record["original_chapters"] = count_chapter_headings(original)
+            record["note"] = (
+                "原文按篇名分章，无法按卷比对；"
+                f"原文篇目标题 {record['original_chapters']} 个。"
+            )
+        elif status == "unrecognized":
+            record["note"] = "未能从文件内识别“卷X”标题，可能使用篇名或其他分卷格式。"
+        elif status == "missing-file":
+            record["note"] = "原文或白话文文件缺失。"
+        else:
+            record["note"] = ""
+        records.append(record)
+    return records
+
+
+def zizhitongjian_completeness() -> dict:
+    directory = ROOT / "资治通鉴"
+    found: set[int] = set()
+    if directory.exists():
+        for path in directory.glob("*.md"):
+            match = re.match(r"^(\d{3})_", path.name)
+            if match:
+                found.add(int(match.group(1)))
+    expected = set(range(1, 295))
+    missing = sorted(expected - found)
+    extra = sorted(found - expected)
+    return {
+        "expected_volumes": len(expected),
+        "found_volumes": len(found & expected),
+        "coverage": round(len(found & expected) / len(expected) * 100, 1),
+        "missing_ranges": fmt_ranges(missing),
+        "missing_volumes": missing,
+        "extra_volumes": extra,
+    }
+
+
+def build_series(files: list[dict]) -> list[dict]:
+    series: list[dict] = []
+    for name in SERIES_ORDER:
+        members = [item for item in files if item["series"] == name]
+        if not members:
+            continue
+        meta = SERIES_META.get(name, {})
+        series.append({
+            "name": name,
+            "files": len(members),
+            "bytes": sum(item["bytes"] for item in members),
+            "description": meta.get("description", ""),
+            "source": meta.get("source", ""),
+            "license": meta.get("license", ""),
+        })
+    return series
+
+
+def build_extension_stats(files: list[dict]) -> list[dict]:
+    stats: dict[str, dict] = {}
+    for item in files:
+        entry = stats.setdefault(item["ext"], {"ext": item["ext"], "files": 0, "bytes": 0})
+        entry["files"] += 1
+        entry["bytes"] += item["bytes"]
+    return sorted(stats.values(), key=lambda entry: (-entry["bytes"], entry["ext"]))
+
+
+def render_catalog(data: dict) -> str:
+    lines = [
+        "# 目录与统计",
+        "",
+        "> 本文件由 `.github/scripts/build_catalog.py` 自动生成，请勿手工编辑。",
+        "> 统计口径：不含 `README.md`、`.gitkeep`、目录文件与维护脚本；体积按 1 MB = 1024 × 1024 字节。",
+        "",
+        "## 总览",
+        "",
+        "| 系列 | 内容文件 | 体积 |",
+        "| --- | ---: | ---: |",
+    ]
+    for series in data["series"]:
+        lines.append(f"| {series['name']} | {series['files']} | {series['bytes'] / MB:,.1f} MB |")
+    lines.append(
+        f"| **合计** | **{data['content_files']}** | **{data['total_bytes'] / MB:,.1f} MB** |"
+    )
+
+    lines += [
+        "",
+        "## 二十四史白话本缺卷",
+        "",
+        "卷号从文件内 `卷X` 标题提取，仅作辅助统计。",
+        "",
+        "| 书名 | 原文卷数 | 白话卷数 | 覆盖率 | 缺失卷 |",
+        "| --- | ---: | ---: | ---: | --- |",
+    ]
+    for record in data["completeness"]["二十四史"]:
+        coverage = "—" if record["coverage"] is None else f"{record['coverage']:.1f}%"
+        if record["status"] == "complete":
+            missing = "无"
+        elif record["status"] in {"unrecognized", "missing-file"}:
+            missing = record["note"]
+        else:
+            missing = record["missing_ranges"]
+        lines.append(
+            f"| {record['title']} | {record['original_volumes']} | "
+            f"{record['translated_volumes']} | {coverage} | {missing} |"
+        )
+
+    zztj = data["completeness"]["资治通鉴"]
+    lines += [
+        "",
+        "## 资治通鉴",
+        "",
+        f"- 应有 {zztj['expected_volumes']} 卷，目录中找到 {zztj['found_volumes']} 卷，"
+        f"覆盖率 {zztj['coverage']:.1f}%。",
+        f"- 缺卷：{zztj['missing_ranges']}。",
+        "",
+        "## 文件格式",
+        "",
+        "| 扩展名 | 文件数 | 体积 |",
+        "| --- | ---: | ---: |",
+    ]
+    for entry in data["by_extension"]:
+        lines.append(f"| {entry['ext']} | {entry['files']} | {entry['bytes'] / MB:,.1f} MB |")
+
+    lines += [
+        "",
+        "## 机器可读目录",
+        "",
+        "逐文件清单（路径、系列、类型、体积、SHA-256）见 [catalog.json](catalog.json)。",
+        "来源与再分发提示见 [SOURCES.md](SOURCES.md)。",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> None:
+    files = collect_files()
+    series = build_series(files)
+    data = {
+        "schema": 1,
+        "repository": "heavenlover/book",
+        "generated_by": ".github/scripts/build_catalog.py",
+        "content_files": len(files),
+        "total_bytes": sum(item["bytes"] for item in files),
+        "series": series,
+        "by_extension": build_extension_stats(files),
+        "completeness": {
+            "二十四史": history_completeness(),
+            "资治通鉴": zizhitongjian_completeness(),
+        },
+        "files": files,
+    }
+
+    catalog_json = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    (ROOT / "catalog.json").write_text(catalog_json, encoding="utf-8", newline="\n")
+    (ROOT / "CATALOG.md").write_text(render_catalog(data), encoding="utf-8", newline="\n")
+
+    gaps = [item for item in data["completeness"]["二十四史"] if item["status"] == "gaps"]
+    print(f"catalog: {len(files)} files, {data['total_bytes'] / MB:,.1f} MB")
+    print(f"series: {len(series)}; 白话缺卷: {len(gaps)} 部")
+    for item in gaps:
+        print(f"  {item['title']}: {item['translated_volumes']}/{item['original_volumes']} "
+              f"({item['coverage']:.1f}%)")
+
+
+if __name__ == "__main__":
+    main()

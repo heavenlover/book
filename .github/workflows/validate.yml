@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 校验仓库
+        run: |
+          set -o pipefail
+          python3 .github/scripts/validate_repo.py | tee -a "$GITHUB_STEP_SUMMARY"

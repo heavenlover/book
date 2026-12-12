@@ -1,0 +1,49 @@
+name: build-catalog
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '二十四史/**'
+      - '四大名著与古典小说/**'
+      - '资治通鉴/**'
+      - '马列经典/**'
+      - '经典古籍/**'
+      - '诗词/**'
+      - '词典/**'
+      - '清史稿/**'
+      - '古文骈文/**'
+      - '*.pdf'
+      - '.github/scripts/build_catalog.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 生成目录与缺卷统计
+        run: python3 .github/scripts/build_catalog.py
+
+      - name: 提交 catalog
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json CATALOG.md
+          if git diff --cached --quiet; then
+            echo "catalog 无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "catalog: 重建目录与白话缺卷统计"
+          git push
