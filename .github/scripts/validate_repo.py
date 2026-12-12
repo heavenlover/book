@@ -122,6 +122,15 @@ def main() -> int:
         elif path.name in {".gitkeep"}:
             text = ""
 
+        if text:
+            if "zj_waps2" in text:
+                error(f"网页脚本残留：{relative}")
+            if relative.split("/")[0] == "古典小说":
+                for marker in ("上一章", "下一章", "返回目录"):
+                    if re.search(rf"(?m)^{marker}\s*$", text):
+                        error(f"网页导航残留：{relative}（{marker}）")
+                        break
+
         if size > 0:
             digest = sha256_file(path)
             hashes.setdefault(digest, []).append(relative)
