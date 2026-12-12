@@ -200,8 +200,9 @@ def series_of(relative: Path) -> str:
     return "其他单册"
 
 
-def collect_files() -> list[dict]:
+def collect_files() -> tuple[list[dict], list[str]]:
     files: list[dict] = []
+    placeholders: list[str] = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for filename in sorted(filenames):
@@ -209,6 +210,9 @@ def collect_files() -> list[dict]:
                 continue
             path = Path(dirpath) / filename
             relative = path.relative_to(ROOT)
+            if path.stat().st_size == 0:
+                placeholders.append(relative.as_posix())
+                continue
             series = series_of(relative)
             suffix = path.suffix.lower()
             files.append({
@@ -222,7 +226,7 @@ def collect_files() -> list[dict]:
                 "sha256": sha256_file(path),
             })
     files.sort(key=lambda item: item["path"])
-    return files
+    return files, sorted(placeholders)
 
 
 def history_completeness() -> list[dict]:
@@ -336,7 +340,7 @@ def render_catalog(data: dict) -> str:
         "# 目录与统计",
         "",
         "> 本文件由 `.github/scripts/build_catalog.py` 自动生成，请勿手工编辑。",
-        "> 统计口径：不含 `README.md`、`.gitkeep`、目录文件与维护脚本；体积按 1 MB = 1024 × 1024 字节。",
+        "> 统计口径：不含 `README.md`、`.gitkeep`、0 字节占位文件与维护脚本；体积按 1 MB = 1024 × 1024 字节。",
         "",
         "## 总览",
         "",
@@ -348,6 +352,12 @@ def render_catalog(data: dict) -> str:
     lines.append(
         f"| **合计** | **{data['content_files']}** | **{data['total_bytes'] / MB:,.1f} MB** |"
     )
+    if data.get("placeholder_files"):
+        lines += [
+            "",
+            f"另有 {len(data['placeholder_files'])} 个 0 字节占位文件，未计入上表：",
+            "、".join(f"`{path}`" for path in data["placeholder_files"]),
+        ]
 
     lines += [
         "",
@@ -400,7 +410,7 @@ def render_catalog(data: dict) -> str:
 
 
 def main() -> None:
-    files = collect_files()
+    files, placeholders = collect_files()
     series = build_series(files)
     data = {
         "schema": 1,
@@ -408,6 +418,7 @@ def main() -> None:
         "generated_by": ".github/scripts/build_catalog.py",
         "content_files": len(files),
         "total_bytes": sum(item["bytes"] for item in files),
+        "placeholder_files": placeholders,
         "series": series,
         "by_extension": build_extension_stats(files),
         "completeness": {

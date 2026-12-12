@@ -157,7 +157,7 @@ def main() -> int:
         readme = ROOT / "README.md"
         if readme.exists() and content_files:
             text = readme.read_text(encoding="utf-8")
-            match = re.search(r"(\d+)\s*个内容文件[^\n]*?约?\s*(\d+)\s*MB", text)
+            match = re.search(r"(\d+)\s*个(?:内容)?文件[^\n]*?约?\s*(\d+)\s*MB", text)
             if match:
                 claimed_files = int(match.group(1))
                 claimed_mb = int(match.group(2))
