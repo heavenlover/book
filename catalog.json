@@ -6,9 +6,9 @@
       "files": 125
     },
     {
-      "bytes": 563300715,
+      "bytes": 566277866,
       "ext": "md",
-      "files": 563
+      "files": 583
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 690,
+  "content_files": 710,
   "files": [
     {
       "bytes": 3933974,
@@ -3150,6 +3150,206 @@
       "series": "清史稿",
       "sha256": "87b359aa21aba5bb9982eef56f63747cea3d42d508ca3d0dfbaa53ef05060b37",
       "title": "清史稿（白话文）"
+    },
+    {
+      "bytes": 74788,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "仙杂记.md",
+      "path": "笔记小说/仙杂记.md",
+      "series": "笔记小说",
+      "sha256": "7019e6a8cc9e9acb69cc02b37c2698d839ab9ea6f1f924c6ab4edc3c9b81fe62",
+      "title": "仙杂记"
+    },
+    {
+      "bytes": 71156,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "冥报记.md",
+      "path": "笔记小说/冥报记.md",
+      "series": "笔记小说",
+      "sha256": "db8f4667b2f01cc5fdb91b5142337ea5f5d4689994971c68dca4889328d4f226",
+      "title": "冥报记"
+    },
+    {
+      "bytes": 231396,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "北梦琐言.md",
+      "path": "笔记小说/北梦琐言.md",
+      "series": "笔记小说",
+      "sha256": "faa4995f87caea2dbc7d409525589c4225b1b9b80c9d9d33f217d91e0628c1a1",
+      "title": "北梦琐言"
+    },
+    {
+      "bytes": 639899,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "南村辍耕录.md",
+      "path": "笔记小说/南村辍耕录.md",
+      "series": "笔记小说",
+      "sha256": "eb8af5bf625940007b797742434226efc73b348e5c1f5c6a83cbc2cc2251cfba",
+      "title": "南村辍耕录"
+    },
+    {
+      "bytes": 229575,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "唐摭言.md",
+      "path": "笔记小说/唐摭言.md",
+      "series": "笔记小说",
+      "sha256": "035942527d693d46c8ef2da39d3e16064c52e2ee8f4afb0fc968ea5a06ef24b9",
+      "title": "唐摭言"
+    },
+    {
+      "bytes": 67722,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "唐阙史.md",
+      "path": "笔记小说/唐阙史.md",
+      "series": "笔记小说",
+      "sha256": "d6212815779abd8523801c4e8335695b011d71cd416faf2217abd4827499bcb7",
+      "title": "唐阙史"
+    },
+    {
+      "bytes": 77588,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "因话录.md",
+      "path": "笔记小说/因话录.md",
+      "series": "笔记小说",
+      "sha256": "b8117d777e9bd4c1c4c95e3b67a493c4add4f8ada3f67ee60fa4e8f151284ba3",
+      "title": "因话录"
+    },
+    {
+      "bytes": 309709,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "坐花志果.md",
+      "path": "笔记小说/坐花志果.md",
+      "series": "笔记小说",
+      "sha256": "007caa2f9392fcbc73993ba26cce9d522376ddd94bf3efb6bba13579ea901d58",
+      "title": "坐花志果"
+    },
+    {
+      "bytes": 242916,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "大唐新语.md",
+      "path": "笔记小说/大唐新语.md",
+      "series": "笔记小说",
+      "sha256": "7059b0b77423c7c4bcf3f8e4128e30937fbe085d1ce0e8f374a2239230cf4208",
+      "title": "大唐新语"
+    },
+    {
+      "bytes": 312874,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "广异记.md",
+      "path": "笔记小说/广异记.md",
+      "series": "笔记小说",
+      "sha256": "1329f31d6e17389ccf1807e74d3205457c45be980f8b5da1070a8a6a0e565437",
+      "title": "广异记"
+    },
+    {
+      "bytes": 38166,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "开元天宝遗事.md",
+      "path": "笔记小说/开元天宝遗事.md",
+      "series": "笔记小说",
+      "sha256": "597184bbc81f53beaa253a5048adbf4b2965e877e9540554b1da882efb150c3c",
+      "title": "开元天宝遗事"
+    },
+    {
+      "bytes": 82992,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "归田录.md",
+      "path": "笔记小说/归田录.md",
+      "series": "笔记小说",
+      "sha256": "8da0c2bbece8db5dd8490abc509a2c8a58d8c242b171f158bc937f1e2c3cca00",
+      "title": "归田录"
+    },
+    {
+      "bytes": 36338,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "明皇杂录.md",
+      "path": "笔记小说/明皇杂录.md",
+      "series": "笔记小说",
+      "sha256": "6d03af93791b979f09313bacbf77bd41c0974f0a0333a01634a6aa6ad7d570a2",
+      "title": "明皇杂录"
+    },
+    {
+      "bytes": 176531,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "朝野佥载.md",
+      "path": "笔记小说/朝野佥载.md",
+      "series": "笔记小说",
+      "sha256": "f6d0be0ef6297e0baed77199a413330139007dc2fea94b4fac45ecf894873c30",
+      "title": "朝野佥载"
+    },
+    {
+      "bytes": 31109,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "本事诗.md",
+      "path": "笔记小说/本事诗.md",
+      "series": "笔记小说",
+      "sha256": "afbe9a88772d29bb9b7557353c64dcea6b4fe698f7c32e8449d3fc7768eff859",
+      "title": "本事诗"
+    },
+    {
+      "bytes": 20264,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "桂苑丛谈.md",
+      "path": "笔记小说/桂苑丛谈.md",
+      "series": "笔记小说",
+      "sha256": "4637bbc19e077b1983a79548b82e6e79d4e21c2d876e77bcd749b2cfa02eb052",
+      "title": "桂苑丛谈"
+    },
+    {
+      "bytes": 150246,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "渑水燕谈录.md",
+      "path": "笔记小说/渑水燕谈录.md",
+      "series": "笔记小说",
+      "sha256": "9adc2a55e0593ea3eaaba328c7381158c11a1a5934c7810a0ff0617255651cd9",
+      "title": "渑水燕谈录"
+    },
+    {
+      "bytes": 95041,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "独异志.md",
+      "path": "笔记小说/独异志.md",
+      "series": "笔记小说",
+      "sha256": "10aed99ecbb64417e4d95db04b051000f50bdfc391b114d554bf11ede130ae1b",
+      "title": "独异志"
+    },
+    {
+      "bytes": 42481,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "茅亭客话.md",
+      "path": "笔记小说/茅亭客话.md",
+      "series": "笔记小说",
+      "sha256": "d69ab29c724f244355a79ba90106656d7cf936601da4208b5621b835aa363b70",
+      "title": "茅亭客话"
+    },
+    {
+      "bytes": 46360,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "西京杂记.md",
+      "path": "笔记小说/西京杂记.md",
+      "series": "笔记小说",
+      "sha256": "adff1cf966c5c4df612f65e222546ce2c8fe8301b92b0ebfd4df6d823154711c",
+      "title": "西京杂记"
     },
     {
       "bytes": 141577,
@@ -8269,6 +8469,14 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
+      "bytes": 2977151,
+      "description": "唐宋笔记、志怪、史料与诗话 20 部",
+      "files": 20,
+      "license": "原文公版；整理数据请遵循上游说明",
+      "name": "笔记小说",
+      "source": "luoxuhai/chinese-novel HTML 章节"
+    },
+    {
       "bytes": 24566961,
       "description": "294 卷文白对照 Markdown",
       "files": 294,
@@ -8349,5 +8557,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1406271177
+  "total_bytes": 1409248328
 }
