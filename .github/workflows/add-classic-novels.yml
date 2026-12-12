@@ -60,7 +60,31 @@ jobs:
             "resources/其他/酉阳杂俎" \
             "resources/其他/宣室志" \
             "resources/其他/夜谭随录" \
-            "resources/其他/太平广记"
+            "resources/其他/太平广记" \
+            "resources/谴责公案/施公案" \
+            "resources/谴责公案/彭公案" \
+            "resources/谴责公案/包公传" \
+            "resources/谴责公案/狄公案" \
+            "resources/谴责公案/龙图公案" \
+            "resources/世态人情/文明小史" \
+            "resources/历史演义/东西晋演义" \
+            "resources/历史演义/西汉演义" \
+            "resources/历史演义/南北史演义" \
+            "resources/历史演义/五代残唐" \
+            "resources/其他/英烈传" \
+            "resources/英雄传奇/薛家将" \
+            "resources/英雄传奇/薛刚反唐" \
+            "resources/英雄传奇/粉妆楼" \
+            "resources/英雄传奇/荡寇志" \
+            "resources/英雄传奇/万花楼" \
+            "resources/鬼怪神魔/续济公传" \
+            "resources/鬼怪神魔/女仙外史" \
+            "resources/鬼怪神魔/绿野仙踪" \
+            "resources/其他/今古奇观" \
+            "resources/其他/淞隐漫录" \
+            "resources/世态人情/夜雨秋灯录" \
+            "resources/世态人情/剪灯新话" \
+            "resources/其他/唐语林"
           du -sh .
 
       - name: 生成古典小说
