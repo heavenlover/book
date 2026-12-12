@@ -23,6 +23,7 @@ SERIES_ORDER = [
     "诗词",
     "词典",
     "清史稿",
+    "二十五史补编",
     "古文骈文",
     "其他单册",
 ]
@@ -30,7 +31,7 @@ SERIES_ORDER = [
 SERIES_META = {
     "二十四史": {
         "description": "二十四部纪传体正史，原文与白话文",
-        "source": "hunterhug、chtxt、殆知阁及公开《二十四史全译》文本",
+        "source": "hunterhug、chtxt、殆知阁、《二十四史全译》文本；元史/明史/旧唐书白话据 whewgg 文白对照本补全",
         "license": "原文公版；白话译文版权归原译者与出版方",
     },
     "四大名著与古典小说": {
@@ -64,9 +65,14 @@ SERIES_META = {
         "license": "韦氏公版；CC-CEDICT CC BY-SA 4.0",
     },
     "清史稿": {
-        "description": "清史稿全文",
-        "source": "殆知阁古典文献语料",
-        "license": "公版",
+        "description": "清史稿原文与白话文",
+        "source": "原文据殆知阁；白话据 whewgg 文白对照本",
+        "license": "原文公版；白话译文版权归原译者与整理者",
+    },
+    "二十五史补编": {
+        "description": "《新元史》原文与白话文",
+        "source": "whewgg/skill-The-Twenty-Four-Histories-history 文白对照本",
+        "license": "原文公版；白话译文版权归原译者与整理者；上游仓库 AGPL-3.0",
     },
     "古文骈文": {
         "description": "古文观止、文选、全唐文等总集",
@@ -93,6 +99,7 @@ EXPECTED_VOLUMES = {
     "隋书": 85, "南史": 80, "北史": 100, "旧唐书": 200,
     "新唐书": 225, "旧五代史": 150, "新五代史": 74, "宋史": 496,
     "辽史": 116, "金史": 135, "元史": 210, "明史": 332,
+    "新元史": 257, "清史稿": 529,
 }
 EXPECTED_UNITS = {"史记": "篇"}
 
@@ -370,6 +377,58 @@ def zizhitongjian_completeness() -> dict:
     }
 
 
+def supplement_completeness() -> list[dict]:
+    specs = [
+        ("新元史", "二十五史补编/新元史（原文）.txt", "二十五史补编/新元史（白话文）.txt", 257),
+        ("清史稿", "清史稿/清史稿.txt", "清史稿/清史稿（白话文）.txt", 529),
+    ]
+    records: list[dict] = []
+    for title, original_rel, translated_rel, expected in specs:
+        original = ROOT / original_rel
+        translated = ROOT / translated_rel
+        original_volumes = volume_numbers(original)
+        translated_volumes = volume_numbers(translated)
+        expected_volumes = set(range(1, expected + 1))
+        missing = sorted(expected_volumes - translated_volumes)
+        coverage = round(len(translated_volumes & expected_volumes) / expected * 100, 1)
+        if not original.exists() or not translated.exists():
+            status = "missing-file"
+        elif not translated_volumes:
+            status = "unrecognized-translation"
+            coverage = None
+        elif missing:
+            status = "gaps"
+        else:
+            status = "complete"
+
+        if status == "gaps":
+            note = (
+                f"规范 {expected} 卷，白话识别 {len(translated_volumes)} 卷，"
+                f"缺卷 {fmt_ranges(missing)}。"
+            )
+        elif status == "complete":
+            note = f"规范 {expected} 卷，白话识别 {len(translated_volumes)} 卷。"
+        elif status == "unrecognized-translation":
+            note = "白话文件未识别到“卷X”标题。"
+        else:
+            note = "原文或白话文文件缺失。"
+
+        records.append({
+            "title": title,
+            "original_path": original_rel if original.exists() else None,
+            "translated_path": translated_rel if translated.exists() else None,
+            "expected_volumes": expected,
+            "original_volumes": len(original_volumes),
+            "translated_volumes": len(translated_volumes),
+            "coverage": coverage,
+            "missing_volumes": missing,
+            "missing_ranges": fmt_ranges(missing),
+            "status": status,
+            "note": note,
+        })
+    return records
+
+
 def build_series(files: list[dict]) -> list[dict]:
     series: list[dict] = []
     for name in SERIES_ORDER:
@@ -456,6 +515,21 @@ def render_catalog(data: dict) -> str:
         f"覆盖率 {zztj['coverage']:.1f}%。",
         f"- 缺卷：{zztj['missing_ranges']}。",
         "",
+        "## 补编与清史稿白话",
+        "",
+        "| 书名 | 规范卷数 | 原文识别 | 白话识别 | 白话覆盖率 | 说明 |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for record in data["completeness"]["补编"]:
+        coverage = "—" if record["coverage"] is None else f"{record['coverage']:.1f}%"
+        lines.append(
+            f"| {record['title']} | {record['expected_volumes']} 卷 | "
+            f"{record['original_volumes']} 卷 | {record['translated_volumes']} 卷 | "
+            f"{coverage} | {record['note']} |"
+        )
+
+    lines += [
+        "",
         "## 文件格式",
         "",
         "| 扩展名 | 文件数 | 体积 |",
@@ -490,6 +564,7 @@ def main() -> None:
         "completeness": {
             "二十四史": history_completeness(),
             "资治通鉴": zizhitongjian_completeness(),
+            "补编": supplement_completeness(),
         },
         "files": files,
     }
@@ -508,6 +583,9 @@ def main() -> None:
     for item in gaps:
         print(f"  {item['title']}: {item['translated_volumes']}/{item['expected_volumes']} "
               f"({item['coverage']:.1f}%)")
+    for item in data["completeness"]["补编"]:
+        print(f"  {item['title']}: {item['status']} "
+              f"{item['translated_volumes']}/{item['expected_volumes']} 卷")
 
 
 if __name__ == "__main__":

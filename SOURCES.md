@@ -7,7 +7,7 @@
 | 类别 | 代表内容 | 权利状态 | 公开再分发建议 |
 | --- | --- | --- | --- |
 | 公版古籍原文 | 二十四史原文、资治通鉴原文、诗词、古文、清史稿 | 公有领域 | 可再分发，建议注明底本 |
-| 现代白话译本 | 二十四史（白话文）、资治通鉴白话 | 译作著作权归译者与出版方 | 公开仓库存在下架风险，建议私有或移除 |
+| 现代白话译本 | 二十四史（白话文）、资治通鉴白话、新元史白话、清史稿白话 | 译作著作权归译者与出版方 | 公开仓库存在下架风险，建议私有或移除 |
 | 扫描/影印 PDF | 马列经典 124 个 PDF | 版权归原出版方 | 仅个人学习，不建议公开再分发 |
 | 开放许可词典 | 韦氏 1913、CC-CEDICT | 公版；CC BY-SA 4.0 | 韦氏可自由使用；CC-CEDICT 需署名并以相同许可共享 |
 | 整理文本 | chinese-poetry、chtxt、殆知阁等 | 诗文公版；整理/校点可能有权利 | 注明来源，商业使用需另行确认 |
@@ -16,14 +16,15 @@
 
 | 系列 | 来源 | 许可与风险 |
 | --- | --- | --- |
-| 二十四史 | hunterhug 整理本、chtxt 精校古籍、殆知阁语料、《二十四史全译》文本 | 原文公版；白话译文版权归原译者与出版方 |
+| 二十四史 | hunterhug 整理本、chtxt 精校古籍、殆知阁语料、《二十四史全译》文本；元史/明史/旧唐书白话据 whewgg 文白对照本补全 | 原文公版；白话译文版权归原译者与出版方 |
 | 四大名著与古典小说 | hunterhug 整理的古籍站点 | 原文公版；点校、注释与排版可能有权利 |
 | 资治通鉴 | 公开整理的原文与白话译本 | 原文公版；白话译文版权归原译者与出版方 |
 | 马列经典 | 上游马列著作仓库 | 扫描/影印本版权归原出版方，仅个人学习 |
 | 经典古籍 | [bgc2017/chtxt](https://github.com/bgc2017/chtxt) | 公版古籍；精校整理本请遵循上游说明 |
 | 诗词 | [chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) | 诗文公版；整理数据以 MIT 发布 |
 | 词典 | Project Gutenberg eBook #29765；[CC-CEDICT](https://cc-cedict.org) | 韦氏 1913 公版；CC-CEDICT 为 CC BY-SA 4.0 |
-| 清史稿 | 殆知阁古典文献语料 | 公版 |
+| 清史稿 | 原文据殆知阁古典文献语料；白话据 whewgg 文白对照本 | 原文公版；白话译文版权归原译者与整理者 |
+| 二十五史补编 | [whewgg/skill-The-Twenty-Four-Histories-history](https://github.com/whewgg/skill-The-Twenty-Four-Histories-history) 文白对照本 | 原文公版；白话译文版权归原译者与整理者；上游仓库 AGPL-3.0 |
 | 古文骈文 | 公开整理的古籍文本 | 公版 |
 | 其他单册 | 见文件说明 | 见文件说明 |
 
@@ -33,6 +34,12 @@
 - CC-CEDICT 以 Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）发布。再分发 `词典/CC-CEDICT.txt` 时需保留署名，并以相同许可共享。
 - 两部词典均非商业出版物的替代品。
 
+## whewgg 文白对照本
+
+- 元史、明史、旧唐书、新元史、清史稿的白话文取自 [whewgg/skill-The-Twenty-Four-Histories-history](https://github.com/whewgg/skill-The-Twenty-Four-Histories-history)。
+- 该上游仓库以 AGPL-3.0 发布；白话译文为后人所译，权利状态以其说明与原出版方为准。
+- 本仓库只提取 `>` 标记的白话段落，原文仍以各系列既有底本为准。
+
 ## 代码与元数据
 
 - `.github/scripts/`、`.github/workflows/`、`catalog.json`、`CATALOG.md` 等维护脚本与目录元数据可按 MIT 许可使用。
@@ -40,7 +47,7 @@
 
 ## 公开传播前的建议
 
-1. 保留公版原文、诗词、古文、清史稿与开放许可词典。
+1. 保留公版原文、诗词、古文、清史稿、新元史原文与开放许可词典。
 2. 移除或私有化现代白话译本。
 3. 移除或私有化扫描/影印 PDF，或改为只保留外部链接。
 4. 在各系列 README 中保留来源与许可说明。
