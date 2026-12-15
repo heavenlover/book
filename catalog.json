@@ -6,7 +6,7 @@
       "files": 125
     },
     {
-      "bytes": 669521615,
+      "bytes": 669452441,
       "ext": "md",
       "files": 649
     },
@@ -2132,23 +2132,23 @@
       "title": "米歇尔·斯特罗戈夫（英文公版）"
     },
     {
-      "bytes": 3522473,
+      "bytes": 3521333,
       "ext": "md",
       "kind": "Markdown",
       "name": "三朝北盟会编.md",
       "path": "历史典籍/三朝北盟会编.md",
       "series": "历史典籍",
-      "sha256": "5e977b2c5fa65f8c6afde62d0e1d085253c47b47214951af3a128d597d9a38b9",
+      "sha256": "0d720e215e9290feea35e59df99a05680f3bbb302fc75734bda76b16926aef21",
       "title": "三朝北盟会编"
     },
     {
-      "bytes": 237859,
+      "bytes": 237553,
       "ext": "md",
       "kind": "Markdown",
       "name": "元史纪事本末.md",
       "path": "历史典籍/元史纪事本末.md",
       "series": "历史典籍",
-      "sha256": "0b1acece46d3892a49d56308d69fa07552cf6c83a81de6e6707f906f59e21b5a",
+      "sha256": "5162ead1a5699f6b846eb5a9f33d1966dde101dc6b01e9d4efb4cccabe4b3cdb",
       "title": "元史纪事本末"
     },
     {
@@ -2158,127 +2158,127 @@
       "name": "前汉纪.md",
       "path": "历史典籍/前汉纪.md",
       "series": "历史典籍",
-      "sha256": "37d1e648a0c417a7753c3ec2d86205a4d79af40fc2527d1ed3b53de5d40203b1",
+      "sha256": "7f9cb9c703ccc3cbf7b08a2c22ff09fadc261db4d5ef77f168787e88c61a9fe1",
       "title": "前汉纪"
     },
     {
-      "bytes": 296388,
+      "bytes": 294704,
       "ext": "md",
       "kind": "Markdown",
       "name": "华阳国志.md",
       "path": "历史典籍/华阳国志.md",
       "series": "历史典籍",
-      "sha256": "7f245df9d8d54ced54a17585f994254a998f8ee0571b43d1d1fb91ab4b813988",
+      "sha256": "75280e4f6e6cef39e6280f8d563634c5625bfb5c48147598596c30e1d3a8be2b",
       "title": "华阳国志"
     },
     {
-      "bytes": 317140,
+      "bytes": 317000,
       "ext": "md",
       "kind": "Markdown",
       "name": "史通.md",
       "path": "历史典籍/史通.md",
       "series": "历史典籍",
-      "sha256": "c56c896aa8bbfeceb247b812e68373ac8e92415481fe00a364f3eca5ad31b609",
+      "sha256": "7cd80f2c8cde8cb2475162eaa3e0b3287285b739d1efcef6f4b04948fb1260cc",
       "title": "史通"
     },
     {
-      "bytes": 633530,
+      "bytes": 633454,
       "ext": "md",
       "kind": "Markdown",
       "name": "后汉纪.md",
       "path": "历史典籍/后汉纪.md",
       "series": "历史典籍",
-      "sha256": "b30ec8ab12acbe097ba20d37de793cb4b2848fe806b9e2b5a1739300878c5dec",
+      "sha256": "8ed13452e34ed6b88685a14128edc86866c6ab605a42c2b2630d1ca8c5e5b6a7",
       "title": "后汉纪"
     },
     {
-      "bytes": 2389087,
+      "bytes": 2387145,
       "ext": "md",
       "kind": "Markdown",
       "name": "唐会要.md",
       "path": "历史典籍/唐会要.md",
       "series": "历史典籍",
-      "sha256": "01976a9c07c1cf9aa7d2120af05f8552f384a4af4fa7a4124d4cc59136bdca04",
+      "sha256": "69641c791ee24610b411755b817bccb38728e1ce97bfbc2d0d70d62d6876f4b0",
       "title": "唐会要"
     },
     {
-      "bytes": 452578,
+      "bytes": 452576,
       "ext": "md",
       "kind": "Markdown",
       "name": "国语.md",
       "path": "历史典籍/国语.md",
       "series": "历史典籍",
-      "sha256": "40604facea3f74edc09350f2929e31f2b000d375a3b4d164a17b8ea2ee025463",
+      "sha256": "d088ca5aaf1fae8fb00c71e16269431bb15947a1959c49e3c1936129a471bbdd",
       "title": "国语"
     },
     {
-      "bytes": 335548,
+      "bytes": 335488,
       "ext": "md",
       "kind": "Markdown",
       "name": "大唐西域记.md",
       "path": "历史典籍/大唐西域记.md",
       "series": "历史典籍",
-      "sha256": "15cfb2713812183df38fa5b50612291cbe4a5f9c8a2641e176b5616e67f69d49",
+      "sha256": "e74ae5220ea5fa9f622fd32e6c2970c5df20e2a585d619533e1a0f8e1542f93b",
       "title": "大唐西域记"
     },
     {
-      "bytes": 3353425,
+      "bytes": 3349117,
       "ext": "md",
       "kind": "Markdown",
       "name": "宋史全文.md",
       "path": "历史典籍/宋史全文.md",
       "series": "历史典籍",
-      "sha256": "2a8e9702f2acbc98c4ec96d4ed5ffabecb3bc592b61dbe443f3a50bfb14f6509",
+      "sha256": "20cca3d644a5fbeffbea14619702bb5b35cc050b8df2222e5c766222e9d97a98",
       "title": "宋史全文"
     },
     {
-      "bytes": 1442284,
+      "bytes": 1442092,
       "ext": "md",
       "kind": "Markdown",
       "name": "宋史纪事本末.md",
       "path": "历史典籍/宋史纪事本末.md",
       "series": "历史典籍",
-      "sha256": "db564357def6be66b57771e0f34a0d92a9e86ee4787520c992c9ab186b0c9d39",
+      "sha256": "162936425f3e4d12e0833b252914c06aa5dd6c82f1fe75e939e385f767f10a5b",
       "title": "宋史纪事本末"
     },
     {
-      "bytes": 1021411,
+      "bytes": 1011055,
       "ext": "md",
       "kind": "Markdown",
       "name": "左传纪事本末.md",
       "path": "历史典籍/左传纪事本末.md",
       "series": "历史典籍",
-      "sha256": "98a04ce051dce9c6231262a4369c9ef9041a00000fe4578fb43af3de94e46925",
+      "sha256": "b19856173f93a11f1d4b1275256ffd0bbcf6af8259aca2644d1c820b76401f55",
       "title": "左传纪事本末"
     },
     {
-      "bytes": 5405232,
+      "bytes": 5402602,
       "ext": "md",
       "kind": "Markdown",
       "name": "建炎以来系年要录.md",
       "path": "历史典籍/建炎以来系年要录.md",
       "series": "历史典籍",
-      "sha256": "192a7c8e350ac2fe34a406e0c4bc7a2ea68fc531c3cb97d6afa1d35f1f438bb8",
+      "sha256": "e4700f80d5f940f0e540659cba6391a03d5725de44b9aefc66feccbadac3ab1d",
       "title": "建炎以来系年要录"
     },
     {
-      "bytes": 863509,
+      "bytes": 855881,
       "ext": "md",
       "kind": "Markdown",
       "name": "战国策.md",
       "path": "历史典籍/战国策.md",
       "series": "历史典籍",
-      "sha256": "f700cf8ec7cf0ac8ccae5b6381b066467ff1dfdba80b7481f73e0a12942a34f4",
+      "sha256": "70bac9ec85ca13baa140fd9c2c5aed8ed7301827d8ed657f70ce259ddd1597a2",
       "title": "战国策"
     },
     {
-      "bytes": 1749941,
+      "bytes": 1749391,
       "ext": "md",
       "kind": "Markdown",
       "name": "明史纪事本末.md",
       "path": "历史典籍/明史纪事本末.md",
       "series": "历史典籍",
-      "sha256": "c9f7de1c5fa04ea3d2b329738d3e353f70f13cda036310ef12fadede3612e379",
+      "sha256": "fe3ff68e2f0b75f2b5731dc44dc7f7fb6b1c32d1f40472eac1078e6eb10d0463",
       "title": "明史纪事本末"
     },
     {
@@ -2288,57 +2288,57 @@
       "name": "春秋左传.md",
       "path": "历史典籍/春秋左传.md",
       "series": "历史典籍",
-      "sha256": "48ca79a24ed8bee0b5a9c8e137c2deac932e44b54a470a307afa2ff71e5f4a2d",
+      "sha256": "5444d9f8f3427056dac44f6355014497e8842c9cef881a0e13f202b4993e5d94",
       "title": "春秋左传"
     },
     {
-      "bytes": 1201944,
+      "bytes": 1174822,
       "ext": "md",
       "kind": "Markdown",
       "name": "水经注.md",
       "path": "历史典籍/水经注.md",
       "series": "历史典籍",
-      "sha256": "9782c20d1462c2faa614b292f757dcc599aae1fef3c02cff99593cc03ed3007b",
+      "sha256": "6f110a84715210c4e7cb96bc25c2844580a346079cbab384a1f7162a1b1d517b",
       "title": "水经注"
     },
     {
-      "bytes": 14946842,
+      "bytes": 14942906,
       "ext": "md",
       "kind": "Markdown",
       "name": "续资治通鉴长编.md",
       "path": "历史典籍/续资治通鉴长编.md",
       "series": "历史典籍",
-      "sha256": "88cfa7534e6f86481febc1c5eccac7cf6e81a56f465ce2af8ad17a6d22b6c0b7",
+      "sha256": "f21d63d3399c2998afd0e52ebecbdc90765514b8c5144cd1129397e6df5e1696",
       "title": "续资治通鉴长编"
     },
     {
-      "bytes": 541774,
+      "bytes": 541682,
       "ext": "md",
       "kind": "Markdown",
       "name": "贞观政要.md",
       "path": "历史典籍/贞观政要.md",
       "series": "历史典籍",
-      "sha256": "aef0a0012ebb215b8e0687b011a139dae20aa2b0671b94ad09e1a918c49ef82c",
+      "sha256": "82e9181d7a9b46d3bac01394f8bc0b6fb7897bf5540c4958f46db02679c09d30",
       "title": "贞观政要"
     },
     {
-      "bytes": 4992989,
+      "bytes": 4986577,
       "ext": "md",
       "kind": "Markdown",
       "name": "通典.md",
       "path": "历史典籍/通典.md",
       "series": "历史典籍",
-      "sha256": "967d6e2ca0a11fa651e147496dcd0462570c212f7af381dd3d6fbdd7e36765f4",
+      "sha256": "1f29a544399b13c18199ec0bf787fb19559f68d301bae55772a210d51a233fcc",
       "title": "通典"
     },
     {
-      "bytes": 5306286,
+      "bytes": 5305688,
       "ext": "md",
       "kind": "Markdown",
       "name": "通鉴纪事本末.md",
       "path": "历史典籍/通鉴纪事本末.md",
       "series": "历史典籍",
-      "sha256": "5862beb4a040bef9c731f24d2a6538e6cdabac3647d404b3bb61af54eab441ce",
+      "sha256": "99723e9a8a91bae9310a240ce9c56e56fef87e53060f73832eb0476ec9c369f3",
       "title": "通鉴纪事本末"
     },
     {
@@ -9137,7 +9137,7 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 50345831,
+      "bytes": 50276657,
       "description": "编年、纪事本末、政书、地理与史评原文（繁体）",
       "files": 21,
       "license": "原文公版；整理数据请遵循上游说明",
@@ -9225,5 +9225,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1512492077
+  "total_bytes": 1512422903
 }
