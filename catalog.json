@@ -6,7 +6,7 @@
       "files": 125
     },
     {
-      "bytes": 614308795,
+      "bytes": 619175784,
       "ext": "md",
       "files": 628
     },
@@ -2342,16 +2342,6 @@
       "title": "五代残唐"
     },
     {
-      "bytes": 341553,
-      "ext": "md",
-      "kind": "Markdown",
-      "name": "五代秘史.md",
-      "path": "古典小说/五代秘史.md",
-      "series": "古典小说",
-      "sha256": "4274134f5b1af091033353b407f48a56983a47dec7ae5c627b2e379c53e27663",
-      "title": "五代秘史"
-    },
-    {
       "bytes": 382081,
       "ext": "md",
       "kind": "Markdown",
@@ -2552,6 +2542,16 @@
       "title": "唐三藏西游释厄传"
     },
     {
+      "bytes": 1942500,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "唐代宫廷艳史.md",
+      "path": "古典小说/唐代宫廷艳史.md",
+      "series": "古典小说",
+      "sha256": "81a3776c8df56a64cc3c9a9259ef14a34d5a101d8be748c47dac235149258e91",
+      "title": "唐代宫廷艳史"
+    },
+    {
       "bytes": 473791,
       "ext": "md",
       "kind": "Markdown",
@@ -2670,6 +2670,16 @@
       "series": "古典小说",
       "sha256": "d3d330d550f96ecfac017c8b951edf9a04f3eb5bec93d1574b2336fe76a77e45",
       "title": "孽海花"
+    },
+    {
+      "bytes": 1739952,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "宋代宫闱史.md",
+      "path": "古典小说/宋代宫闱史.md",
+      "series": "古典小说",
+      "sha256": "2a3262aa7d854add06e4346b5ad023709f572af82d929e44bf2275031fb3e5b5",
+      "title": "宋代宫闱史"
     },
     {
       "bytes": 1987004,
@@ -2912,16 +2922,6 @@
       "title": "海公大红袍全传"
     },
     {
-      "bytes": 288531,
-      "ext": "md",
-      "kind": "Markdown",
-      "name": "海刚峰先生居官公案传.md",
-      "path": "古典小说/海刚峰先生居官公案传.md",
-      "series": "古典小说",
-      "sha256": "eeddb07f4c7d4124b4801b080a17f7aed617fb8728d26ad67b75d8f64ca6b2ed",
-      "title": "海刚峰先生居官公案传"
-    },
-    {
       "bytes": 968669,
       "ext": "md",
       "kind": "Markdown",
@@ -2930,6 +2930,16 @@
       "series": "古典小说",
       "sha256": "1bca6f13cbf5706aa9e95afd67c7726689f31ba4ac35473f5312d5606f3d3555",
       "title": "淞隐漫录"
+    },
+    {
+      "bytes": 1652220,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "清代宫廷艳史.md",
+      "path": "古典小说/清代宫廷艳史.md",
+      "series": "古典小说",
+      "sha256": "1fd02279a6fb0b53657a92d07c327ff8fb3144cad58e728ca76f72185380cf5c",
+      "title": "清代宫廷艳史"
     },
     {
       "bytes": 607729,
@@ -3080,16 +3090,6 @@
       "series": "古典小说",
       "sha256": "3b6f769e022a02bb9ebd70a05e6482fb5822accde21efd3fedbfb1ee15b13643",
       "title": "续金瓶梅"
-    },
-    {
-      "bytes": 477448,
-      "ext": "md",
-      "kind": "Markdown",
-      "name": "续镜花缘.md",
-      "path": "古典小说/续镜花缘.md",
-      "series": "古典小说",
-      "sha256": "8099dfaff883df3b0b46f97d98e59e1948eb9a742ffd64fbdeda9377b7e462f4",
-      "title": "续镜花缘"
     },
     {
       "bytes": 645248,
@@ -3342,16 +3342,6 @@
       "title": "隋代宫闱史"
     },
     {
-      "bytes": 37,
-      "ext": "md",
-      "kind": "Markdown",
-      "name": "隋史遗文.md",
-      "path": "古典小说/隋史遗文.md",
-      "series": "古典小说",
-      "sha256": "305bea2822799fc723957e378b56a9ad50d2fbcb43a09cbdbec50dabe32a955b",
-      "title": "隋史遗文"
-    },
-    {
       "bytes": 862476,
       "ext": "md",
       "kind": "Markdown",
@@ -3390,6 +3380,16 @@
       "series": "古典小说",
       "sha256": "ab97ceb4320d61248046c82ec627f6ae4becb58c066b7805e151ebca1426d06d",
       "title": "雷峰塔奇传"
+    },
+    {
+      "bytes": 639886,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "青楼梦.md",
+      "path": "古典小说/青楼梦.md",
+      "series": "古典小说",
+      "sha256": "b15f001186968d8e0136775e48087995c232ce3c81ba0b21b8acafdbe5d79c4c",
+      "title": "青楼梦"
     },
     {
       "bytes": 1000425,
@@ -8903,7 +8903,7 @@
       "source": "hunterhug 整理本"
     },
     {
-      "bytes": 142968600,
+      "bytes": 147835589,
       "description": "世说新语、聊斋志异、三侠五义等 83 部",
       "files": 128,
       "license": "原文公版；整理数据请遵循上游说明",
@@ -9007,5 +9007,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1457279257
+  "total_bytes": 1462146246
 }
