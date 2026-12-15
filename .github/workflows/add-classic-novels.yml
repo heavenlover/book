@@ -129,7 +129,31 @@ jobs:
             "resources/鬼怪神魔/女聊斋志异" \
             "resources/鬼怪神魔/唐三藏西游释厄传" \
             "resources/鬼怪神魔/达摩出身传灯传" \
-            "resources/鬼怪神魔/升仙传"
+            "resources/鬼怪神魔/升仙传" \
+            "resources/世态人情/金瓶梅" \
+            "resources/世态人情/续金瓶梅" \
+            "resources/世态人情/九尾龟" \
+            "resources/世态人情/红楼复梦" \
+            "resources/世态人情/泪珠缘" \
+            "resources/其他/绘芳录" \
+            "resources/其他/雪月梅" \
+            "resources/其他/两晋秘史" \
+            "resources/其他/梼杌闲评" \
+            "resources/历史演义/隋史遗文" \
+            "resources/历史演义/五代秘史" \
+            "resources/历史演义/明代宫闱史" \
+            "resources/历史演义/隋代宫闱史" \
+            "resources/英雄传奇/野叟曝言" \
+            "resources/英雄传奇/七剑十三侠" \
+            "resources/英雄传奇/后水浒传" \
+            "resources/英雄传奇/笏山记" \
+            "resources/其他/永庆升平前传" \
+            "resources/其他/永庆升平后传" \
+            "resources/其他/三宝太监西洋记" \
+            "resources/历史演义/禅真后史" \
+            "resources/鬼怪神魔/续镜花缘" \
+            "resources/谴责公案/九尾狐" \
+            "resources/谴责公案/海刚峰先生居官公案传"
           du -sh .
 
       - name: 生成古典小说
