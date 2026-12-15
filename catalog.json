@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 852218667,
+      "bytes": 852493626,
       "ext": "md",
-      "files": 797
+      "files": 798
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 924,
+  "content_files": 925,
   "files": [
     {
       "bytes": 3933974,
@@ -2810,6 +2810,16 @@
       "series": "历史典籍",
       "sha256": "763bd43e45c72b979e58ed0a8aef2a7ffd237de6368b67b5d3613a54b3d5891f",
       "title": "安南志略"
+    },
+    {
+      "bytes": 274959,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "安南志略（白话文）.md",
+      "path": "历史典籍/安南志略（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "66038f0bbbc9987105e03aa2687a75234d939fc152470c53e08e2a33f5d8306f",
+      "title": "安南志略（白话文）"
     },
     {
       "bytes": 3349117,
@@ -10617,9 +10627,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 233042883,
+      "bytes": 233317842,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 169,
+      "files": 170,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10705,5 +10715,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1695189129
+  "total_bytes": 1695464088
 }
