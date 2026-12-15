@@ -6,9 +6,9 @@
       "files": 125
     },
     {
-      "bytes": 583115122,
+      "bytes": 614308795,
       "ext": "md",
-      "files": 604
+      "files": 628
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 731,
+  "content_files": 755,
   "files": [
     {
       "bytes": 3933974,
@@ -2132,6 +2132,16 @@
       "title": "米歇尔·斯特罗戈夫（英文公版）"
     },
     {
+      "bytes": 1539220,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "七剑十三侠.md",
+      "path": "古典小说/七剑十三侠.md",
+      "series": "古典小说",
+      "sha256": "bcc4359858ac4f55998eef6341494fd4309fc676bc342bc963491a977162c124",
+      "title": "七剑十三侠"
+    },
+    {
       "bytes": 761467,
       "ext": "md",
       "kind": "Markdown",
@@ -2150,6 +2160,16 @@
       "series": "古典小说",
       "sha256": "e209d7b5eeff0f001536ad879d0890460801e30ef82234f4b9eb9f5f1cdbba6f",
       "title": "三侠五义"
+    },
+    {
+      "bytes": 2172320,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "三宝太监西洋记.md",
+      "path": "古典小说/三宝太监西洋记.md",
+      "series": "古典小说",
+      "sha256": "ff352fe2c1b86d4d172ee6934e3f0f82878bd038cbf0a24e782d250b62ba1228",
+      "title": "三宝太监西洋记"
     },
     {
       "bytes": 232020,
@@ -2242,6 +2262,16 @@
       "title": "东西晋演义"
     },
     {
+      "bytes": 1214118,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "两晋秘史.md",
+      "path": "古典小说/两晋秘史.md",
+      "series": "古典小说",
+      "sha256": "79d7eee0436ca85f71f6313ce2e81850f65dd934a492923cfa72b809d592be6b",
+      "title": "两晋秘史"
+    },
+    {
       "bytes": 191466,
       "ext": "md",
       "kind": "Markdown",
@@ -2250,6 +2280,26 @@
       "series": "古典小说",
       "sha256": "2ae09337015f6a8b964074a66a271af7e1225be7399c2145bb0b6c4b0779da2f",
       "title": "九命奇冤"
+    },
+    {
+      "bytes": 1028679,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "九尾狐.md",
+      "path": "古典小说/九尾狐.md",
+      "series": "古典小说",
+      "sha256": "1e7844621cac9a1bbee1eb1f6bde7150e47b45111b9040d9d08ac9a73f0584ba",
+      "title": "九尾狐"
+    },
+    {
+      "bytes": 2240187,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "九尾龟.md",
+      "path": "古典小说/九尾龟.md",
+      "series": "古典小说",
+      "sha256": "4a515aa896ab07e80e881116dcc58515c259fe08d37a759a956a60f224332185",
+      "title": "九尾龟"
     },
     {
       "bytes": 1612818,
@@ -2290,6 +2340,16 @@
       "series": "古典小说",
       "sha256": "b56f27094996b8d3f873e9782fa480e19b7e9065c5f36a4b6640920e12910068",
       "title": "五代残唐"
+    },
+    {
+      "bytes": 341553,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "五代秘史.md",
+      "path": "古典小说/五代秘史.md",
+      "series": "古典小说",
+      "sha256": "4274134f5b1af091033353b407f48a56983a47dec7ae5c627b2e379c53e27663",
+      "title": "五代秘史"
     },
     {
       "bytes": 382081,
@@ -2440,6 +2500,16 @@
       "series": "古典小说",
       "sha256": "f7f0a7193f7d1000ee3318836cef6d51bdfc34d147316632d9c48aa2e016eb90",
       "title": "南游记"
+    },
+    {
+      "bytes": 825973,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "后水浒传.md",
+      "path": "古典小说/后水浒传.md",
+      "series": "古典小说",
+      "sha256": "07a9ecb9aa1410430e16c46c8e9098a876eda7961d69e5fdc03312340897fa03",
+      "title": "后水浒传"
     },
     {
       "bytes": 848349,
@@ -2722,6 +2792,16 @@
       "title": "施公案"
     },
     {
+      "bytes": 2107352,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "明代宫闱史.md",
+      "path": "古典小说/明代宫闱史.md",
+      "series": "古典小说",
+      "sha256": "f4cdfede2a158bc661bdf01d7b5839bf8cf1ae1ff9eb896dc0124935f9a5e2f1",
+      "title": "明代宫闱史"
+    },
+    {
       "bytes": 453778,
       "ext": "md",
       "kind": "Markdown",
@@ -2752,6 +2832,16 @@
       "title": "林兰香"
     },
     {
+      "bytes": 1013081,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "梼杌闲评.md",
+      "path": "古典小说/梼杌闲评.md",
+      "series": "古典小说",
+      "sha256": "01edb92c3b32d6f0df0e50be84d3ef5b1bb2f2ec993fcf8f4eac18f9eeacd6ce",
+      "title": "梼杌闲评"
+    },
+    {
       "bytes": 747287,
       "ext": "md",
       "kind": "Markdown",
@@ -2760,6 +2850,36 @@
       "series": "古典小说",
       "sha256": "4d26bcc7138c1fee9ababf0d2a74904795bf0319634fce27a13d16d54cedd700",
       "title": "水浒后传"
+    },
+    {
+      "bytes": 972863,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "永庆升平前传.md",
+      "path": "古典小说/永庆升平前传.md",
+      "series": "古典小说",
+      "sha256": "23ecf188b649de92d3237d6d9b229d182f2595713019615b17a76a479386aa76",
+      "title": "永庆升平前传"
+    },
+    {
+      "bytes": 1043710,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "永庆升平后传.md",
+      "path": "古典小说/永庆升平后传.md",
+      "series": "古典小说",
+      "sha256": "1fd5527ba731c18befaabccab652ee0496ccfea94b25cdadbed960d66648d2bb",
+      "title": "永庆升平后传"
+    },
+    {
+      "bytes": 1073859,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "泪珠缘.md",
+      "path": "古典小说/泪珠缘.md",
+      "series": "古典小说",
+      "sha256": "828b846b29709afa3dcf76ee63dac12912f37837348497e2e7c9f3ca6c009d2d",
+      "title": "泪珠缘"
     },
     {
       "bytes": 2117322,
@@ -2790,6 +2910,16 @@
       "series": "古典小说",
       "sha256": "de79605e613af48f3d38d22522dc7329927671355614219af0e16de4df6d1dc6",
       "title": "海公大红袍全传"
+    },
+    {
+      "bytes": 288531,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "海刚峰先生居官公案传.md",
+      "path": "古典小说/海刚峰先生居官公案传.md",
+      "series": "古典小说",
+      "sha256": "eeddb07f4c7d4124b4801b080a17f7aed617fb8728d26ad67b75d8f64ca6b2ed",
+      "title": "海刚峰先生居官公案传"
     },
     {
       "bytes": 968669,
@@ -2842,6 +2972,26 @@
       "title": "皇清秘史"
     },
     {
+      "bytes": 777729,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "禅真后史.md",
+      "path": "古典小说/禅真后史.md",
+      "series": "古典小说",
+      "sha256": "570696f43c2d54ab21053d8ef5e8a0199843c9c7a1e011d61eb146879c19db30",
+      "title": "禅真后史"
+    },
+    {
+      "bytes": 715469,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "笏山记.md",
+      "path": "古典小说/笏山记.md",
+      "series": "古典小说",
+      "sha256": "bbf0e81a57a95f6906aa6dfbc1c5b8f3bd9a3c1e0eae28246ad437f421e8a79c",
+      "title": "笏山记"
+    },
+    {
       "bytes": 627422,
       "ext": "md",
       "kind": "Markdown",
@@ -2850,6 +3000,26 @@
       "series": "古典小说",
       "sha256": "bb0a633f5c22c2dcd3770138f8e9de0bb5e4dd11be4074d9ad5f2400952f3672",
       "title": "粉妆楼"
+    },
+    {
+      "bytes": 2375451,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "红楼复梦.md",
+      "path": "古典小说/红楼复梦.md",
+      "series": "古典小说",
+      "sha256": "3074c74178c25c8741649ababeb030da1916c43b5f435730870011ae1a0caca6",
+      "title": "红楼复梦"
+    },
+    {
+      "bytes": 2034635,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "绘芳录.md",
+      "path": "古典小说/绘芳录.md",
+      "series": "古典小说",
+      "sha256": "ae5c34feafad2a446f42f76e19ef146eed1548a4784deff7ae52569046f996b4",
+      "title": "绘芳录"
     },
     {
       "bytes": 1742250,
@@ -2900,6 +3070,26 @@
       "series": "古典小说",
       "sha256": "0ecd1f0158b2fb4c00550f4cfe48ea4f0e4be0e1217b3b87adbb5e9309263394",
       "title": "续西游记"
+    },
+    {
+      "bytes": 1042160,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "续金瓶梅.md",
+      "path": "古典小说/续金瓶梅.md",
+      "series": "古典小说",
+      "sha256": "3b6f769e022a02bb9ebd70a05e6482fb5822accde21efd3fedbfb1ee15b13643",
+      "title": "续金瓶梅"
+    },
+    {
+      "bytes": 477448,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "续镜花缘.md",
+      "path": "古典小说/续镜花缘.md",
+      "series": "古典小说",
+      "sha256": "8099dfaff883df3b0b46f97d98e59e1948eb9a742ffd64fbdeda9377b7e462f4",
+      "title": "续镜花缘"
     },
     {
       "bytes": 645248,
@@ -3072,6 +3262,16 @@
       "title": "醒世姻缘传"
     },
     {
+      "bytes": 3870921,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "野叟曝言.md",
+      "path": "古典小说/野叟曝言.md",
+      "series": "古典小说",
+      "sha256": "9cf38187a189375a6768717dab769feb3cb740d4493b58cadee3d4ce00ff0c91",
+      "title": "野叟曝言"
+    },
+    {
       "bytes": 318739,
       "ext": "md",
       "kind": "Markdown",
@@ -3080,6 +3280,16 @@
       "series": "古典小说",
       "sha256": "a7c79e2eac4cc11caef11ddbaf942c04dc3d5db1b4d082fe7e4ec21120ae7290",
       "title": "金云翘传"
+    },
+    {
+      "bytes": 2264609,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "金瓶梅.md",
+      "path": "古典小说/金瓶梅.md",
+      "series": "古典小说",
+      "sha256": "ceb77f21d36afb84f3ad42cbcdfabb87f7e1d1fa74b85e2428fed6a4b2f6aa30",
+      "title": "金瓶梅"
     },
     {
       "bytes": 414976,
@@ -3122,6 +3332,26 @@
       "title": "阅微草堂笔记"
     },
     {
+      "bytes": 1039682,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "隋代宫闱史.md",
+      "path": "古典小说/隋代宫闱史.md",
+      "series": "古典小说",
+      "sha256": "ba52ad25d992d713ae351ca1a4d85c3e54020fc5f8c1f7e5ecab11fa5be916dd",
+      "title": "隋代宫闱史"
+    },
+    {
+      "bytes": 37,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "隋史遗文.md",
+      "path": "古典小说/隋史遗文.md",
+      "series": "古典小说",
+      "sha256": "305bea2822799fc723957e378b56a9ad50d2fbcb43a09cbdbec50dabe32a955b",
+      "title": "隋史遗文"
+    },
+    {
       "bytes": 862476,
       "ext": "md",
       "kind": "Markdown",
@@ -3140,6 +3370,16 @@
       "series": "古典小说",
       "sha256": "7996877267da87e9e2a815243f83e904086593d671cc7ec620375c17154b3752",
       "title": "隋唐演义"
+    },
+    {
+      "bytes": 734086,
+      "ext": "md",
+      "kind": "Markdown",
+      "name": "雪月梅.md",
+      "path": "古典小说/雪月梅.md",
+      "series": "古典小说",
+      "sha256": "722ddb24ad4c84589bc3e2f80852ad0cb713278d9251cea57d2144bc654e9999",
+      "title": "雪月梅"
     },
     {
       "bytes": 134057,
@@ -8663,9 +8903,9 @@
       "source": "hunterhug 整理本"
     },
     {
-      "bytes": 111774927,
+      "bytes": 142968600,
       "description": "世说新语、聊斋志异、三侠五义等 83 部",
-      "files": 104,
+      "files": 128,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "古典小说",
       "source": "luoxuhai/chinese-novel HTML 章节"
@@ -8767,5 +9007,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1426085584
+  "total_bytes": 1457279257
 }
