@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 851556457,
+      "bytes": 851760290,
       "ext": "md",
-      "files": 794
+      "files": 795
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 921,
+  "content_files": 922,
   "files": [
     {
       "bytes": 3933974,
@@ -2440,6 +2440,16 @@
       "series": "历史典籍",
       "sha256": "a23a1e0bb430fa8ba62ce8a109e858c197632c7789ba250c75918f28c00ee676",
       "title": "包孝肃奏议"
+    },
+    {
+      "bytes": 203833,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "包孝肃奏议（白话文）.md",
+      "path": "历史典籍/包孝肃奏议（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "f76d1c22f92a5157e6b4ebb86aa55b57e78da1ca194641f01adfdc81d7628fe8",
+      "title": "包孝肃奏议（白话文）"
     },
     {
       "bytes": 14746,
@@ -10587,9 +10597,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 232380673,
+      "bytes": 232584506,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 166,
+      "files": 167,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10675,5 +10685,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1694526919
+  "total_bytes": 1694730752
 }
