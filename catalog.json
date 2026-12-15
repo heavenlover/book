@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 850279185,
+      "bytes": 850439108,
       "ext": "md",
-      "files": 787
+      "files": 788
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 914,
+  "content_files": 915,
   "files": [
     {
       "bytes": 3933974,
@@ -3480,6 +3480,16 @@
       "series": "历史典籍",
       "sha256": "fea5738d10277656a2977478c343fcf06a0ca01480c85a1f69dbafed7d1f3752",
       "title": "逸周书"
+    },
+    {
+      "bytes": 159923,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "逸周书（白话文）.md",
+      "path": "历史典籍/逸周书（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "312cbfa4fb35487d2631e2889623a537428a7d1213c460620ed57f2328245cd4",
+      "title": "逸周书（白话文）"
     },
     {
       "bytes": 70332,
@@ -10517,9 +10527,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 231103401,
+      "bytes": 231263324,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 159,
+      "files": 160,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10605,5 +10615,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1693249647
+  "total_bytes": 1693409570
 }
