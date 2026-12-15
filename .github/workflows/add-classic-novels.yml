@@ -28,39 +28,39 @@ jobs:
           git sparse-checkout set --no-cone \
             "resources/其他/世说新语" \
             "resources/鬼怪神魔/聊斋志异" \
+            "resources/谴责公案/儒林外史" \
             "resources/鬼怪神魔/镜花缘" \
             "resources/鬼怪神魔/封神演义" \
-            "resources/鬼怪神魔/阅微草堂笔记" \
-            "resources/鬼怪神魔/子不语" \
-            "resources/鬼怪神魔/搜神记" \
-            "resources/谴责公案/儒林外史" \
+            "resources/历史演义/东周列国志" \
+            "resources/历史演义/隋唐演义" \
+            "resources/英雄传奇/说岳全传" \
             "resources/谴责公案/官场现形记" \
             "resources/谴责公案/孽海花" \
             "resources/谴责公案/二十年目睹之怪现状" \
-            "resources/历史演义/东周列国志" \
-            "resources/历史演义/隋唐演义" \
-            "resources/历史演义/说唐" \
-            "resources/英雄传奇/说岳全传" \
+            "resources/鬼怪神魔/阅微草堂笔记" \
+            "resources/鬼怪神魔/子不语" \
+            "resources/鬼怪神魔/搜神记" \
             "resources/英雄传奇/三侠五义" \
             "resources/英雄传奇/小五义" \
             "resources/英雄传奇/续小五义" \
+            "resources/鬼怪神魔/济公全传" \
             "resources/英雄传奇/儿女英雄传" \
             "resources/英雄传奇/杨家将传" \
             "resources/英雄传奇/水浒后传" \
-            "resources/鬼怪神魔/济公全传" \
-            "resources/鬼怪神魔/三遂平妖传" \
-            "resources/鬼怪神魔/西游补" \
-            "resources/鬼怪神魔/后西游记" \
-            "resources/鬼怪神魔/东游记" \
-            "resources/鬼怪神魔/夷坚志" \
+            "resources/历史演义/说唐" \
             "resources/世态人情/醒世姻缘传" \
             "resources/世态人情/海上花列传" \
             "resources/世态人情/品花宝鉴" \
             "resources/世态人情/花月痕" \
+            "resources/鬼怪神魔/三遂平妖传" \
+            "resources/鬼怪神魔/西游补" \
+            "resources/鬼怪神魔/后西游记" \
+            "resources/鬼怪神魔/东游记" \
             "resources/其他/酉阳杂俎" \
             "resources/其他/宣室志" \
             "resources/其他/夜谭随录" \
             "resources/其他/太平广记" \
+            "resources/鬼怪神魔/夷坚志" \
             "resources/谴责公案/施公案" \
             "resources/谴责公案/彭公案" \
             "resources/谴责公案/包公传" \
@@ -139,8 +139,6 @@ jobs:
             "resources/其他/雪月梅" \
             "resources/其他/两晋秘史" \
             "resources/其他/梼杌闲评" \
-            "resources/历史演义/隋史遗文" \
-            "resources/历史演义/五代秘史" \
             "resources/历史演义/明代宫闱史" \
             "resources/历史演义/隋代宫闱史" \
             "resources/英雄传奇/野叟曝言" \
@@ -151,9 +149,11 @@ jobs:
             "resources/其他/永庆升平后传" \
             "resources/其他/三宝太监西洋记" \
             "resources/历史演义/禅真后史" \
-            "resources/鬼怪神魔/续镜花缘" \
             "resources/谴责公案/九尾狐" \
-            "resources/谴责公案/海刚峰先生居官公案传"
+            "resources/世态人情/青楼梦" \
+            "resources/历史演义/宋代宫闱史" \
+            "resources/历史演义/唐代宫廷艳史" \
+            "resources/历史演义/清代宫廷艳史"
           du -sh .
 
       - name: 生成古典小说

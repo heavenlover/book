@@ -128,8 +128,6 @@ BOOKS = [
     ("雪月梅", "resources/其他/雪月梅", "世情"),
     ("两晋秘史", "resources/其他/两晋秘史", "历史"),
     ("梼杌闲评", "resources/其他/梼杌闲评", "历史"),
-    ("隋史遗文", "resources/历史演义/隋史遗文", "历史"),
-    ("五代秘史", "resources/历史演义/五代秘史", "历史"),
     ("明代宫闱史", "resources/历史演义/明代宫闱史", "历史"),
     ("隋代宫闱史", "resources/历史演义/隋代宫闱史", "历史"),
     ("野叟曝言", "resources/英雄传奇/野叟曝言", "英雄"),
@@ -140,9 +138,11 @@ BOOKS = [
     ("永庆升平后传", "resources/其他/永庆升平后传", "侠义"),
     ("三宝太监西洋记", "resources/其他/三宝太监西洋记", "神魔"),
     ("禅真后史", "resources/历史演义/禅真后史", "神魔"),
-    ("续镜花缘", "resources/鬼怪神魔/续镜花缘", "神魔"),
     ("九尾狐", "resources/谴责公案/九尾狐", "谴责"),
-    ("海刚峰先生居官公案传", "resources/谴责公案/海刚峰先生居官公案传", "公案"),
+    ("青楼梦", "resources/世态人情/青楼梦", "世情"),
+    ("宋代宫闱史", "resources/历史演义/宋代宫闱史", "历史"),
+    ("唐代宫廷艳史", "resources/历史演义/唐代宫廷艳史", "历史"),
+    ("清代宫廷艳史", "resources/历史演义/清代宫廷艳史", "历史"),
 ]
 
 
@@ -306,6 +306,11 @@ def main() -> int:
             return 1
         records.append(build_book(title, directory, category))
     build_readme(records)
+    keep = {f"{title}.md" for title, _, _ in BOOKS} | {"README.md"}
+    for path in OUT.glob("*.md"):
+        if path.name not in keep:
+            path.unlink()
+            print(f"清理已移除书目：{path.name}")
     print(f"total: {len(records)} books, {sum(item['size'] for item in records) / MB:.1f} MB")
     return 0
 
