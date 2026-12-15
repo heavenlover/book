@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 850644313,
+      "bytes": 850822098,
       "ext": "md",
-      "files": 789
+      "files": 790
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 916,
+  "content_files": 917,
   "files": [
     {
       "bytes": 3933974,
@@ -3070,6 +3070,16 @@
       "series": "历史典籍",
       "sha256": "bcabac7f0c068bcb3408a2b8b73bf130c2372b38aef3fc5fcd65074a1a76586c",
       "title": "晏子春秋"
+    },
+    {
+      "bytes": 177785,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "晏子春秋（白话文）.md",
+      "path": "历史典籍/晏子春秋（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "d49217cf9597cb6644589423a4fab87fa232d64b463013661e257b1fec3f4e4e",
+      "title": "晏子春秋（白话文）"
     },
     {
       "bytes": 278839,
@@ -10537,9 +10547,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 231468529,
+      "bytes": 231646314,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 161,
+      "files": 162,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10625,5 +10635,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1693614775
+  "total_bytes": 1693792560
 }
