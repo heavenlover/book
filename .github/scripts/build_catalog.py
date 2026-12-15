@@ -44,7 +44,7 @@ SERIES_META = {
         "license": "原文公版；点校/整理本可能有权利",
     },
     "古典小说": {
-        "description": "世说新语、聊斋志异、三侠五义等 83 部",
+        "description": "以长篇章回小说为主，兼收笔记、志怪与公案",
         "source": "luoxuhai/chinese-novel HTML 章节",
         "license": "原文公版；整理数据请遵循上游说明",
     },
