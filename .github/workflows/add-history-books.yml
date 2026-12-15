@@ -1,0 +1,57 @@
+name: add-history-books
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-history-books
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+
+      - name: 克隆汉籍原文
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/krp
+          mkdir -p /tmp/krp
+          for repo in \
+            KR1e0001 KR2e0001 KR2e0003 KR2i0003 KR2b0003 KR2b0004 \
+            KR2e0006 KR2o0001 KR2m0001 KR2m0002 KR2c0001 KR2c0007 \
+            KR2c0008 KR2c0020 KR2c0022 KR2b0019 KR2b0024 KR2c0004 \
+            KR2b0032 KR2k0058 KR2k0137
+          do
+            echo "clone $repo"
+            git clone --depth 1 --quiet "https://github.com/kanripo/${repo}.git" "/tmp/krp/${repo}"
+          done
+          du -sh /tmp/krp
+
+      - name: 生成历史典籍原文
+        run: python3 .github/scripts/add_history_books.py --source /tmp/krp
+
+      - name: 重建目录
+        run: python3 .github/scripts/build_catalog.py
+
+      - name: 校验
+        run: python3 .github/scripts/validate_repo.py
+
+      - name: 提交
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "历史典籍" catalog.json CATALOG.md
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "data: 新增历史典籍原文系列"
+          git push

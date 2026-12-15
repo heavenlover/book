@@ -12,6 +12,7 @@
 | 开放许可词典 | 韦氏 1913、CC-CEDICT | 公版；CC BY-SA 4.0 | 韦氏可自由使用；CC-CEDICT 需署名并以相同许可共享 |
 | 整理文本 | chinese-poetry、chtxt、殆知阁等 | 诗文公版；整理/校点可能有权利 | 注明来源，商业使用需另行确认 |
 | 古典小说 | luoxuhai/chinese-novel 整理本 | 原文公版；整理数据请遵循上游说明 | 可再分发，保留署名 |
+| 历史典籍 | Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本） | 原文公版；录入整理数据请遵循上游说明 | 可再分发，保留来源 |
 | 传奇小说 | luoxuhai/chinese-novel 整理本 | 原文公版；整理数据请遵循上游说明 | 可再分发，保留署名 |
 | 笔记小说 | luoxuhai/chinese-novel 整理本 | 原文公版；整理数据请遵循上游说明 | 可再分发，保留署名 |
 | 凡尔纳 | 鲁迅译本；Project Gutenberg 英文版 | 原文与鲁迅译本公版；英文版按 Gutenberg 许可 | 可再分发，保留署名与许可说明 |
@@ -25,6 +26,7 @@
 | 古典小说 | [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) HTML 章节 | 原文公版；整理数据请遵循上游说明 |
 | 传奇小说 | [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) HTML 章节 | 原文公版；整理数据请遵循上游说明 |
 | 笔记小说 | [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) HTML 章节 | 原文公版；整理数据请遵循上游说明 |
+| 历史典籍 | [Kanripo 漢籍リポジトリ](https://github.com/kanripo)（四部丛刊、文渊阁四库全书底本） | 原文公版；录入整理数据请遵循上游说明 |
 | 资治通鉴 | 公开整理的原文与白话译本 | 原文公版；白话译文版权归原译者与出版方 |
 | 马列经典 | 上游马列著作仓库 | 扫描/影印本版权归原出版方，仅个人学习 |
 | 经典古籍 | [bgc2017/chtxt](https://github.com/bgc2017/chtxt) | 公版古籍；精校整理本请遵循上游说明 |
@@ -56,9 +58,16 @@
 
 ## 古典小说
 
-- 世说新语、聊斋志异、儒林外史等 83 部取自 [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) 的 HTML 章节与 `info.json` 目录。
+- 世说新语、聊斋志异、儒林外史、金瓶梅、野叟曝言等 128 部取自 [luoxuhai/chinese-novel](https://github.com/luoxuhai/chinese-novel) 的 HTML 章节与 `info.json` 目录。
 - 原文均为公版；整理数据请遵循上游仓库说明。
 - 世说新语、聊斋志异在「经典古籍」「四大名著与古典小说」中另有版本，可互校。
+
+## 历史典籍
+
+- 春秋左传、国语、战国策、通鉴纪事本末、通典、唐会要等 21 部取自 [Kanripo 漢籍リポジトリ](https://github.com/kanripo) 各书仓库的逐卷 txt 誊录文本。
+- 底本以四部丛刊（SBCK）、文渊阁四库全书（WYG）等为主，均为繁体原文；底本中的双行夹注以括号保留。
+- 原文均为公版；Kanripo 的录入整理数据使用请遵循上游仓库说明。
+- 本系列目前只收原文，不含现代白话翻译。
 
 ## 传奇小说
 

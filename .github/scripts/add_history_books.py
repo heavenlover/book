@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""从 Kanripo 漢籍リポジトリ生成“历史典籍”原文 Markdown 系列。"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "历史典籍"
+MB = 1048576
+
+BOOKS = [
+    ("春秋左传", "KR1e0001", "左丘明", "编年"),
+    ("国语", "KR2e0001", "左丘明（旧题）", "国别"),
+    ("战国策", "KR2e0003", "刘向 编订", "国别"),
+    ("华阳国志", "KR2i0003", "常璩", "地理"),
+    ("前汉纪", "KR2b0003", "荀悦", "编年"),
+    ("后汉纪", "KR2b0004", "袁宏", "编年"),
+    ("贞观政要", "KR2e0006", "吴兢", "政书"),
+    ("史通", "KR2o0001", "刘知几", "史评"),
+    ("通典", "KR2m0001", "杜佑", "政书"),
+    ("唐会要", "KR2m0002", "王溥", "政书"),
+    ("通鉴纪事本末", "KR2c0001", "袁枢", "纪事本末"),
+    ("宋史纪事本末", "KR2c0007", "陈邦瞻", "纪事本末"),
+    ("元史纪事本末", "KR2c0008", "陈邦瞻", "纪事本末"),
+    ("明史纪事本末", "KR2c0020", "谷应泰", "纪事本末"),
+    ("左传纪事本末", "KR2c0022", "高士奇", "纪事本末"),
+    ("续资治通鉴长编", "KR2b0019", "李焘", "编年"),
+    ("建炎以来系年要录", "KR2b0024", "李心传", "编年"),
+    ("三朝北盟会编", "KR2c0004", "徐梦莘", "编年"),
+    ("宋史全文", "KR2b0032", "佚名", "编年"),
+    ("水经注", "KR2k0058", "郦道元", "地理"),
+    ("大唐西域记", "KR2k0137", "玄奘 述、辩机 撰", "地理"),
+]
+
+EDITION_NAMES = {"SBCK": "四部丛刊本", "WYG": "文渊阁四库全书本"}
+
+
+def header_prop(text: str, key: str) -> str:
+    match = re.search(rf"^#\+PROPERTY:\s*{re.escape(key)}\s+(.+?)\s*$", text, re.MULTILINE)
+    return match.group(1).strip() if match else ""
+
+
+def file_key(path: Path) -> tuple[int, str]:
+    match = re.search(r"_(\d+)\.txt$", path.name)
+    return (int(match.group(1)) if match else 10**9, path.name)
+
+
+def extract_lines(text: str) -> list[tuple[int, str]]:
+    lines: list[tuple[int, str]] = []
+    for raw in text.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        raw = re.sub(r"<pb:[^>]+>", "", raw)
+        for part in raw.split("¶"):
+            part = re.sub(r"</?[A-Za-z][^>]*>", "", part)
+            if not part.strip(" \t\u3000\r"):
+                continue
+            lead = len(part) - len(part.lstrip(" \t\u3000"))
+            content = part.strip(" \t\u3000\r")
+            if content:
+                lines.append((lead, content))
+    return lines
+
+
+def to_paragraphs(lines: list[tuple[int, str]]) -> list[str]:
+    paragraphs: list[str] = []
+    buf: list[str] = []
+    length = 0
+
+    def flush() -> None:
+        nonlocal buf, length
+        if buf:
+            paragraphs.append("".join(buf))
+            buf = []
+            length = 0
+
+    for lead, content in lines:
+        short_heading = lead >= 2 and len(content) <= 30 and not re.search(r"[，。；：、！？]", content)
+        if buf and (lead >= 1 or short_heading):
+            flush()
+        buf.append(content)
+        length += len(content)
+        if short_heading or length >= 180:
+            flush()
+    flush()
+    return paragraphs
+
+
+def juan_heading(juan: str, index: int) -> str:
+    value = juan.strip()
+    if not value:
+        return f"卷{index}"
+    if value in {"0", "00", "000"}:
+        return "卷首"
+    if "卷" in value:
+        return value
+    if value.isdigit():
+        return f"卷{value}"
+    return value
+
+
+def parse_juan(text: str) -> tuple[str, str, str, list[str]]:
+    juan = header_prop(text, "JUAN")
+    edition = header_prop(text, "BASEEDITION")
+    title = ""
+    match = re.search(r"^#\+TITLE:\s*(.+?)\s*$", text, re.MULTILINE)
+    if match:
+        title = match.group(1).strip()
+    lines = extract_lines(text)
+    return juan, edition, title, to_paragraphs(lines)
+
+
+def build_book(title: str, repo_id: str, author: str, category: str, directory: Path) -> dict:
+    if not directory.is_dir():
+        raise FileNotFoundError(f"缺少源目录：{directory}")
+    files = sorted(
+        [path for path in directory.glob("*.txt") if path.stem.startswith(repo_id)],
+        key=file_key,
+    )
+    if not files:
+        raise FileNotFoundError(f"{repo_id} 未找到 txt 原文文件")
+
+    parts = [f"# {title}", ""]
+    editions: list[str] = []
+    missing = 0
+    for index, path in enumerate(files, start=1):
+        juan, edition, _source_title, paragraphs = parse_juan(
+            path.read_text(encoding="utf-8-sig", errors="ignore")
+        )
+        if edition and edition not in editions:
+            editions.append(edition)
+        parts.extend([f"## {juan_heading(juan, index)}", ""])
+        if paragraphs:
+            parts.extend(["\n\n".join(paragraphs), ""])
+        else:
+            parts.extend(["（原文缺）", ""])
+            missing += 1
+
+    edition_label = "、".join(EDITION_NAMES.get(code, code) for code in editions) or "Kanripo 底本"
+    parts[2:2] = [
+        f"> 作者：{author}  ",
+        f"> 底本：{edition_label}（Kanripo 漢籍リポジトリ，繁体原文）",
+        "",
+    ]
+    content = re.sub(r"\n{3,}", "\n\n", "\n".join(parts)).strip() + "\n"
+    output = OUT / f"{title}.md"
+    output.write_text(content, encoding="utf-8", newline="\n")
+    size = output.stat().st_size
+    print(f"{title}: {len(files)} 卷/篇，{size / MB:.2f} MB，缺文 {missing}")
+    return {
+        "title": title,
+        "author": author,
+        "category": category,
+        "sections": len(files),
+        "missing": missing,
+        "size": size,
+    }
+
+
+def build_readme(records: list[dict]) -> None:
+    rows = []
+    for item in records:
+        note = f"{item['missing']} 卷原文缺" if item["missing"] else ""
+        rows.append(
+            f"| {item['title']} | {item['author'] or '—'} | {item['category']} | "
+            f"{item['sections']} | [{item['size'] / 1024:.0f} KB](<{item['title']}.md>) | {note} |"
+        )
+    text = (
+        "# 历史典籍\n\n"
+        "[← 返回总目录](../README.md)\n\n"
+        "史部原文典籍，以编年、纪事本末、政书、地理与史评为主。均为繁体原文，未作白话翻译；"
+        "可与「二十四史」「资治通鉴」互参。\n\n"
+        "| 书名 | 作者 | 类别 | 卷/篇 | 文件 | 说明 |\n"
+        "| --- | --- | --- | ---: | --- | --- |\n"
+        + "\n".join(rows)
+        + "\n\n## 来源与说明\n\n"
+        "- 底本：Kanripo 漢籍リポジトリ（四部丛刊、文渊阁四库全书等系统），逐卷合并为单文件。\n"
+        "- 原文均为公版；Kanripo 录入整理数据的使用请遵循上游仓库说明。\n"
+        "- 本系列仅收原文，不含量译本；底本中的双行夹注以括号保留。\n"
+    )
+    (OUT / "README.md").write_text(text, encoding="utf-8", newline="\n")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", default="/tmp/krp")
+    args = parser.parse_args()
+    source = Path(args.source)
+    OUT.mkdir(parents=True, exist_ok=True)
+    records = []
+    for title, repo_id, author, category in BOOKS:
+        records.append(build_book(title, repo_id, author, category, source / repo_id))
+    build_readme(records)
+    print(f"total: {len(records)} books, {sum(item['size'] for item in records) / MB:.1f} MB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
