@@ -31,7 +31,11 @@ jobs:
             KR2b0023 KR2b0017 KR2b0026 KR2b0040 KR2b0031 KR2d0002 \
             KR2d0003 KR2i0005 KR2i0021 KR2i0001 KR2i0002 KR2l0001 \
             KR2m0003 KR2m0006 KR2m0007 KR2d0006 KR2m0009 KR2k0090 \
-            KR2k0111 KR2d0014 KR2d0017 KR2d0005 KR2d0001
+            KR2k0111 KR2d0014 KR2d0017 KR2d0005 KR2d0001 KR2o0020 \
+            KR2o0022 KR2b0038 KR2m0016 KR2m0017 KR2m0018 KR2m0014 \
+            KR2m0015 KR2m0054 KR2m0055 KR2m0012 KR2m0013 KR2d0007 \
+            KR2d0009 KR2d0010 KR2i0017 KR2i0018 KR2i0020 KR2g0003 \
+            KR2g0017
           do
             echo "clone $repo"
             git clone --depth 1 --quiet "https://github.com/kanripo/${repo}.git" "/tmp/krp/${repo}"
