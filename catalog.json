@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 850117822,
+      "bytes": 850279185,
       "ext": "md",
-      "files": 786
+      "files": 787
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 913,
+  "content_files": 914,
   "files": [
     {
       "bytes": 3933974,
@@ -2850,6 +2850,16 @@
       "series": "历史典籍",
       "sha256": "f640fdddb4540650f18b344fc07ff5884046026e73d5541e724aed4e1fcd5e50",
       "title": "崇文总目"
+    },
+    {
+      "bytes": 161363,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "崇文总目（白话文）.md",
+      "path": "历史典籍/崇文总目（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "dcc9db525fb638d8aeb5a61e3b32c66516765354739b8807d931312a79e85141",
+      "title": "崇文总目（白话文）"
     },
     {
       "bytes": 1011055,
@@ -10507,9 +10517,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 230942038,
+      "bytes": 231103401,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 158,
+      "files": 159,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10595,5 +10605,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1693088284
+  "total_bytes": 1693249647
 }
