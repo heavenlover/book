@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 848922421,
+      "bytes": 849012678,
       "ext": "md",
-      "files": 774
+      "files": 775
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 901,
+  "content_files": 902,
   "files": [
     {
       "bytes": 3933974,
@@ -3240,6 +3240,16 @@
       "series": "历史典籍",
       "sha256": "36c6d6c989db7a00537982d97dfa140546b5d301d3a172846a73648b8a4fb332",
       "title": "诸蕃志"
+    },
+    {
+      "bytes": 90257,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "诸蕃志（白话文）.md",
+      "path": "历史典籍/诸蕃志（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "bd9f4b99a1d3b0822e0d141fe6ab284bc5e43d5e8553c4459f4427e35cafebad",
+      "title": "诸蕃志（白话文）"
     },
     {
       "bytes": 541682,
@@ -10387,9 +10397,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 229746637,
+      "bytes": 229836894,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 146,
+      "files": 147,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10475,5 +10485,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1691892883
+  "total_bytes": 1691983140
 }
