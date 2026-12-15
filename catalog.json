@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 850990096,
+      "bytes": 851179977,
       "ext": "md",
-      "files": 791
+      "files": 792
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 918,
+  "content_files": 919,
   "files": [
     {
       "bytes": 3933974,
@@ -2860,6 +2860,16 @@
       "series": "历史典籍",
       "sha256": "31a4fc5b9f910e1615c0666af26cce572f29a2d8132b2fe05a740902e172fe5e",
       "title": "岭外代答"
+    },
+    {
+      "bytes": 189881,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "岭外代答（白话文）.md",
+      "path": "历史典籍/岭外代答（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "a7827c26786ba83deff3831ceae6d3169424d7de4f25a0c218862558c5c6cf38",
+      "title": "岭外代答（白话文）"
     },
     {
       "bytes": 132136,
@@ -10557,9 +10567,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 231814312,
+      "bytes": 232004193,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 163,
+      "files": 164,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10645,5 +10655,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1693960558
+  "total_bytes": 1694150439
 }
