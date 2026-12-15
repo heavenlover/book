@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 848406156,
+      "bytes": 848610552,
       "ext": "md",
-      "files": 765
+      "files": 769
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 892,
+  "content_files": 896,
   "files": [
     {
       "bytes": 3933974,
@@ -2282,6 +2282,16 @@
       "title": "佛国记"
     },
     {
+      "bytes": 52362,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "佛国记（白话文）.md",
+      "path": "历史典籍/佛国记（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "eb4eff7a24f4c71670603c76f5aab1970644babe2f3c02270e89e7bdddac1bca",
+      "title": "佛国记（白话文）"
+    },
+    {
       "bytes": 349675,
       "ext": "md",
       "kind": "Markdown",
@@ -3022,6 +3032,16 @@
       "title": "涉史随笔"
     },
     {
+      "bytes": 43018,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "涉史随笔（白话文）.md",
+      "path": "历史典籍/涉史随笔（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "c650f934a2c2f21587282f2e6297e713062c15d99df245fefc0a136be061c2bf",
+      "title": "涉史随笔（白话文）"
+    },
+    {
       "bytes": 23814,
       "ext": "md",
       "kind": "Markdown",
@@ -3150,6 +3170,16 @@
       "series": "历史典籍",
       "sha256": "9cec88bca3f1a396befcf4a8bf84c9fcdc7fab5e91d631703d82614c54680758",
       "title": "蜀梼杌"
+    },
+    {
+      "bytes": 55072,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "蜀梼杌（白话文）.md",
+      "path": "历史典籍/蜀梼杌（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "d188f57e30346922c9d706fdc17153650ea82ef08230ee02409f4c27107331f2",
+      "title": "蜀梼杌（白话文）"
     },
     {
       "bytes": 753659,
@@ -3340,6 +3370,16 @@
       "series": "历史典籍",
       "sha256": "b88731832019b2e511dd3fdd83d940dabc5631b65229bd91b92d439f79f35d3f",
       "title": "钓矶立谈"
+    },
+    {
+      "bytes": 53944,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "钓矶立谈（白话文）.md",
+      "path": "历史典籍/钓矶立谈（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "6a0cd9ae6372ef18e051155efa2f4bc5c46f9d18ca9dfef8b84e6c3c8badd535",
+      "title": "钓矶立谈（白话文）"
     },
     {
       "bytes": 2157899,
@@ -10297,9 +10337,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 229230372,
+      "bytes": 229434768,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 137,
+      "files": 141,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10385,5 +10425,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1691376618
+  "total_bytes": 1691581014
 }
