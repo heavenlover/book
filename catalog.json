@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 848333065,
+      "bytes": 848406156,
       "ext": "md",
-      "files": 762
+      "files": 765
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 889,
+  "content_files": 892,
   "files": [
     {
       "bytes": 3933974,
@@ -2152,6 +2152,16 @@
       "title": "三楚新录"
     },
     {
+      "bytes": 25183,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "三楚新录（白话文）.md",
+      "path": "历史典籍/三楚新录（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "e419fdedff0f170faba7466f7922eeb656a3317eb588f858ef0c8ed9ff46d2a4",
+      "title": "三楚新录（白话文）"
+    },
+    {
       "bytes": 85519,
       "ext": "md",
       "kind": "Markdown",
@@ -2380,6 +2390,16 @@
       "series": "历史典籍",
       "sha256": "de3441179aff21adef57eb8cda21be05ceac5c79790575300e5f192f1509b54b",
       "title": "北狩见闻录"
+    },
+    {
+      "bytes": 19152,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "北狩见闻录（白话文）.md",
+      "path": "历史典籍/北狩见闻录（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "ba683d2bbd9355a914f8cb6ce5b15eefb81b237bea01c65a26450dad412890c7",
+      "title": "北狩见闻录（白话文）"
     },
     {
       "bytes": 1443460,
@@ -3010,6 +3030,16 @@
       "series": "历史典籍",
       "sha256": "5ddb36977f38f85d51370d3437ae25d4296b971d26c8c0fb3000ff9161a52a61",
       "title": "游城南记"
+    },
+    {
+      "bytes": 28756,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "游城南记（白话文）.md",
+      "path": "历史典籍/游城南记（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "15a9e49d419d7934c75826edb4d20680b273a13a6c9d2c30b9f0896cb3e980ea",
+      "title": "游城南记（白话文）"
     },
     {
       "bytes": 1681896,
@@ -10267,9 +10297,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 229157281,
+      "bytes": 229230372,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（繁体）",
-      "files": 134,
+      "files": 137,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10355,5 +10385,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1691303527
+  "total_bytes": 1691376618
 }
