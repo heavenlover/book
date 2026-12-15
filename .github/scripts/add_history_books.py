@@ -293,23 +293,32 @@ def build_book(title: str, repo_id: str, author: str, category: str, directory: 
 def build_readme(records: list[dict]) -> None:
     rows = []
     for item in records:
-        note = f"{item['missing']} 卷原文缺" if item["missing"] else ""
+        note_parts = []
+        if item["missing"]:
+            note_parts.append(f"{item['missing']} 卷原文缺")
+        translation = OUT / f"{item['title']}（白话文）.md"
+        if translation.exists():
+            note_parts.append("有白话全译")
+        trans_link = (
+            f"[白话](<{item['title']}（白话文）.md>)" if translation.exists() else "—"
+        )
         rows.append(
             f"| {item['title']} | {item['author'] or '—'} | {item['category']} | "
-            f"{item['sections']} | [{item['size'] / 1024:.0f} KB](<{item['title']}.md>) | {note} |"
+            f"{item['sections']} | [{item['size'] / 1024:.0f} KB](<{item['title']}.md>) | "
+            f"{trans_link} | {'；'.join(note_parts)} |"
         )
     text = (
         "# 历史典籍\n\n"
         "[← 返回总目录](../README.md)\n\n"
-        "史部原文典籍，以编年、纪事本末、纲目、别史、载记、政书、诏令、地理、职官、目录、传记、史钞与史评为主。均为繁体原文，未作白话翻译；"
-        "可与「二十四史」「资治通鉴」互参。\n\n"
-        "| 书名 | 作者 | 类别 | 卷/篇 | 文件 | 说明 |\n"
-        "| --- | --- | --- | ---: | --- | --- |\n"
+        "史部典籍，以编年、纪事本末、纲目、别史、载记、政书、诏令、地理、职官、目录、传记、史钞与史评为主。"
+        "以繁体原文为主，部分篇目附现代汉语白话译文；可与「二十四史」「资治通鉴」互参。\n\n"
+        "| 书名 | 作者 | 类别 | 卷/篇 | 原文 | 白话 | 说明 |\n"
+        "| --- | --- | --- | ---: | --- | --- | --- |\n"
         + "\n".join(rows)
         + "\n\n## 来源与说明\n\n"
         "- 底本：Kanripo 漢籍リポジトリ（四部丛刊、文渊阁四库全书等系统），逐卷合并为单文件。\n"
         "- 原文均为公版；Kanripo 录入整理数据的使用请遵循上游仓库说明。\n"
-        "- 本系列仅收原文，不含量译本；底本中的双行夹注以括号保留。\n"
+        "- 底本中的双行夹注以括号保留；部分篇目附现代汉语白话全译，译文仅供对照参考。\n"
     )
     (OUT / "README.md").write_text(text, encoding="utf-8", newline="\n")
 
@@ -324,7 +333,10 @@ def main() -> int:
     for title, repo_id, author, category in BOOKS:
         records.append(build_book(title, repo_id, author, category, source / repo_id))
     build_readme(records)
-    keep = {f"{title}.md" for title, *_ in BOOKS} | {"README.md"}
+    keep = {"README.md"}
+    for title, *_ in BOOKS:
+        keep.add(f"{title}.md")
+        keep.add(f"{title}（白话文）.md")
     for path in OUT.glob("*.md"):
         if path.name not in keep:
             path.unlink()
