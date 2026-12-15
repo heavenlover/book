@@ -83,7 +83,6 @@ BOOKS = [
     ("古列女传", "KR2g0017", "刘向", "传记"),
     ("御批历代通鉴辑览", "KR2b0037", "清乾隆 敕撰", "编年"),
     ("资治通鉴考异", "KR2b0008", "司马光", "编年"),
-    ("资治通鉴目录", "KR2b0010", "司马光", "编年"),
     ("通鉴续编", "KR2b0034", "陈桱", "编年"),
     ("中兴小纪", "KR2b0018", "熊克", "编年"),
     ("靖康要录", "KR2b0029", "佚名", "编年"),
@@ -208,8 +207,9 @@ def parse_juan(text: str) -> tuple[str, str, str, list[str]]:
 def build_book(title: str, repo_id: str, author: str, category: str, directory: Path) -> dict:
     if not directory.is_dir():
         raise FileNotFoundError(f"缺少源目录：{directory}")
+    pattern = re.compile(rf"^{re.escape(repo_id)}_\d+\.txt$")
     files = sorted(
-        [path for path in directory.glob("*.txt") if path.stem.startswith(repo_id)],
+        [path for path in directory.glob("*.txt") if pattern.match(path.name)],
         key=file_key,
     )
     if not files:
@@ -290,6 +290,11 @@ def main() -> int:
     for title, repo_id, author, category in BOOKS:
         records.append(build_book(title, repo_id, author, category, source / repo_id))
     build_readme(records)
+    keep = {f"{title}.md" for title, *_ in BOOKS} | {"README.md"}
+    for path in OUT.glob("*.md"):
+        if path.name not in keep:
+            path.unlink()
+            print(f"清理已移除书目：{path.name}")
     print(f"total: {len(records)} books, {sum(item['size'] for item in records) / MB:.1f} MB")
     return 0
 
