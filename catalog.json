@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 849761403,
+      "bytes": 849875679,
       "ext": "md",
-      "files": 783
+      "files": 784
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 910,
+  "content_files": 911,
   "files": [
     {
       "bytes": 3933974,
@@ -3370,6 +3370,16 @@
       "series": "历史典籍",
       "sha256": "e933c9cb55969105a73810f3f1155bb673c9c7de26d3d2c97e52e65568a891f6",
       "title": "越绝书"
+    },
+    {
+      "bytes": 114276,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "越绝书（白话文）.md",
+      "path": "历史典籍/越绝书（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "7ca49e51235ce4aea44d84f209df640b11af8ca07b4af666012254dab47308d6",
+      "title": "越绝书（白话文）"
     },
     {
       "bytes": 582858,
@@ -10477,9 +10487,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 230585619,
+      "bytes": 230699895,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 155,
+      "files": 156,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10565,5 +10575,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1692731865
+  "total_bytes": 1692846141
 }
