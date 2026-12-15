@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 851179977,
+      "bytes": 851380756,
       "ext": "md",
-      "files": 792
+      "files": 793
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 919,
+  "content_files": 920,
   "files": [
     {
       "bytes": 3933974,
@@ -2680,6 +2680,16 @@
       "series": "历史典籍",
       "sha256": "6e8e9c5dd2a0f23fc1171d3ab7756d62838d63a40cbbb6cfe93ca82fc80f4395",
       "title": "唐才子传"
+    },
+    {
+      "bytes": 200779,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "唐才子传（白话文）.md",
+      "path": "历史典籍/唐才子传（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "69dc993fcec5af1036433379066d85af6a20a34fbef15fef02d24a8cbb908172",
+      "title": "唐才子传（白话文）"
     },
     {
       "bytes": 320373,
@@ -10567,9 +10577,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 232004193,
+      "bytes": 232204972,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 164,
+      "files": 165,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10655,5 +10665,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1694150439
+  "total_bytes": 1694351218
 }
