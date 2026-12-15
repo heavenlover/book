@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 811963405,
+      "bytes": 811959212,
       "ext": "md",
-      "files": 729
+      "files": 728
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 856,
+  "content_files": 855,
   "files": [
     {
       "bytes": 3933974,
@@ -2542,13 +2542,13 @@
       "title": "宋史纪事本末"
     },
     {
-      "bytes": 1427913,
+      "bytes": 1427885,
       "ext": "md",
       "kind": "Markdown",
       "name": "宋名臣言行录前集.md",
       "path": "历史典籍/宋名臣言行录前集.md",
       "series": "历史典籍",
-      "sha256": "ee91d15ec36bf1050970447e238209fb292952200e0f9319d72ca0d81bd5e602",
+      "sha256": "322f648c1a55212d1e572a79fa15f8034dd88212f28b6b195aadffcc6a071da8",
       "title": "宋名臣言行录前集"
     },
     {
@@ -2900,16 +2900,6 @@
       "series": "历史典籍",
       "sha256": "75ba9dd3131c1009b31d9271734827a4c8ccf473dda2ae8992172866026eb03c",
       "title": "资治通鉴外纪"
-    },
-    {
-      "bytes": 4165,
-      "ext": "md",
-      "kind": "Markdown",
-      "name": "资治通鉴目录.md",
-      "path": "历史典籍/资治通鉴目录.md",
-      "series": "历史典籍",
-      "sha256": "047029708d0b82e5c05ac3a458c1be35d34f9eb394394337e6d882edfe845d1c",
-      "title": "资治通鉴目录"
     },
     {
       "bytes": 918021,
@@ -9937,9 +9927,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 192787621,
+      "bytes": 192783428,
       "description": "编年、纪事本末、纲目、别史、政书、地理与史评原文（繁体）",
-      "files": 101,
+      "files": 100,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10025,5 +10015,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1654933867
+  "total_bytes": 1654929674
 }
