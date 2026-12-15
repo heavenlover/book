@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -79,9 +80,18 @@ def to_paragraphs(lines: list[tuple[int, str]]) -> list[str]:
             buf = []
             length = 0
 
+    baseline = 0
+    if lines:
+        baseline = Counter(lead for lead, _ in lines).most_common(1)[0][0]
+
     for lead, content in lines:
-        short_heading = lead >= 2 and len(content) <= 30 and not re.search(r"[，。；：、！？]", content)
-        if buf and (lead >= 1 or short_heading):
+        deviates = abs(lead - baseline) >= 2
+        short_heading = (
+            deviates
+            and len(content) <= 30
+            and not re.search(r"[，。；：、！？]", content)
+        )
+        if buf and deviates:
             flush()
         buf.append(content)
         length += len(content)
@@ -128,13 +138,17 @@ def build_book(title: str, repo_id: str, author: str, category: str, directory: 
     parts = [f"# {title}", ""]
     editions: list[str] = []
     missing = 0
-    for index, path in enumerate(files, start=1):
+    sections = 0
+    for path in files:
         juan, edition, _source_title, paragraphs = parse_juan(
             path.read_text(encoding="utf-8-sig", errors="ignore")
         )
+        if not paragraphs and not juan:
+            continue
+        sections += 1
         if edition and edition not in editions:
             editions.append(edition)
-        parts.extend([f"## {juan_heading(juan, index)}", ""])
+        parts.extend([f"## {juan_heading(juan, sections)}", ""])
         if paragraphs:
             parts.extend(["\n\n".join(paragraphs), ""])
         else:
@@ -151,12 +165,12 @@ def build_book(title: str, repo_id: str, author: str, category: str, directory: 
     output = OUT / f"{title}.md"
     output.write_text(content, encoding="utf-8", newline="\n")
     size = output.stat().st_size
-    print(f"{title}: {len(files)} 卷/篇，{size / MB:.2f} MB，缺文 {missing}")
+    print(f"{title}: {sections} 卷/篇，{size / MB:.2f} MB，缺文 {missing}")
     return {
         "title": title,
         "author": author,
         "category": category,
-        "sections": len(files),
+        "sections": sections,
         "missing": missing,
         "size": size,
     }
