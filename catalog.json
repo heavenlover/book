@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 849875679,
+      "bytes": 849981578,
       "ext": "md",
-      "files": 784
+      "files": 785
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 911,
+  "content_files": 912,
   "files": [
     {
       "bytes": 3933974,
@@ -3080,6 +3080,16 @@
       "series": "历史典籍",
       "sha256": "8bfff470442c0326629da192dcce1a06a6b2acd10012ffb1c17dc92aaf67c865",
       "title": "江南野史"
+    },
+    {
+      "bytes": 105899,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "江南野史（白话文）.md",
+      "path": "历史典籍/江南野史（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "2dcc36c415df2016a1e5c2164a45fda0e037893b0ee3ddd11b4da54e466587e6",
+      "title": "江南野史（白话文）"
     },
     {
       "bytes": 91388,
@@ -10487,9 +10497,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 230699895,
+      "bytes": 230805794,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 156,
+      "files": 157,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10575,5 +10585,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1692846141
+  "total_bytes": 1692952040
 }
