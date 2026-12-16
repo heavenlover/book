@@ -1,0 +1,82 @@
+{
+  "wikisource": {
+    "中古欧洲史": [
+      {
+        "title": "先秦史/章01",
+        "wordcount": 1155,
+        "source_bytes": 1928
+      },
+      {
+        "title": "東西文化之比較",
+        "wordcount": 4338,
+        "source_bytes": 8364
+      },
+      {
+        "title": "在北大工学院四十四周年纪念会上的讲话",
+        "wordcount": 1226,
+        "source_bytes": 2318
+      },
+      {
+        "title": "白話文學史/第一章 古文是何時死的",
+        "wordcount": 1626,
+        "source_bytes": 3145
+      },
+      {
+        "title": "諸子不出於王官論",
+        "wordcount": 2870,
+        "source_bytes": 4744
+      },
+      {
+        "title": "原富/部丙/篇二 論羅馬解紐歐洲厲農之政",
+        "wordcount": 4683,
+        "source_bytes": 7142
+      }
+    ],
+    "近世欧洲史": [
+      {
+        "title": "論近世國民競爭之大勢及中國前途",
+        "wordcount": 1776,
+        "source_bytes": 3139
+      },
+      {
+        "title": "先秦史/章01",
+        "wordcount": 1155,
+        "source_bytes": 1928
+      },
+      {
+        "title": "現代歐洲文藝史譚",
+        "wordcount": 780,
+        "source_bytes": null
+      },
+      {
+        "title": "日本近世三十年小說之發達",
+        "wordcount": 4793,
+        "source_bytes": null
+      },
+      {
+        "title": "新青年/第01卷",
+        "wordcount": 521,
+        "source_bytes": null
+      },
+      {
+        "title": "近世第一大哲康德之學說",
+        "wordcount": 8494,
+        "source_bytes": null
+      }
+    ]
+  },
+  "archive": {
+    "中古欧洲史": [],
+    "近世欧洲史": [],
+    "世界史纲": [],
+    "欧洲文艺复兴史": []
+  },
+  "errors": [
+    "ws-content 現代歐洲文藝史譚 HTTP Error 429: Too Many Requests",
+    "ws-content 日本近世三十年小說之發達 HTTP Error 429: Too Many Requests",
+    "ws-content 新青年/第01卷 HTTP Error 429: Too Many Requests",
+    "ws-content 近世第一大哲康德之學說 HTTP Error 429: Too Many Requests",
+    "ws-search 世界史纲 HTTP Error 429: Too Many Requests",
+    "ws-search 欧洲文艺复兴史 HTTP Error 429: Too Many Requests"
+  ]
+}
