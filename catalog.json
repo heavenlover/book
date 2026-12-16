@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 852493626,
+      "bytes": 852778712,
       "ext": "md",
-      "files": 798
+      "files": 799
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 925,
+  "content_files": 926,
   "files": [
     {
       "bytes": 3933974,
@@ -2280,6 +2280,16 @@
       "series": "历史典籍",
       "sha256": "6da670cabf077db4ba5f15fee19dcab39473963f77fdb380e9d8440ae9311657",
       "title": "伊洛渊源录"
+    },
+    {
+      "bytes": 285086,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "伊洛渊源录（白话文）.md",
+      "path": "历史典籍/伊洛渊源录（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "0461898759e8563ea9054ba4d4ad607c68d9b186eed7ba7b771f2b4038fb760f",
+      "title": "伊洛渊源录（白话文）"
     },
     {
       "bytes": 44045,
@@ -10627,9 +10637,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 233317842,
+      "bytes": 233602928,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 170,
+      "files": 171,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10715,5 +10725,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1695464088
+  "total_bytes": 1695749174
 }
