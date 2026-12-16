@@ -125,6 +125,8 @@ def audit_pair(translated: Path, original: Path) -> dict:
     t_set = set(t_keys)
     key_text = {heading_key(h): h for h in o_heads}
     comparable = len(t_heads) >= 3 and len(o_heads) >= 3
+    if comparable and o_keys and not (set(o_keys) & t_set):
+        comparable = False  # 两套标题完全对不上，判定为分卷体系不同，不报 0% 覆盖率
     missing = [key_text[k] for k in o_keys if k not in t_set] if comparable else []
     coverage = round((len(o_keys) - len(missing)) / len(o_keys) * 100, 1) if comparable and o_keys else None
     cut, cut_note = truncation(t_text)
