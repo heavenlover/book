@@ -112,9 +112,9 @@ SERIES_META = {
         "license": "原文与鲁迅译本公版；英文版按 Project Gutenberg 许可",
     },
     "外国史": {
-        "description": "民国公版汉译外国史：韦尔斯《世界史纲》（梁启超等译，1927 商务印书馆本，下册）",
-        "source": "识典古籍 SJSGWES（1927 商务印书馆本）",
-        "license": "原著与 1927 年译本公版；数字化文本请遵循识典古籍说明",
+        "description": "民国公版汉译外国史：韦尔斯《世界史纲》（上册扫描本 + 下册文字本）",
+        "source": "下册：识典古籍 SJSGWES（1927 商务印书馆本）；上册：Wikimedia Commons 漢譯世界史綱 上（PD-scan）",
+        "license": "原著与民国译本公版；数字化文本与扫描件请遵循来源站说明",
     },
     "其他单册": {
         "description": "不属于固定系列的单册",
