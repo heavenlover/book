@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 853393357,
+      "bytes": 853743222,
       "ext": "md",
-      "files": 801
+      "files": 802
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 928,
+  "content_files": 929,
   "files": [
     {
       "bytes": 3933974,
@@ -3840,6 +3840,16 @@
       "series": "历史典籍",
       "sha256": "6cc2ab9e1be393e963feff5a505095442d936ce64bd388dbf76abfa4db15c7c0",
       "title": "马氏南唐书"
+    },
+    {
+      "bytes": 349865,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "马氏南唐书（白话文）.md",
+      "path": "历史典籍/马氏南唐书（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "493c0874cfd5628412d45ea87bd50b11b2d68a9ac11ac7a7b2bc922e07410046",
+      "title": "马氏南唐书（白话文）"
     },
     {
       "bytes": 46638,
@@ -10657,9 +10667,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 234217573,
+      "bytes": 234567438,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 173,
+      "files": 174,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10745,5 +10755,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1696363819
+  "total_bytes": 1696713684
 }
