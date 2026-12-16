@@ -78,7 +78,6 @@
 
 - `standardize-markdown`：把纯文本统一为 Markdown 并重建目录；
 - `fill-translations`：补齐白话本缺卷；
-- `translate-classics`：在云端为「历史典籍」缺白话的篇目逐段补译（每日定时续译，需配置 `TRANSLATE_API_KEY`）；
 - `build-dictionaries`：从上游重新抓取并生成韦氏 1913 与 CC-CEDICT。
 
 **质量与统计**
