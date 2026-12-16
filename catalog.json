@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 853111831,
+      "bytes": 853393357,
       "ext": "md",
-      "files": 800
+      "files": 801
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 927,
+  "content_files": 928,
   "files": [
     {
       "bytes": 3933974,
@@ -2360,6 +2360,16 @@
       "series": "历史典籍",
       "sha256": "5162ead1a5699f6b846eb5a9f33d1966dde101dc6b01e9d4efb4cccabe4b3cdb",
       "title": "元史纪事本末"
+    },
+    {
+      "bytes": 281526,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "元史纪事本末（白话文）.md",
+      "path": "历史典籍/元史纪事本末（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "042f11b49274c700c7fdfb56239c3c1fc982dbd377911584b838a02aa4a9bbec",
+      "title": "元史纪事本末（白话文）"
     },
     {
       "bytes": 790518,
@@ -10647,9 +10657,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 233936047,
+      "bytes": 234217573,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 172,
+      "files": 173,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10735,5 +10745,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1696082293
+  "total_bytes": 1696363819
 }
