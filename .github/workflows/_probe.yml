@@ -1,16 +1,12 @@
 name: _probe
 on: workflow_dispatch
-permissions:
-  models: read
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - name: probe
         run: |
-          echo "== models =="
-          curl -s -i -m 30 "https://models.github.ai/catalog/models" -H "Authorization: Bearer ${{ github.token }}" | head -20
-          echo "== chat =="
-          curl -s -i -m 60 -X POST "https://models.github.ai/inference/chat/completions" \
-            -H "Authorization: Bearer ${{ github.token }}" -H "Content-Type: application/json" \
-            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}],"max_tokens":20}' | head -40
+          for u in https://api.openai.com/v1/models https://api.deepseek.com/models https://api.groq.com/openai/v1/models https://openrouter.ai/api/v1/models https://ark.cn-beijing.volces.com https://generativelanguage.googleapis.com https://api.anthropic.com https://huggingface.co https://raw.githubusercontent.com https://pypi.org/simple/; do
+            code=$(curl -s -o /tmp/o -w "%{http_code} %{content_type}" -m 15 "$u")
+            echo "$u -> $code $(head -c 40 /tmp/o | tr '\n' ' ')"
+          done
