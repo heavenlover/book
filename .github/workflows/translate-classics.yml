@@ -50,7 +50,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "历史典籍" .github/translate-progress
+          git add -A "历史典籍" .github/translate-progress 2>/dev/null || git add -A
           if git diff --cached --quiet; then
             echo "没有新增译文，跳过提交"
             exit 0
