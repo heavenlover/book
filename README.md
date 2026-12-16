@@ -61,7 +61,7 @@
 
 ## 维护方式
 
-仓库内置 12 个 GitHub Actions，全部通过 **Actions** 页面手动触发，完成后自动提交：
+仓库内置 14 个 GitHub Actions，全部通过 **Actions** 页面手动触发，完成后自动提交：
 
 **内容导入**
 
