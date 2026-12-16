@@ -6,9 +6,9 @@
       "files": 130
     },
     {
-      "bytes": 878901399,
+      "bytes": 878901423,
       "ext": "md",
-      "files": 803
+      "files": 804
     },
     {
       "bytes": 33900062,
@@ -1277,7 +1277,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 935,
+  "content_files": 936,
   "files": [
     {
       "bytes": 4003302,
@@ -2588,6 +2588,16 @@
       "series": "历史典籍",
       "sha256": "d0c7e353c67bb3ace96c58d6040e6516a4e42a509c10f6e6616b470acb87fda7",
       "title": "史通通释"
+    },
+    {
+      "bytes": 24,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "史通（白话文）.md",
+      "path": "历史典籍/史通（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "fcc7241c3a67f44f5e4069d5a88fa0c7dc9440006b5f56c4e48f34c2d51bdd1d",
+      "title": "史通（白话文）"
     },
     {
       "bytes": 1624712,
@@ -10685,9 +10695,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 234567438,
+      "bytes": 234567462,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 174,
+      "files": 175,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10781,5 +10791,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1804505122
+  "total_bytes": 1804505146
 }
