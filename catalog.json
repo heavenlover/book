@@ -1,14 +1,14 @@
 {
   "by_extension": [
     {
+      "bytes": 891703661,
+      "ext": "pdf",
+      "files": 130
+    },
+    {
       "bytes": 854781514,
       "ext": "md",
       "files": 803
-    },
-    {
-      "bytes": 822419541,
-      "ext": "pdf",
-      "files": 126
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 931,
+  "content_files": 935,
   "files": [
     {
       "bytes": 3933974,
@@ -5350,6 +5350,46 @@
       "series": "外国史",
       "sha256": "35736ec33bd88a9fdf92dcf9888e89673a3bdbe0cdd9a75078617074c8c59d74",
       "title": "世界史纲（下册）"
+    },
+    {
+      "bytes": 30560959,
+      "ext": "pdf",
+      "kind": "PDF",
+      "name": "中古欧洲史（扫描本）.pdf",
+      "path": "外国史/中古欧洲史（扫描本）.pdf",
+      "series": "外国史",
+      "sha256": "ca31ef371fcfcfb1fea828a80370aaa336d0965f884f9abe03926f9d7a2947b5",
+      "title": "中古欧洲史（扫描本）"
+    },
+    {
+      "bytes": 13535389,
+      "ext": "pdf",
+      "kind": "PDF",
+      "name": "法国大革命史（上·扫描本）.pdf",
+      "path": "外国史/法国大革命史（上·扫描本）.pdf",
+      "series": "外国史",
+      "sha256": "a69b83df4c657cf1d6a54f71167d39a39ba34c2ec9097214d29de26c8957d740",
+      "title": "法国大革命史（上·扫描本）"
+    },
+    {
+      "bytes": 10984209,
+      "ext": "pdf",
+      "kind": "PDF",
+      "name": "法国大革命史（下·扫描本）.pdf",
+      "path": "外国史/法国大革命史（下·扫描本）.pdf",
+      "series": "外国史",
+      "sha256": "2941283d9f22d756534b986c70c0ce3ba08dbe56bf7d111bc7eca7f924ef256f",
+      "title": "法国大革命史（下·扫描本）"
+    },
+    {
+      "bytes": 14203563,
+      "ext": "pdf",
+      "kind": "PDF",
+      "name": "近世欧洲史（扫描本）.pdf",
+      "path": "外国史/近世欧洲史（扫描本）.pdf",
+      "series": "外国史",
+      "sha256": "912a7befa6789dde1d3bc815a3a8a2ab274525d0be06270cf8198f822332b712",
+      "title": "近世欧洲史（扫描本）"
     },
     {
       "bytes": 15534507,
@@ -10767,12 +10807,12 @@
       "source": "react-laravel/dogeow（鲁迅译文）；Project Gutenberg"
     },
     {
-      "bytes": 14387433,
-      "description": "民国公版汉译外国史：韦尔斯《世界史纲》（上册扫描本 + 下册文字本）",
-      "files": 2,
+      "bytes": 83671553,
+      "description": "民国公版汉译外国史：韦尔斯《世界史纲》、何炳松《中古欧洲史》《近世欧洲史》、克鲁泡特金《法国大革命史》",
+      "files": 6,
       "license": "原著与民国译本公版；数字化文本与扫描件请遵循来源站说明",
       "name": "外国史",
-      "source": "下册：识典古籍 SJSGWES（1927 商务印书馆本）；上册：Wikimedia Commons 漢譯世界史綱 上（PD-scan）"
+      "source": "下册：识典古籍 SJSGWES（1927 商务印书馆本）；其余：Wikimedia Commons 民国排印本扫描（PD-scan）"
     },
     {
       "bytes": 20609122,
@@ -10783,5 +10823,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1711101117
+  "total_bytes": 1780385237
 }
