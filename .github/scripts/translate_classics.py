@@ -151,16 +151,17 @@ def translate_chunk(paras: list[str], model: str, base: str, key: str, depth: in
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": f"共 {len(paras)} 段：\n\n{numbered}"},
     ]
-    for attempt in range(2):
+    for attempt in range(4):
         try:
             raw = call_api(messages, model, base, key)
             items = parse_items(raw, len(paras))
             if items:
                 return items
+            print("    返回不是预期 JSON，重试", file=sys.stderr)
         except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError, RuntimeError) as exc:
             print(f"    API 异常：{exc}", file=sys.stderr)
             if "HTTP 429" in str(exc):
-                time.sleep(30 * (attempt + 1))
+                time.sleep(20 * (attempt + 1))
             else:
                 time.sleep(5 * (attempt + 1))
     if len(paras) == 1 or depth >= 3:
@@ -277,12 +278,10 @@ def main() -> int:
     key = os.environ.get("TRANSLATE_API_KEY", "").strip()
     model = os.environ.get("TRANSLATE_MODEL", "").strip()
     if not key:
-        # 没配自有 key 时退回 GitHub Models（Actions 内置 GITHUB_TOKEN 可用）
-        gh = os.environ.get("GITHUB_TOKEN", "").strip()
-        if gh:
-            base = base or "https://models.github.ai/inference"
-            key = gh
-            model = model or "openai/gpt-4o-mini"
+        # 没配自有 key 时用 pollinations.ai 的免 key 文本接口（Actions runner 可直连）
+        base = base or "https://text.pollinations.ai/openai"
+        key = "anonymous"
+        model = model or "openai"
     if not (base and key and model):
         print("缺少 TRANSLATE_API_BASE / TRANSLATE_API_KEY / TRANSLATE_MODEL", file=sys.stderr)
         return 2
