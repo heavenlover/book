@@ -31,6 +31,7 @@ SERIES_ORDER = [
     "二十五史补编",
     "古文骈文",
     "凡尔纳",
+    "外国史",
     "其他单册",
 ]
 
@@ -109,6 +110,11 @@ SERIES_META = {
         "description": "儒勒·凡尔纳科幻小说：鲁迅早期译本 + Project Gutenberg 英文公版",
         "source": "react-laravel/dogeow（鲁迅译文）；Project Gutenberg",
         "license": "原文与鲁迅译本公版；英文版按 Project Gutenberg 许可",
+    },
+    "外国史": {
+        "description": "民国公版汉译外国史：韦尔斯《世界史纲》（梁启超等译，1927 商务印书馆本，下册）",
+        "source": "识典古籍 SJSGWES（1927 商务印书馆本）",
+        "license": "原著与 1927 年译本公版；数字化文本请遵循识典古籍说明",
     },
     "其他单册": {
         "description": "不属于固定系列的单册",

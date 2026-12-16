@@ -20,6 +20,7 @@ on:
       - '二十五史补编/**'
       - '古文骈文/**'
       - '凡尔纳/**'
+      - '外国史/**'
       - '*.pdf'
       - '.github/scripts/build_catalog.py'
 
