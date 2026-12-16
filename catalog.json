@@ -6,7 +6,7 @@
       "files": 130
     },
     {
-      "bytes": 854791291,
+      "bytes": 854801068,
       "ext": "md",
       "files": 803
     },
@@ -5342,13 +5342,13 @@
       "title": "世界史纲（上册·扫描本）"
     },
     {
-      "bytes": 1048069,
+      "bytes": 1057846,
       "ext": "md",
       "kind": "Markdown",
       "name": "世界史纲（下册）.md",
       "path": "外国史/世界史纲（下册）.md",
       "series": "外国史",
-      "sha256": "2921f2b0930b48863b96950550802aca7d6fbcf108f1690ba1af4cb9e6492a5c",
+      "sha256": "b2a6b686d1fa88cc979d6a0ba60db46e1e64ddbce018eae3359fbe58d0d85c7b",
       "title": "世界史纲（下册）"
     },
     {
@@ -10807,7 +10807,7 @@
       "source": "react-laravel/dogeow（鲁迅译文）；Project Gutenberg"
     },
     {
-      "bytes": 83681330,
+      "bytes": 83691107,
       "description": "民国公版汉译外国史：韦尔斯《世界史纲》、何炳松《中古欧洲史》《近世欧洲史》、克鲁泡特金《法国大革命史》",
       "files": 6,
       "license": "原著与民国译本公版；数字化文本与扫描件请遵循来源站说明",
@@ -10823,5 +10823,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1780395014
+  "total_bytes": 1780404791
 }
