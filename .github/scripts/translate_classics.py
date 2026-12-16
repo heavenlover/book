@@ -204,7 +204,8 @@ def translate_book(src: Path, out: Path, model: str, base: str, key: str,
         records[index] = {"chunk": index, "total": len(chunks), "heading": heading, "paras": translated}
         save_progress(out, records)
         write_output(out, records, chunks)
-    write_output(out, records, chunks)
+    if records:
+        write_output(out, records, chunks)
     return len(records) >= len(chunks)
 
 
