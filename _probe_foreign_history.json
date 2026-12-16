@@ -1,82 +1,581 @@
 {
   "wikisource": {
-    "中古欧洲史": [
+    "中古歐洲史": [
+      {
+        "title": "歐洲之平民政治",
+        "wordcount": 7258,
+        "bytes": 12496
+      },
       {
         "title": "先秦史/章01",
         "wordcount": 1155,
-        "source_bytes": 1928
-      },
-      {
-        "title": "東西文化之比較",
-        "wordcount": 4338,
-        "source_bytes": 8364
-      },
-      {
-        "title": "在北大工学院四十四周年纪念会上的讲话",
-        "wordcount": 1226,
-        "source_bytes": 2318
-      },
-      {
-        "title": "白話文學史/第一章 古文是何時死的",
-        "wordcount": 1626,
-        "source_bytes": 3145
-      },
-      {
-        "title": "諸子不出於王官論",
-        "wordcount": 2870,
-        "source_bytes": 4744
+        "bytes": 1928
       },
       {
         "title": "原富/部丙/篇二 論羅馬解紐歐洲厲農之政",
         "wordcount": 4683,
-        "source_bytes": 7142
+        "bytes": 7142
+      },
+      {
+        "title": "白話文學史/第一章 古文是何時死的",
+        "wordcount": 1626,
+        "bytes": 3145
+      },
+      {
+        "title": "諸子不出於王官論",
+        "wordcount": 2870,
+        "bytes": 4744
+      },
+      {
+        "title": "東西文化之比較",
+        "wordcount": 4338,
+        "bytes": 8364
       }
     ],
-    "近世欧洲史": [
+    "近世歐洲史": [
       {
         "title": "論近世國民競爭之大勢及中國前途",
         "wordcount": 1776,
-        "source_bytes": 3139
-      },
-      {
-        "title": "先秦史/章01",
-        "wordcount": 1155,
-        "source_bytes": 1928
+        "bytes": 3139
       },
       {
         "title": "現代歐洲文藝史譚",
         "wordcount": 780,
-        "source_bytes": null
+        "bytes": 1592
       },
       {
-        "title": "日本近世三十年小說之發達",
-        "wordcount": 4793,
-        "source_bytes": null
+        "title": "原富/部丙/篇二 論羅馬解紐歐洲厲農之政",
+        "wordcount": 4683,
+        "bytes": 7142
+      },
+      {
+        "title": "先秦史/章01",
+        "wordcount": 1155,
+        "bytes": 1928
+      },
+      {
+        "title": "歐洲之平民政治",
+        "wordcount": 7258,
+        "bytes": 12496
       },
       {
         "title": "新青年/第01卷",
         "wordcount": 521,
-        "source_bytes": null
+        "bytes": 2270
+      }
+    ],
+    "世界史綱": [
+      {
+        "title": "致傅樂成",
+        "wordcount": 221,
+        "bytes": 637
       },
       {
-        "title": "近世第一大哲康德之學說",
-        "wordcount": 8494,
-        "source_bytes": null
+        "title": "中國近一千年是停滯不進步嗎？",
+        "wordcount": 1437,
+        "bytes": 3138
+      },
+      {
+        "title": "日清韓三國千字文/日本史綱要",
+        "wordcount": 1488,
+        "bytes": 2763
+      },
+      {
+        "title": "南園漫録 (四庫全書本)/卷10",
+        "wordcount": 3531,
+        "bytes": 4996
+      },
+      {
+        "title": "人民日報/1961/09/04",
+        "wordcount": 16623,
+        "bytes": 32084
+      },
+      {
+        "title": "申報/1946/08/21",
+        "wordcount": 42645,
+        "bytes": 82234
+      }
+    ],
+    "歐洲文藝復興史": [
+      {
+        "title": "四十年來中國文藝復興運動留下的抗暴消毒力量—中國共產黨清算胡適思想的歷史意義—",
+        "wordcount": 9809,
+        "bytes": 19881
+      },
+      {
+        "title": "《人與醫學》的中譯本序",
+        "wordcount": 2029,
+        "bytes": 3832
+      },
+      {
+        "title": "文學革命論",
+        "wordcount": 1455,
+        "bytes": 3056
+      },
+      {
+        "title": "名理探考",
+        "wordcount": 744,
+        "bytes": 1575
+      },
+      {
+        "title": "諸子不出於王官論",
+        "wordcount": 2870,
+        "bytes": 4744
+      },
+      {
+        "title": "閒談歷史教科書",
+        "wordcount": 3864,
+        "bytes": 7402
+      }
+    ],
+    "何炳松": [
+      {
+        "title": "游美同學錄/何炳松",
+        "wordcount": 226,
+        "bytes": 306
+      },
+      {
+        "title": "文小花、何炳松等承揽合同纠纷一审民事判决书",
+        "wordcount": 609,
+        "bytes": 1290
+      },
+      {
+        "title": "松阳县声艺视听音响有限公司、何炳龙买卖合同纠纷一审民事判决书",
+        "wordcount": 1043,
+        "bytes": 2233
+      },
+      {
+        "title": "何炳志、抚松县抚苏出租车有限公司服务合同纠纷民事二审民事判决书",
+        "wordcount": 2357,
+        "bytes": 4475
+      },
+      {
+        "title": "胡炳松、周明房屋租赁合同纠纷民事二审民事判决书",
+        "wordcount": 3987,
+        "bytes": 7229
+      },
+      {
+        "title": "姚炳金、张松强等建筑设备租赁合同纠纷民事一审民事判决书",
+        "wordcount": 2727,
+        "bytes": 5088
+      }
+    ],
+    "梁啟超 西洋": [
+      {
+        "title": "附錄一 陳獨秀先生序",
+        "wordcount": 2474,
+        "bytes": 4785
+      },
+      {
+        "title": "蔣夢麟回憶錄/第六章 繼續就學",
+        "wordcount": 2547,
+        "bytes": 5033
+      },
+      {
+        "title": "五十年來中國之文學",
+        "wordcount": 26225,
+        "bytes": 46421
+      },
+      {
+        "title": "二十七年以來國民運動中所得教訓",
+        "wordcount": 3130,
+        "bytes": 6768
+      },
+      {
+        "title": "蔣夢麟回憶錄/第五章 山雨欲來風滿樓",
+        "wordcount": 4000,
+        "bytes": 7701
+      },
+      {
+        "title": "蔣夢麟回憶錄/新潮第五章 中國文化",
+        "wordcount": 2224,
+        "bytes": 4333
+      }
+    ],
+    "泰西新史攬要": [
+      {
+        "title": "圣教书楼",
+        "wordcount": 383,
+        "bytes": 628
+      },
+      {
+        "title": "幼學分年課程",
+        "wordcount": 2113,
+        "bytes": 3493
+      },
+      {
+        "title": "申報/1897/08/10",
+        "wordcount": 8006,
+        "bytes": 12049
+      },
+      {
+        "title": "金史 (維基文庫點校本)/卷104",
+        "wordcount": 5677,
+        "bytes": 9034
+      },
+      {
+        "title": "新元史/卷214",
+        "wordcount": 4248,
+        "bytes": 6550
+      },
+      {
+        "title": "南史 (維基文庫點校本)/卷19",
+        "wordcount": 8696,
+        "bytes": 13301
       }
     ]
   },
   "archive": {
-    "中古欧洲史": [],
-    "近世欧洲史": [],
-    "世界史纲": [],
-    "欧洲文艺复兴史": []
+    "何炳松": [
+      {
+        "id": "hkcnews-hktoday",
+        "title": "【Hong Kong Citizen News 眾新聞】：《香港這一天》",
+        "creator": "HKCNEWS",
+        "year": 2018,
+        "mt": "movies",
+        "has_text": false
+      },
+      {
+        "id": "NPKS19361206",
+        "title": "香港工商日報 1936-12-06",
+        "creator": "None",
+        "year": 1936,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19370731",
+        "title": "香港工商日報 1937-07-31",
+        "creator": "None",
+        "year": 1937,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19691120",
+        "title": "香港工商日報 1969-11-20",
+        "creator": "None",
+        "year": 1969,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19720926",
+        "title": "香港工商日報 1972-09-26",
+        "creator": "None",
+        "year": 1972,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKSE19321215",
+        "title": "工商晚報 1932-12-15",
+        "creator": "None",
+        "year": 1932,
+        "mt": "texts",
+        "has_text": true
+      }
+    ],
+    "中古歐洲史": [
+      {
+        "id": "2021.09.20-lets-explore",
+        "title": "Let's Explore【一齊闖天下】",
+        "creator": "RTHK / DREID.AT / ORF UNIVERSUM / BMBWF ",
+        "year": 2021,
+        "mt": "movies",
+        "has_text": false
+      },
+      {
+        "id": "223_20250715",
+        "title": "時報周刊第 223期",
+        "creator": "時報周刊有限公司",
+        "year": 1982,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19340812",
+        "title": "香港工商日報 1934-08-12",
+        "creator": "None",
+        "year": 1934,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19341216",
+        "title": "香港工商日報 1934-12-16",
+        "creator": "None",
+        "year": 1934,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19350419",
+        "title": "香港工商日報 1935-04-19",
+        "creator": "None",
+        "year": 1935,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19401029",
+        "title": "香港工商日報 1940-10-29",
+        "creator": "None",
+        "year": 1940,
+        "mt": "texts",
+        "has_text": true
+      }
+    ],
+    "近世歐洲史": [
+      {
+        "id": "ge-salon-values-life-and-society",
+        "title": "GE Salon - Values, Life and Society【通識沙龍 2013-14「價值、人生與社會」】",
+        "creator": "CUHK - GE【香港中文大學大學通識教育部】",
+        "year": 2013,
+        "mt": "movies",
+        "has_text": false
+      },
+      {
+        "id": "funu-zazhi-shanghai-sinica-v3-n8",
+        "title": "婦女雜誌 1917.08 Vol 3 No 8",
+        "creator": "商務印書館",
+        "year": 1917,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "funu-zazhi-shanghai-sinica-v17-n11",
+        "title": "婦女雜誌 1931.11 Vol 17 No 11",
+        "creator": "商務印書館",
+        "year": 1931,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "funu-zazhi-shanghai-sinica-v8-n8",
+        "title": "婦女雜誌 1922.08 Vol 8 No 8",
+        "creator": "商務印書館",
+        "year": 1922,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "20231114_20231114_1829",
+        "title": "巴西：被殖民掠奪的熱帶天堂，以狂歡掩飾創傷的森巴王國",
+        "creator": "莉莉亞．蘇瓦茲（Lilia Moritz Schwarcz），海洛伊莎·史塔寧（",
+        "year": 2022,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "20231115_20231115_2317",
+        "title": "赤道線的南洋密碼：台灣@馬來半島的跨域文化田野踏查誌",
+        "creator": "白偉權",
+        "year": 2022,
+        "mt": "texts",
+        "has_text": true
+      }
+    ],
+    "世界史綱": [
+      {
+        "id": "2020-9-26-h.-h.",
+        "title": "《世界日報》2020年9月26日：世界和平獎頒獎委員會暨授稱委員會：對H.H.第三世多杰羌佛的世界佛教教皇冊封是無可變更的",
+        "creator": "世界日報",
+        "year": 2020,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "20250420_20250420_1741",
+        "title": "武俠小說集第一～四集",
+        "creator": "玉書出版社",
+        "year": 1958,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "231008-xzluke-10.25-37",
+        "title": "231008 XZLuke 10.25 37「靠行為得永生」",
+        "creator": "Timothy Kao 高阿丹",
+        "year": 2023,
+        "mt": "audio",
+        "has_text": false
+      },
+      {
+        "id": "NPKS19540912",
+        "title": "香港工商日報 1954-09-12",
+        "creator": "None",
+        "year": 1954,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19551013",
+        "title": "香港工商日報 1955-10-13",
+        "creator": "None",
+        "year": 1955,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19560705",
+        "title": "香港工商日報 1956-07-05",
+        "creator": "None",
+        "year": 1956,
+        "mt": "texts",
+        "has_text": true
+      }
+    ],
+    "西洋史": [
+      {
+        "id": "jogaku-zasshi-no-382",
+        "title": "女学雑誌 1894.06.02 No. 382",
+        "creator": "巌本善治",
+        "year": 1894,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "jiaoyu-zazhi-v1-n4",
+        "title": "教育雜誌 1909.03 第一卷第四期",
+        "creator": "商務印書館",
+        "year": 1909,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "lvxing-zazhi-v23-n9",
+        "title": "旅行雜誌 1949.09 Vol 23 No 9",
+        "creator": "中国旅行社",
+        "year": 1949,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "1153_20230105",
+        "title": "武俠世界 第 1153期",
+        "creator": "武俠世界出版社",
+        "year": 1981,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "20231115_20231115_2317",
+        "title": "赤道線的南洋密碼：台灣@馬來半島的跨域文化田野踏查誌",
+        "creator": "白偉權",
+        "year": 2022,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "2020-8-8",
+        "title": "《東方日報》 2020年 8月 8日：南無第三世多杰羌佛是什麼人？",
+        "creator": "東方日報",
+        "year": 2020,
+        "mt": "texts",
+        "has_text": true
+      }
+    ],
+    "歐洲文藝復興史": [
+      {
+        "id": "NPKS19510728",
+        "title": "香港工商日報 1951-07-28",
+        "creator": "None",
+        "year": 1951,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19550108",
+        "title": "香港工商日報 1955-01-08",
+        "creator": "None",
+        "year": 1955,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19621119",
+        "title": "香港工商日報 1962-11-19",
+        "creator": "None",
+        "year": 1962,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKSE19731204",
+        "title": "工商晚報 1973-12-04",
+        "creator": "None",
+        "year": 1973,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKSE19750331",
+        "title": "工商晚報 1975-03-31",
+        "creator": "None",
+        "year": 1975,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKSE19770324",
+        "title": "工商晚報 1977-03-24",
+        "creator": "None",
+        "year": 1977,
+        "mt": "texts",
+        "has_text": true
+      }
+    ],
+    "泰西新史攬要": [
+      {
+        "id": "NPWK19910531",
+        "title": "華僑日報 1991-05-31",
+        "creator": "None",
+        "year": 1991,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19611231",
+        "title": "香港工商日報 1961-12-31",
+        "creator": "None",
+        "year": 1961,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19620118",
+        "title": "香港工商日報 1962-01-18",
+        "creator": "None",
+        "year": 1962,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKSE19551204",
+        "title": "工商晚報 1955-12-04",
+        "creator": "None",
+        "year": 1955,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKSE19560316",
+        "title": "工商晚報 1956-03-16",
+        "creator": "None",
+        "year": 1956,
+        "mt": "texts",
+        "has_text": true
+      },
+      {
+        "id": "NPKS19611111",
+        "title": "香港工商日報 1961-11-11",
+        "creator": "None",
+        "year": 1961,
+        "mt": "texts",
+        "has_text": true
+      }
+    ]
   },
-  "errors": [
-    "ws-content 現代歐洲文藝史譚 HTTP Error 429: Too Many Requests",
-    "ws-content 日本近世三十年小說之發達 HTTP Error 429: Too Many Requests",
-    "ws-content 新青年/第01卷 HTTP Error 429: Too Many Requests",
-    "ws-content 近世第一大哲康德之學說 HTTP Error 429: Too Many Requests",
-    "ws-search 世界史纲 HTTP Error 429: Too Many Requests",
-    "ws-search 欧洲文艺复兴史 HTTP Error 429: Too Many Requests"
-  ]
+  "errors": []
 }
