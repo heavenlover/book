@@ -6,7 +6,7 @@
       "files": 130
     },
     {
-      "bytes": 878878249,
+      "bytes": 878901399,
       "ext": "md",
       "files": 803
     },
@@ -216,7 +216,7 @@
         "title": "南齐书",
         "translated_path": "二十四史/南齐书（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 100.1,
+        "translated_size_ratio": 100.0,
         "translated_volumes": 59
       },
       {
@@ -264,7 +264,7 @@
         "title": "陈书",
         "translated_path": "二十四史/陈书（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 128.2,
+        "translated_size_ratio": 128.1,
         "translated_volumes": 36
       },
       {
@@ -376,7 +376,7 @@
         "title": "北齐书",
         "translated_path": "二十四史/北齐书（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 118.4,
+        "translated_size_ratio": 118.3,
         "translated_volumes": 50
       },
       {
@@ -498,7 +498,7 @@
         "title": "旧唐书",
         "translated_path": "二十四史/旧唐书（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 232.0,
+        "translated_size_ratio": 229.8,
         "translated_volumes": 200
       },
       {
@@ -556,7 +556,7 @@
         "title": "旧五代史",
         "translated_path": "二十四史/旧五代史（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 155.6,
+        "translated_size_ratio": 155.4,
         "translated_volumes": 150
       },
       {
@@ -584,9 +584,9 @@
         "translated_volumes": 74
       },
       {
-        "coverage": 83.9,
-        "effective_ratio": 83.9,
-        "effective_translated_volumes": 416,
+        "coverage": 90.1,
+        "effective_ratio": 90.1,
+        "effective_translated_volumes": 447,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -852,10 +852,10 @@
           495,
           496
         ],
-        "fallback_volumes": 46,
+        "fallback_volumes": 15,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 496 卷，已生成 496 卷，实际译出 416 卷，其中 46 卷以原文代替白话，34 卷为“表略”占位。",
+        "note": "规范 496 卷，已生成 496 卷，实际译出 447 卷，其中 15 卷以原文代替白话，34 卷为“表略”占位。",
         "original_path": "二十四史/宋史（原文）.md",
         "original_ratio": 47.8,
         "original_volumes": 237,
@@ -959,13 +959,13 @@
         "title": "辽史",
         "translated_path": "二十四史/辽史（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 138.5,
+        "translated_size_ratio": 138.4,
         "translated_volumes": 116
       },
       {
-        "coverage": 99.3,
-        "effective_ratio": 99.3,
-        "effective_translated_volumes": 134,
+        "coverage": 98.5,
+        "effective_ratio": 98.5,
+        "effective_translated_volumes": 133,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -1037,11 +1037,11 @@
         "fallback_volumes": 0,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 135 卷，已生成 135 卷，实际译出 134 卷，其中 1 卷为“表略”占位。",
+        "note": "规范 135 卷，已生成 135 卷，实际译出 133 卷，其中 2 卷为“表略”占位。",
         "original_path": "二十四史/金史（原文）.md",
         "original_ratio": 54.1,
         "original_volumes": 73,
-        "placeholder_volumes": 1,
+        "placeholder_volumes": 2,
         "status": "complete",
         "title": "金史",
         "translated_path": "二十四史/金史（白话文）.md",
@@ -1050,9 +1050,9 @@
         "translated_volumes": 135
       },
       {
-        "coverage": 93.3,
-        "effective_ratio": 93.3,
-        "effective_translated_volumes": 196,
+        "coverage": 95.7,
+        "effective_ratio": 95.7,
+        "effective_translated_volumes": 201,
         "estimated_missing_ranges": "无",
         "estimated_missing_volumes": [],
         "expected_unit": "卷",
@@ -1080,16 +1080,16 @@
         "fallback_volumes": 0,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 210 卷，已生成 210 卷，实际译出 196 卷，其中 14 卷为“表略”占位。",
+        "note": "规范 210 卷，已生成 210 卷，实际译出 201 卷，其中 9 卷为“表略”占位。",
         "original_path": "二十四史/元史（原文）.md",
         "original_ratio": 91.4,
         "original_volumes": 192,
-        "placeholder_volumes": 14,
+        "placeholder_volumes": 9,
         "status": "complete",
         "title": "元史",
         "translated_path": "二十四史/元史（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 69.6,
+        "translated_size_ratio": 71.5,
         "translated_volumes": 210
       },
       {
@@ -1226,42 +1226,42 @@
         "title": "明史",
         "translated_path": "二十四史/明史（白话文）.md",
         "translated_ratio": 100.0,
-        "translated_size_ratio": 94.5,
+        "translated_size_ratio": 93.9,
         "translated_volumes": 332
       }
     ],
     "补编": [
       {
-        "coverage": 96.9,
-        "effective_ratio": 96.9,
-        "effective_translated_volumes": 249,
+        "coverage": 92.2,
+        "effective_ratio": 92.2,
+        "effective_translated_volumes": 237,
         "expected_volumes": 257,
         "fallback_volumes": 4,
         "missing_ranges": "无",
         "missing_volumes": [],
-        "note": "规范 257 卷，已生成 257 卷，实际译出 249 卷，其中 4 卷以原文代替白话，4 卷为“表略”占位。",
+        "note": "规范 257 卷，已生成 257 卷，实际译出 237 卷，其中 4 卷以原文代替白话，16 卷为“表略”占位。",
         "original_path": "二十五史补编/新元史（原文）.md",
         "original_volumes": 257,
-        "placeholder_volumes": 4,
+        "placeholder_volumes": 16,
         "status": "complete",
         "title": "新元史",
         "translated_path": "二十五史补编/新元史（白话文）.md",
         "translated_volumes": 257
       },
       {
-        "coverage": 84.9,
-        "effective_ratio": 84.9,
-        "effective_translated_volumes": 449,
+        "coverage": 85.3,
+        "effective_ratio": 85.3,
+        "effective_translated_volumes": 451,
         "expected_volumes": 529,
         "fallback_volumes": 25,
         "missing_ranges": "527",
         "missing_volumes": [
           527
         ],
-        "note": "规范 529 卷，已生成 528 卷，实际译出 449 卷，缺卷 527，其中 25 卷以原文代替白话，54 卷为“表略”占位。",
+        "note": "规范 529 卷，已生成 528 卷，实际译出 451 卷，缺卷 527，其中 25 卷以原文代替白话，52 卷为“表略”占位。",
         "original_path": "清史稿/清史稿.md",
         "original_volumes": 0,
-        "placeholder_volumes": 54,
+        "placeholder_volumes": 52,
         "status": "gaps",
         "title": "清史稿",
         "translated_path": "清史稿/清史稿（白话文）.md",
@@ -1280,23 +1280,23 @@
   "content_files": 935,
   "files": [
     {
-      "bytes": 3933974,
+      "bytes": 4003302,
       "ext": "md",
       "kind": "原文",
       "name": "新元史（原文）.md",
       "path": "二十五史补编/新元史（原文）.md",
       "series": "二十五史补编",
-      "sha256": "38989dd3aad68022070aca9ae5b57fa7128771eb043e6030412593c62620c492",
+      "sha256": "82dbad1da31d195440670b049736d295f66096bd42948e1c101ace5ac6d397ed",
       "title": "新元史（原文）"
     },
     {
-      "bytes": 4231344,
+      "bytes": 4313750,
       "ext": "md",
       "kind": "白话文",
       "name": "新元史（白话文）.md",
       "path": "二十五史补编/新元史（白话文）.md",
       "series": "二十五史补编",
-      "sha256": "a1d4e30cf7d9b3ab9f6b61e3fb12284ae69e1c0c1ec6d336efa365ae7bacd6af",
+      "sha256": "621fddb22cba050a40eea9687bc7b1561e1d2729aa1927edfe9377d9cafa9829",
       "title": "新元史（白话文）"
     },
     {
@@ -1340,13 +1340,13 @@
       "title": "元史"
     },
     {
-      "bytes": 4110394,
+      "bytes": 4227325,
       "ext": "md",
       "kind": "白话文",
       "name": "元史（白话文）.md",
       "path": "二十四史/元史（白话文）.md",
       "series": "二十四史",
-      "sha256": "56b0956ab240f0135edbfabe6ccaced36e75c3ce9be497e80649e6e25812ab37",
+      "sha256": "2471991a7acb78a1a2c55d3fe2271347622341f3536bcd6360e041c617fb6fd9",
       "title": "元史"
     },
     {
@@ -1380,13 +1380,13 @@
       "title": "北齐书"
     },
     {
-      "bytes": 924515,
+      "bytes": 924115,
       "ext": "md",
       "kind": "白话文",
       "name": "北齐书（白话文）.md",
       "path": "二十四史/北齐书（白话文）.md",
       "series": "二十四史",
-      "sha256": "4397c7ae4bad638c9011a8ccef87747a98f2173aac6854fcb07eb79fba7bbf56",
+      "sha256": "35802c1d57fb07c30bad107daa571f6e4036e6c55ca6e632648a4b93fb9685d5",
       "title": "北齐书"
     },
     {
@@ -1400,13 +1400,13 @@
       "title": "南史"
     },
     {
-      "bytes": 10057772,
+      "bytes": 10057132,
       "ext": "md",
       "kind": "白话文",
       "name": "南史（白话文）.md",
       "path": "二十四史/南史（白话文）.md",
       "series": "二十四史",
-      "sha256": "2e18bc4da9b84109a5ccfb04f5c599306211e626021e5f908f1454348a612b45",
+      "sha256": "6d66dfffd2b770cf93d7e1201ebc942de360f3da4e6c6f3962d78f92165e5b00",
       "title": "南史"
     },
     {
@@ -1420,13 +1420,13 @@
       "title": "南齐书"
     },
     {
-      "bytes": 1049639,
+      "bytes": 1049167,
       "ext": "md",
       "kind": "白话文",
       "name": "南齐书（白话文）.md",
       "path": "二十四史/南齐书（白话文）.md",
       "series": "二十四史",
-      "sha256": "7db3fe7b9479d9ba1c16a779697270429ee37ba937b1888d8016303dcf0d182f",
+      "sha256": "cede63fcec69d8f7e47fa9e8ed931cefdf73859ac1121199e3cdc6468672d087",
       "title": "南齐书"
     },
     {
@@ -1480,13 +1480,13 @@
       "title": "周书"
     },
     {
-      "bytes": 1104801,
+      "bytes": 1104401,
       "ext": "md",
       "kind": "白话文",
       "name": "周书（白话文）.md",
       "path": "二十四史/周书（白话文）.md",
       "series": "二十四史",
-      "sha256": "9ec2b21ee3f1c23d326a536b238171d344c5d7123379c7ac5784e23656a7c06d",
+      "sha256": "3e0b7214faff8515a0d50df76f82d85a11519fa2f37b0717e74e06e2ff5babbd",
       "title": "周书"
     },
     {
@@ -1520,13 +1520,13 @@
       "title": "宋史"
     },
     {
-      "bytes": 5388925,
+      "bytes": 5387933,
       "ext": "md",
       "kind": "白话文",
       "name": "宋史（白话文）.md",
       "path": "二十四史/宋史（白话文）.md",
       "series": "二十四史",
-      "sha256": "e680351b0f721bcd1979450d983dbdca075aed2d4bb1926108f59c34d9d4dd02",
+      "sha256": "b738dd834957397926a2ce2eecb25fa4a36fce12d4d214539570b2810bfac715",
       "title": "宋史"
     },
     {
@@ -1580,13 +1580,13 @@
       "title": "旧五代史"
     },
     {
-      "bytes": 2486007,
+      "bytes": 2483907,
       "ext": "md",
       "kind": "白话文",
       "name": "旧五代史（白话文）.md",
       "path": "二十四史/旧五代史（白话文）.md",
       "series": "二十四史",
-      "sha256": "3644935b3cbff3c7253895f776cc4f7bc87724d2ae2c0c87b04ab0bd65b1ad1f",
+      "sha256": "47897271323b77f34b9d299176f29801b610d7661b1872248dadc334b0838fbf",
       "title": "旧五代史"
     },
     {
@@ -1600,13 +1600,13 @@
       "title": "旧唐书"
     },
     {
-      "bytes": 16815184,
+      "bytes": 16653900,
       "ext": "md",
       "kind": "白话文",
       "name": "旧唐书（白话文）.md",
       "path": "二十四史/旧唐书（白话文）.md",
       "series": "二十四史",
-      "sha256": "4527d4b6da8e754ef933bd6dcbadf0b987d19195cf9c14c1a50a496ead713cf7",
+      "sha256": "a62b0e141f87345b764203b8629b49144da6ae6bb7fb0bf3ddc2f7edf936cddb",
       "title": "旧唐书"
     },
     {
@@ -1620,13 +1620,13 @@
       "title": "明史"
     },
     {
-      "bytes": 9407641,
+      "bytes": 9346174,
       "ext": "md",
       "kind": "白话文",
       "name": "明史（白话文）.md",
       "path": "二十四史/明史（白话文）.md",
       "series": "二十四史",
-      "sha256": "d41c79d1131e11bcac974c9e0d396fa5dfcee8c43d0981809f6b6972f9e60ec9",
+      "sha256": "0457952cc6d5a4f6d7aaee08af67fa16b217a5d2df6052aaa6dd7205408e5983",
       "title": "明史"
     },
     {
@@ -1660,13 +1660,13 @@
       "title": "梁书"
     },
     {
-      "bytes": 1539192,
+      "bytes": 1538968,
       "ext": "md",
       "kind": "白话文",
       "name": "梁书（白话文）.md",
       "path": "二十四史/梁书（白话文）.md",
       "series": "二十四史",
-      "sha256": "c128810fee254e2a63035e203f06bf0c24ae46214c9464a18682d365b9c70da9",
+      "sha256": "bc99294b499bde72a658239253ec2a18a4570d13c92ac78f18eb4ab9e5faf93f",
       "title": "梁书"
     },
     {
@@ -1700,13 +1700,13 @@
       "title": "辽史"
     },
     {
-      "bytes": 1479012,
+      "bytes": 1478084,
       "ext": "md",
       "kind": "白话文",
       "name": "辽史（白话文）.md",
       "path": "二十四史/辽史（白话文）.md",
       "series": "二十四史",
-      "sha256": "cf168af6371d896dca1142ff9e4dec34af01637e4586d97fff3ace46d5cc59d6",
+      "sha256": "559423464c4d9097c71f7b394809fc3f40dce3daf42fa6f35a5129ec117366d9",
       "title": "辽史"
     },
     {
@@ -1720,13 +1720,13 @@
       "title": "金史"
     },
     {
-      "bytes": 6373328,
+      "bytes": 6373352,
       "ext": "md",
       "kind": "白话文",
       "name": "金史（白话文）.md",
       "path": "二十四史/金史（白话文）.md",
       "series": "二十四史",
-      "sha256": "eff3d19c5d34bf137a048252f0f8dec460c6869125268276b64d73de3f698bd5",
+      "sha256": "4ce0b8b0c1adef6aeb639d0f1e9e462ba9a405bc05ea008257e91807c1314dc4",
       "title": "金史"
     },
     {
@@ -1740,13 +1740,13 @@
       "title": "陈书"
     },
     {
-      "bytes": 759917,
+      "bytes": 759305,
       "ext": "md",
       "kind": "白话文",
       "name": "陈书（白话文）.md",
       "path": "二十四史/陈书（白话文）.md",
       "series": "二十四史",
-      "sha256": "82b26f6dd4e88861d283d191b8ef20016aa16f0ea36a3f43322d05c3218d76b6",
+      "sha256": "9ca1086723e6adf82d5b056d561e2c18ee3498da2ef0e809da3241695397d4d6",
       "title": "陈书"
     },
     {
@@ -5360,13 +5360,13 @@
       "title": "清史稿"
     },
     {
-      "bytes": 5371103,
+      "bytes": 5355083,
       "ext": "md",
       "kind": "白话文",
       "name": "清史稿（白话文）.md",
       "path": "清史稿/清史稿（白话文）.md",
       "series": "清史稿",
-      "sha256": "87b359aa21aba5bb9982eef56f63747cea3d42d508ca3d0dfbaa53ef05060b37",
+      "sha256": "85d7e3cb8c3761d1ec8e63134c14f1865df13690ad98bc70fd5c13b6626db9fd",
       "title": "清史稿（白话文）"
     },
     {
@@ -10645,7 +10645,7 @@
   "schema": 1,
   "series": [
     {
-      "bytes": 193693743,
+      "bytes": 193581179,
       "description": "二十四部纪传体正史，原文与白话文",
       "files": 49,
       "license": "原文公版；白话译文版权归原译者与出版方",
@@ -10733,7 +10733,7 @@
       "source": "Project Gutenberg #29765；CC-CEDICT"
     },
     {
-      "bytes": 20905610,
+      "bytes": 20889590,
       "description": "清史稿原文与白话文",
       "files": 2,
       "license": "原文公版；白话译文版权归原译者与整理者",
@@ -10741,7 +10741,7 @@
       "source": "原文据殆知阁；白话据 whewgg 文白对照本"
     },
     {
-      "bytes": 8165318,
+      "bytes": 8317052,
       "description": "《新元史》原文与白话文",
       "files": 2,
       "license": "原文公版；白话译文版权归原译者与整理者；上游仓库 AGPL-3.0",
@@ -10781,5 +10781,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1804481972
+  "total_bytes": 1804505122
 }
