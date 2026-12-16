@@ -6,7 +6,9 @@ jobs:
     steps:
       - name: probe
         run: |
-          for u in https://api.openai.com/v1/models https://api.deepseek.com/models https://api.groq.com/openai/v1/models https://openrouter.ai/api/v1/models https://ark.cn-beijing.volces.com https://generativelanguage.googleapis.com https://api.anthropic.com https://huggingface.co https://raw.githubusercontent.com https://pypi.org/simple/; do
-            code=$(curl -s -o /tmp/o -w "%{http_code} %{content_type}" -m 15 "$u")
-            echo "$u -> $code $(head -c 40 /tmp/o | tr '\n' ' ')"
-          done
+          echo "== pollinations =="
+          curl -s -m 60 -X POST "https://text.pollinations.ai/openai" -H "Content-Type: application/json" \
+            -d '{"model":"openai","messages":[{"role":"user","content":"只回复：你好"}]}' | head -c 400
+          echo
+          echo "== pollinations GET =="
+          curl -s -m 60 "https://text.pollinations.ai/%E4%BD%A0%E5%A5%BD" | head -c 200
