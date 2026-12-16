@@ -6,9 +6,9 @@
       "files": 803
     },
     {
-      "bytes": 809070400,
+      "bytes": 822419541,
       "ext": "pdf",
-      "files": 125
+      "files": 126
     },
     {
       "bytes": 33900062,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 930,
+  "content_files": 931,
   "files": [
     {
       "bytes": 3933974,
@@ -5330,6 +5330,16 @@
       "series": "四大名著与古典小说",
       "sha256": "ceaf605e73568056b79ad5de9349f409861ffdafbc6c0ca7484f95fd2b33c016",
       "title": "醒世恒言（原文）"
+    },
+    {
+      "bytes": 13349141,
+      "ext": "pdf",
+      "kind": "PDF",
+      "name": "世界史纲（上册·扫描本）.pdf",
+      "path": "外国史/世界史纲（上册·扫描本）.pdf",
+      "series": "外国史",
+      "sha256": "9e266e8840c005acd779dea2b84ace15cb01270a9540b38c17c5a24cbdad8cac",
+      "title": "世界史纲（上册·扫描本）"
     },
     {
       "bytes": 1038292,
@@ -10757,12 +10767,12 @@
       "source": "react-laravel/dogeow（鲁迅译文）；Project Gutenberg"
     },
     {
-      "bytes": 1038292,
-      "description": "民国公版汉译外国史：韦尔斯《世界史纲》（梁启超等译，1927 商务印书馆本，下册）",
-      "files": 1,
-      "license": "原著与 1927 年译本公版；数字化文本请遵循识典古籍说明",
+      "bytes": 14387433,
+      "description": "民国公版汉译外国史：韦尔斯《世界史纲》（上册扫描本 + 下册文字本）",
+      "files": 2,
+      "license": "原著与民国译本公版；数字化文本与扫描件请遵循来源站说明",
       "name": "外国史",
-      "source": "识典古籍 SJSGWES（1927 商务印书馆本）"
+      "source": "下册：识典古籍 SJSGWES（1927 商务印书馆本）；上册：Wikimedia Commons 漢譯世界史綱 上（PD-scan）"
     },
     {
       "bytes": 20609122,
@@ -10773,5 +10783,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1697751976
+  "total_bytes": 1711101117
 }
