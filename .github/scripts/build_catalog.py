@@ -11,7 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SKIP_DIRS = {".git", ".github"}
-SKIP_NAMES = {"catalog.json", "CATALOG.md", "SOURCES.md", ".gitattributes", ".gitignore", ".gitkeep"}
+SKIP_NAMES = {"catalog.json", "CATALOG.md", "SOURCES.md", "TRANSLATION_AUDIT.md", "translation-audit.json",
+              ".gitattributes", ".gitignore", ".gitkeep"}
 MB = 1024 * 1024
 
 SERIES_ORDER = [

@@ -13,7 +13,7 @@
 | [古典小说](<古典小说/README.md>) | 128 | 141 MB | 以长篇章回小说为主，兼收笔记、志怪与公案 |
 | [传奇小说](<传奇小说/README.md>) | 19 | 2 MB | 莺莺传、霍小玉传、柳毅传、聂隐娘等 |
 | [笔记小说](<笔记小说/README.md>) | 20 | 3 MB | 北梦琐言、南村辍耕录、大唐新语等 |
-| [历史典籍](<历史典籍/README.md>) | 174 | 219 MB | 编年、纲目、别史、政书、地理、目录、诏令与史评繁体原文，部分附白话 |
+| [历史典籍](<历史典籍/README.md>) | 174 | 224 MB | 编年、纲目、别史、政书、地理、目录、诏令与史评繁体原文，部分附白话 |
 | [资治通鉴](<资治通鉴/README.md>) | 294 | 23 MB | 294 卷文白对照 Markdown |
 | [马列经典](<马列经典/README.md>) | 124 | 752 MB | 列宁、马恩、斯大林全集 PDF |
 | [经典古籍](<经典古籍/README.md>) | 57 | 78 MB | 经史子集分类的公版古籍 |
@@ -25,9 +25,9 @@
 | [凡尔纳](<凡尔纳/README.md>) | 11 | 6 MB | 鲁迅早期译本 + Project Gutenberg 英文公版 |
 | 其他单册 | 1 | 20 MB | 剑桥中国史（全十册）PDF |
 
-合计 16 个系列、929 个内容文件（另有 8 个 0 字节占位文件），约 1613 MB。
+合计 16 个系列、929 个内容文件（另有 8 个 0 字节占位文件），约 1618 MB。
 
-完整目录与白话本完整度见 [CATALOG.md](CATALOG.md)，逐文件清单见 [catalog.json](catalog.json)；统计不含各系列 README、`.gitkeep` 与 0 字节占位文件。
+完整目录与白话本完整度见 [CATALOG.md](CATALOG.md)，逐文件清单见 [catalog.json](catalog.json)，白话本逐书审计见 [TRANSLATION_AUDIT.md](TRANSLATION_AUDIT.md)；统计不含各系列 README、`.gitkeep` 与 0 字节占位文件。
 
 ## 阅读指引
 
@@ -35,7 +35,8 @@
 - **下载**：进入文件页，点右上角 `Download raw file`（或 `Raw`）。超过 10 MB 的文件网页预览较慢，直接下载更顺畅。
 - **编码**：全部 UTF-8。Windows 下可用 VS Code、Notepad3、EmEditor 等打开。
 - **命名**：《二十四史》每部书含 `（原文）`、`（白话文）` 两个文件；其余按原书或选集命名，分卷保留原卷名。
-- **缺口**：元史、明史、旧唐书卷目已补齐；个别表卷为“表略”占位或以原文代替白话，其余白话本仍有缺卷，详见 [CATALOG.md](CATALOG.md)。
+- **缺口**：元史、明史、旧唐书卷目已补齐；个别表卷为“表略”占位或以原文代替白话，其余白话本仍有缺卷，逐书字数比与截断情况见 [TRANSLATION_AUDIT.md](TRANSLATION_AUDIT.md)。白话本为机器翻译初稿，未经人工校勘，仅供辅助理解，不宜作为学术引据。
+- **待填**：`经典古籍/0.詩詞/` 下 8 个分卷文件（先秦兩漢至清代）为 0 字节占位，已登记在 `catalog.json` 的 `placeholder_files`，`validate` 不再按空文件告警。
 - **词典**：韦氏与 CC-CEDICT 体量较大（10–22 MB），建议下载后用编辑器全文搜索。
 
 ## 快速入口
@@ -54,19 +55,39 @@
 
 ## 其他单册
 
-- [费正清-剑桥中国史.pdf](<费正清-剑桥中国史.pdf>)（费正清主编，全十册合订 PDF）
+- [费正清-剑桥中国史.pdf](<其他单册/费正清-剑桥中国史.pdf>)（费正清主编，全十册合订 PDF）
+
+不成系列的单册统一放在 `其他单册/` 下，根目录只保留说明文件与维护脚本的入口，保持「顶层目录即系列」。
 
 ## 维护方式
 
-仓库内置 GitHub Actions：
+仓库内置 12 个 GitHub Actions，全部通过 **Actions** 页面手动触发，完成后自动提交：
 
+**内容导入**
+
+- `add-history-books`：导入「历史典籍」原文与白话本；
+- `add-classic-novels`：导入古典章回小说；
+- `add-biji`：导入历代笔记；
+- `add-chuanqi`：导入唐传奇与传奇选本；
+- `add-verne`：导入凡尔纳译本；
 - `sync-books`：按目录同步其他仓库的书目；
 - `fetch-files`：按 raw 链接抓取指定文件到目录。
-- `build-dictionaries`：从上游重新抓取并生成韦氏 1913 与 CC-CEDICT；
+
+**文本加工**
+
+- `standardize-markdown`：把纯文本统一为 Markdown 并重建目录；
+- `fill-translations`：补齐白话本缺卷；
+- `build-dictionaries`：从上游重新抓取并生成韦氏 1913 与 CC-CEDICT。
+
+**质量与统计**
+
 - `build-catalog`：重建 `catalog.json` 与 `CATALOG.md`，统计白话本完整度；
+- `audit-translations`：生成 [TRANSLATION_AUDIT.md](TRANSLATION_AUDIT.md)，按字数比与截断特征列出待补译书目；
 - `validate`：检查编码、空文件、坏链接、重复文件与体积上限。
 
-在 **Actions** 页面手动触发，完成后自动提交。限制：单文件 < 100 MB、单次推送 < 2 GB，仓库建议控制在 5 GB 以内（当前约 1.5 GB）。
+另有 `probe-foreign-history` 为只读探测任务（核验公版外国史全文源），结果写入 `.github/probe/`，不参与提交统计。
+
+限制：单文件 < 100 MB、单次推送 < 2 GB，仓库建议控制在 5 GB 以内（当前约 1.5 GB）。
 
 ## 版权说明
 

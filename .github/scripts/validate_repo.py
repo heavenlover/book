@@ -63,6 +63,17 @@ def normalize(path: str) -> str:
     return "/".join(parts)
 
 
+def declared_placeholders() -> set[str]:
+    """catalog.json 里已声明的 0 字节占位，视为有意为之，不再按空文件告警。"""
+    path = ROOT / "catalog.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    items = data.get("placeholder_files") if isinstance(data, dict) else None
+    return {str(item) for item in items} if isinstance(items, list) else set()
+
+
 def check_links(path: Path, text: str) -> None:
     relative = path.relative_to(ROOT).as_posix()
     base = path.parent.relative_to(ROOT).as_posix()
@@ -92,6 +103,8 @@ def main() -> int:
     hashes: dict[str, list[str]] = {}
     bom_files: list[str] = []
     empty_files: list[str] = []
+    declared = declared_placeholders()
+    declared_hits: list[str] = []
 
     for path in files:
         relative = path.relative_to(ROOT).as_posix()
@@ -101,6 +114,9 @@ def main() -> int:
             error(f"文件过大：{relative}（{size / 1024 / 1024:.1f} MB，上限 95 MB）")
         if size == 0:
             if path.name == ".gitkeep":
+                continue
+            if relative in declared:
+                declared_hits.append(relative)
                 continue
             empty_files.append(relative)
             warning(f"空文件：{relative}")
@@ -182,6 +198,8 @@ def main() -> int:
         warning(f"带 UTF-8 BOM 的文本文件 {len(bom_files)} 个，例如：{'、'.join(bom_files[:8])}")
     if empty_files:
         warning(f"空文件共 {len(empty_files)} 个（不含 .gitkeep）")
+    if declared_hits:
+        info.append(f"已声明占位 {len(declared_hits)} 个（见 catalog.json 的 placeholder_files，不计为警告）")
 
     print("## 仓库校验")
     print("")
