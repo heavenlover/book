@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  models: read
 
 concurrency:
   group: translate-classics
@@ -24,30 +25,17 @@ concurrency:
 jobs:
   translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
     steps:
-      - name: 检查翻译密钥
-        id: check
-        env:
-          KEY: ${{ secrets.TRANSLATE_API_KEY }}
-        run: |
-          if [ -n "${KEY:-}" ]; then
-            echo "has_key=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_key=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::未配置 TRANSLATE_API_KEY，本次跳过（在 Settings → Secrets 里添加后即可自动补译）"
-          fi
-
       - name: 检出本仓库
-        if: steps.check.outputs.has_key == 'true'
         uses: actions/checkout@v4
 
       - name: 逐段补译白话
-        if: steps.check.outputs.has_key == 'true'
         env:
           TRANSLATE_API_BASE: ${{ vars.TRANSLATE_API_BASE || secrets.TRANSLATE_API_BASE }}
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || secrets.TRANSLATE_MODEL }}
+          GITHUB_TOKEN: ${{ github.token }}
           BOOKS: ${{ inputs.books }}
           MAX_CHARS: ${{ inputs.max_chars }}
         run: |
@@ -58,7 +46,6 @@ jobs:
           python3 .github/scripts/update_history_readme.py
 
       - name: 提交译文
-        if: steps.check.outputs.has_key == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"

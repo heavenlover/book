@@ -110,8 +110,12 @@ def call_api(messages: list[dict], model: str, base: str, key: str, timeout: int
         data=data,
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        body = json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "ignore")[:300]
+        raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
     return body["choices"][0]["message"]["content"]
 
 
@@ -153,9 +157,12 @@ def translate_chunk(paras: list[str], model: str, base: str, key: str, depth: in
             items = parse_items(raw, len(paras))
             if items:
                 return items
-        except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
+        except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError, RuntimeError) as exc:
             print(f"    API 异常：{exc}", file=sys.stderr)
-            time.sleep(5 * (attempt + 1))
+            if "HTTP 429" in str(exc):
+                time.sleep(30 * (attempt + 1))
+            else:
+                time.sleep(5 * (attempt + 1))
     if len(paras) == 1 or depth >= 3:
         raise SystemExit(f"译文解析失败：{paras[0][:30]}…")
     mid = len(paras) // 2
@@ -222,6 +229,28 @@ def pending(out: Path) -> bool:
     return len(records) < total
 
 
+def pick_model(base: str, key: str, preferred: str) -> str:
+    """探测接口是否可用；若指定模型不可用，则在候选模型里挑一个能用的。"""
+    candidates = [preferred, "openai/gpt-4o-mini", "openai/gpt-4.1-mini",
+                  "openai/gpt-4.1", "openai/gpt-4o", "meta/Llama-3.3-70B-Instruct",
+                  "deepseek/DeepSeek-V3-0324", "mistral-ai/Mistral-Small-3.1"]
+    seen: set[str] = set()
+    for name in candidates:
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        try:
+            raw = call_api(
+                [{"role": "user", "content": '只输出 JSON：{"items":[{"i":1,"zh":"学而时习之，不亦说乎"}]}'}],
+                name, base, key, timeout=60,
+            )
+            if raw and "items" in raw:
+                return name
+        except Exception as exc:  # noqa: BLE001 - 探测失败即换下一个
+            print(f"  模型 {name} 不可用：{str(exc)[:120]}", file=sys.stderr)
+    raise SystemExit("没有可用模型")
+
+
 def candidates(directory: Path) -> list[Path]:
     books: list[Path] = []
     for path in sorted(directory.glob("*.md")):
@@ -247,9 +276,21 @@ def main() -> int:
     base = os.environ.get("TRANSLATE_API_BASE", "").strip()
     key = os.environ.get("TRANSLATE_API_KEY", "").strip()
     model = os.environ.get("TRANSLATE_MODEL", "").strip()
+    if not key:
+        # 没配自有 key 时退回 GitHub Models（Actions 内置 GITHUB_TOKEN 可用）
+        gh = os.environ.get("GITHUB_TOKEN", "").strip()
+        if gh:
+            base = base or "https://models.github.ai/inference"
+            key = gh
+            model = model or "openai/gpt-4o-mini"
     if not (base and key and model):
         print("缺少 TRANSLATE_API_BASE / TRANSLATE_API_KEY / TRANSLATE_MODEL", file=sys.stderr)
         return 2
+    print(f"接口：{base}  模型：{model}")
+
+    if not args.books:
+        model = pick_model(base, key, model)
+        print(f"使用模型：{model}")
 
     directory = ROOT / args.dir
     if args.books.strip():
