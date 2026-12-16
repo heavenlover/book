@@ -6,8 +6,8 @@ jobs:
     steps:
       - name: probe
         run: |
-          echo "== chat =="
-          curl -s -m 60 -X POST "https://text.pollinations.ai/openai" -H "Content-Type: application/json" -d '{"model":"openai","messages":[{"role":"system","content":"你是古籍专家，只输出JSON。"},{"role":"user","content":"共1段：[1] 甲乙丙丁"}],"temperature":0.2}' | head -c 500
+          echo "== A openai-fast with system =="
+          curl -s -m 60 -X POST "https://text.pollinations.ai/openai" -H "Content-Type: application/json" -d '{"model":"openai-fast","messages":[{"role":"system","content":"你是古籍专家，只输出JSON。"},{"role":"user","content":"[1] 甲乙丙丁：请译成白话，输出 {\"items\":[{\"i\":1,\"zh\":\"...\"}]}"}],"temperature":0.2}' | head -c 400
           echo
-          echo "== models =="
-          curl -s -m 30 "https://text.pollinations.ai/models" | head -c 800
+          echo "== B no system =="
+          curl -s -m 60 -X POST "https://text.pollinations.ai/openai" -H "Content-Type: application/json" -d '{"model":"openai-fast","messages":[{"role":"user","content":"[1] 甲乙丙丁：请译成白话，输出 {\"items\":[{\"i\":1,\"zh\":\"...\"}]}"}]}' | head -c 400
