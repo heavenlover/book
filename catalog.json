@@ -1,9 +1,9 @@
 {
   "by_extension": [
     {
-      "bytes": 852778712,
+      "bytes": 853111831,
       "ext": "md",
-      "files": 799
+      "files": 800
     },
     {
       "bytes": 809070400,
@@ -1319,7 +1319,7 @@
       "missing_volumes": []
     }
   },
-  "content_files": 926,
+  "content_files": 927,
   "files": [
     {
       "bytes": 3933974,
@@ -2240,6 +2240,16 @@
       "series": "历史典籍",
       "sha256": "c65170ff99b794a4c713f568d55134451e28c3322facdb45fa4d34ee122e7655",
       "title": "两汉诏令"
+    },
+    {
+      "bytes": 333119,
+      "ext": "md",
+      "kind": "白话文",
+      "name": "两汉诏令（白话文）.md",
+      "path": "历史典籍/两汉诏令（白话文）.md",
+      "series": "历史典籍",
+      "sha256": "cdbf3f7f8507b80a0d6976633f5deafb03ec507a068284eab1a5bd609d9ff612",
+      "title": "两汉诏令（白话文）"
     },
     {
       "bytes": 809008,
@@ -10637,9 +10647,9 @@
       "source": "luoxuhai/chinese-novel HTML 章节"
     },
     {
-      "bytes": 233602928,
+      "bytes": 233936047,
       "description": "编年、纪事本末、纲目、别史、政书、诏令、地理、目录与史评原文（部分附白话）",
-      "files": 171,
+      "files": 172,
       "license": "原文公版；整理数据请遵循上游说明",
       "name": "历史典籍",
       "source": "Kanripo 漢籍リポジトリ（四部丛刊/文渊阁四库全书底本）"
@@ -10725,5 +10735,5 @@
       "source": "见文件说明"
     }
   ],
-  "total_bytes": 1695749174
+  "total_bytes": 1696082293
 }
